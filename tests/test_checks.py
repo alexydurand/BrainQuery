@@ -33,8 +33,17 @@ WITH_CHECK = {
 }
 
 
+PROGRAMME = """domains:
+  - {id: sql-analytique, label: SQL analytique, kind: durable}
+concepts:
+  - {order: 1, id: c01-test, domain: sql-analytique, title: Test}
+  - {order: 2, id: c02-later, domain: sql-analytique, title: Plus tard}
+"""
+
+
 def make_repo(tmp_path, *questions):
     (tmp_path / "concepts").mkdir()
+    (tmp_path / "concepts" / "programme.yml").write_text(PROGRAMME)
     (tmp_path / "concepts" / "c01-test.md").write_text("---\nid: c01-test\ndomain: sql-analytique\n---\n# Test\n")
     (tmp_path / "datasets").mkdir()
     (tmp_path / "datasets" / "t.csv").write_text("x\n1\n2\n3\n")
@@ -87,6 +96,23 @@ def test_on_key_is_not_a_boolean():
         "independent_check": {"result": "pass", "on": "2026-12-02"},
         "flag": True,
     }
+
+
+def test_sheet_must_be_in_programme(tmp_path):
+    root = make_repo(tmp_path, VALID)
+    (root / "concepts" / "c09-orphan.md").write_text("---\nid: c09-orphan\ndomain: sql-analytique\n---\n")
+    assert any("not in concepts/programme.yml" in e for e in validate_repo(root))
+
+
+def test_sheet_header_must_match_programme(tmp_path):
+    root = make_repo(tmp_path, VALID)
+    (root / "concepts" / "c01-test.md").write_text("---\nid: c01-test\ndomain: machine-learning\n---\n")
+    assert any("must match programme.yml" in e for e in validate_repo(root))
+
+
+def test_missing_sheet_fails(tmp_path):
+    root = make_repo(tmp_path, mutated(VALID, lambda q: q.update(concept="c02-later", id="c02-later-001")))
+    assert any("c02-later.md not found" in e for e in validate_repo(root))
 
 
 def test_file_name_must_match_id(tmp_path):

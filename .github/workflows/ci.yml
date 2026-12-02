@@ -18,3 +18,5 @@ jobs:
         run: uv run python -m tools.validate
       - name: Run SQL checks
         run: uv run python -m tools.check_sql
+      - name: Build site data
+        run: uv run python -m tools.build_site_data

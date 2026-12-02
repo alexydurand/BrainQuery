@@ -1,0 +1,33 @@
+# Learning programme: the 7 domains and 22 concepts of docs/PROGRAMME.md, in learning order.
+domains:
+  - {id: sql-analytique, label: SQL analytique, kind: durable}
+  - {id: modelisation-qualite, label: Modélisation et qualité, kind: durable}
+  - {id: python-fichiers, label: Python et fichiers, kind: durable}
+  - {id: cloud-ingenierie, label: Outils cloud et ingénierie, kind: perissable}
+  - {id: bi-restitution, label: BI et restitution, kind: durable}
+  - {id: machine-learning, label: Machine learning, kind: durable}
+  - {id: ia-appliquee, label: IA appliquée à la donnée, kind: perissable}
+
+concepts:
+  - {order: 1, id: c01-cte, domain: sql-analytique, title: Requêtes en étapes (CTE)}
+  - {order: 2, id: c02-fenetres-classement, domain: sql-analytique, title: "Fonctions de fenêtre : classement et cumul"}
+  - {order: 3, id: c03-fenetres-comparaison, domain: sql-analytique, title: "Fonctions de fenêtre : comparaison et cadres"}
+  - {order: 4, id: c04-jointures, domain: sql-analytique, title: Jointures et pièges}
+  - {order: 5, id: c05-explain-index, domain: sql-analytique, title: Plan d'exécution et index}
+  - {order: 6, id: c06-schema-etoile, domain: modelisation-qualite, title: Schéma en étoile}
+  - {order: 7, id: c07-scd, domain: modelisation-qualite, title: Dimensions à évolution lente}
+  - {order: 8, id: c08-etl-elt, domain: modelisation-qualite, title: ETL, ELT, lots et temps réel}
+  - {order: 9, id: c09-qualite-donnees, domain: modelisation-qualite, title: Qualité des données}
+  - {order: 10, id: c10-gouvernance-rgpd, domain: modelisation-qualite, title: Gouvernance, lignage et RGPD}
+  - {order: 11, id: c11-pandas, domain: python-fichiers, title: "pandas : nettoyage et agrégats"}
+  - {order: 12, id: c12-fichiers-duckdb, domain: python-fichiers, title: Fichiers (CSV, Parquet) et DuckDB}
+  - {order: 13, id: c13-bigquery-facturation, domain: cloud-ingenierie, title: "BigQuery : fonctionnement et facturation"}
+  - {order: 14, id: c14-bigquery-partitionnement, domain: cloud-ingenierie, title: "BigQuery : partitionnement et clustering"}
+  - {order: 15, id: c15-dbt-modeles, domain: cloud-ingenierie, title: "dbt : modèles et matérialisations"}
+  - {order: 16, id: c16-dbt-tests, domain: cloud-ingenierie, title: "dbt : tests et documentation"}
+  - {order: 17, id: c17-airflow, domain: cloud-ingenierie, title: Orchestration avec Airflow}
+  - {order: 18, id: c18-docker-git, domain: cloud-ingenierie, title: Docker et Git pour la reproductibilité}
+  - {order: 19, id: c19-powerbi-dax, domain: bi-restitution, title: "Power BI : modèle sémantique et DAX"}
+  - {order: 20, id: c20-bases-ml, domain: machine-learning, title: Bases de l'apprentissage}
+  - {order: 21, id: c21-metriques, domain: machine-learning, title: Métriques et interprétation}
+  - {order: 22, id: c22-langage-naturel, domain: ia-appliquee, title: Interroger les données en langage naturel}

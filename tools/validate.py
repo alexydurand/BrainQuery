@@ -42,9 +42,26 @@ def load_concept_header(path: Path) -> dict:
     return parse_yaml(parts[1])
 
 
+def load_programme(root: Path) -> dict:
+    return parse_yaml((root / "concepts" / "programme.yml").read_text())
+
+
 def validate_repo(root: Path) -> list[str]:
     errors = []
     seen_texts = {}
+    programme = {c["id"]: c for c in load_programme(root)["concepts"]}
+
+    for sheet in sorted((root / "concepts").glob("*.md")):
+        try:
+            header = load_concept_header(sheet)
+        except (ValueError, yaml.YAMLError) as e:
+            errors.append(f"{sheet.name}: {e}")
+            continue
+        if sheet.stem not in programme:
+            errors.append(f"{sheet.name}: concept not in concepts/programme.yml")
+        elif header.get("id") != sheet.stem or header.get("domain") != programme[sheet.stem]["domain"]:
+            errors.append(f"{sheet.name}: header id/domain must match programme.yml")
+
     for path in sorted((root / "questions").glob("*.yaml")):
         name = path.name
         try:
@@ -62,16 +79,13 @@ def validate_repo(root: Path) -> list[str]:
         if not q["id"].startswith(q["concept"] + "-"):
             errors.append(f"{name}: id must start with concept '{q['concept']}-'")
 
-        concept_file = root / "concepts" / f"{q['concept']}.md"
-        if not concept_file.exists():
-            errors.append(f"{name}: concept sheet {concept_file.relative_to(root)} not found")
-        else:
-            try:
-                header = load_concept_header(concept_file)
-                if header.get("domain") != q["domain"]:
-                    errors.append(f"{name}: domain '{q['domain']}' differs from concept domain '{header.get('domain')}'")
-            except (ValueError, yaml.YAMLError) as e:
-                errors.append(f"{concept_file.name}: {e}")
+        concept = programme.get(q["concept"])
+        if concept is None:
+            errors.append(f"{name}: concept '{q['concept']}' not in concepts/programme.yml")
+        elif concept["domain"] != q["domain"]:
+            errors.append(f"{name}: domain '{q['domain']}' differs from concept domain '{concept['domain']}'")
+        if not (root / "concepts" / f"{q['concept']}.md").exists():
+            errors.append(f"{name}: concept sheet concepts/{q['concept']}.md not found")
 
         if len({normalize(o) for o in q["options"]}) != 4:
             errors.append(f"{name}: the 4 options must be distinct")

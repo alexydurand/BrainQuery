@@ -13,6 +13,7 @@ uv sync
 uv run pytest -q
 uv run python -m tools.validate
 uv run python -m tools.check_sql
+uv run python -m tools.build_site_data   # -> site/public/data/*.json
 ```
 
 ## Contenu du dépôt
@@ -20,7 +21,8 @@ uv run python -m tools.check_sql
 - `questions/` : une question par fichier YAML, au format de `schema/question.schema.json`
 - `concepts/` : une fiche par concept, à lire avant les questions
 - `datasets/` : petits CSV pour les vérifications SQL (`datasets/ventes.csv` = table `ventes`)
-- `tools/` : `validate` (format et règles), `check_sql` (exécute les requêtes avec DuckDB)
+- `tools/` : `validate` (format et règles), `check_sql` (exécute les requêtes avec DuckDB), `build_site_data` (JSON du site)
+- `concepts/programme.yml` : les 7 domaines et 22 concepts, dans l'ordre d'apprentissage
 - `docs/` : cahier des charges, programme, avancement, décisions
 
 ## Licence

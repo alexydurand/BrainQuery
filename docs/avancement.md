@@ -11,6 +11,10 @@ Fait :
 - Dépôt public https://github.com/alexydurand/BrainQuery, CI verte sur `main`.
 - Preuve : la PR #1 (question sans source ni `check`) a fait échouer la CI à « Validate questions », puis a été fermée sans fusion.
 
-Prochaine étape : version 1.0 (application), plan court à valider.
+Reporté depuis la 0.1 : `check_quotes` (1.1).
 
-Reporté : site, Supabase, Cloudflare, `.nvmrc` (1.0) ; `check_quotes` (1.1).
+## Version 1.0 — Application (en cours)
+
+Plan validé le 2026-12-02 : 1. données du site, 2. squelette, 3. cœur hors connexion, 4. écrans, 5. Supabase, 6. déploiement ; lot de contenu 1 en parallèle.
+
+- Étape 1 faite : `concepts/programme.yml`, `tools/build_site_data.py` (→ `site/public/data/questions.json`, `concepts.json`), tests, étape CI.
