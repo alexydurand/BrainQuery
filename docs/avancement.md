@@ -18,3 +18,4 @@ Reporté depuis la 0.1 : `check_quotes` (1.1).
 Plan validé le 2026-12-02 : 1. données du site, 2. squelette, 3. cœur hors connexion, 4. écrans, 5. Supabase, 6. déploiement ; lot de contenu 1 en parallèle.
 
 - Étape 1 faite : `concepts/programme.yml`, `tools/build_site_data.py` (→ `site/public/data/questions.json`, `concepts.json`), tests, étape CI.
+- Étape 2 faite : `site/` (Vite 8, React 19, TypeScript 7, Tailwind 4, `vite-plugin-pwa` 2, Vitest 5), Node 26 (`.nvmrc`), icônes, invite de mise à jour, CI (tests + build du site). Service worker non testé dans le navigateur intégré (il refuse les service workers) : à vérifier sur téléphone à l'étape 6.

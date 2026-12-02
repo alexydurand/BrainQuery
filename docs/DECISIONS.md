@@ -14,3 +14,7 @@
 | 2026-12-02 | `concepts/programme.yml` liste les 7 domaines et 22 concepts ; `validate` exige que chaque question et chaque fiche y figurent avec le bon domaine | L'écran Programme a besoin des 22 concepts, alors que les fiches arrivent au fil des lots |
 | 2026-12-02 | Les fiches sont converties en HTML par `build_site_data` (paquet Python `markdown`), le HTML brut y est échappé | Rien à ajouter au site ; aucun script injecté depuis une fiche |
 | 2026-12-02 | `site/public/data/` est généré (CI et build), jamais commité | Une seule source : les YAML et Markdown |
+| 2026-12-02 | Site écrit à la main (pas de gabarit `create-vite`), sans routeur : un état d'écran suffit | Moins de fichiers et de dépendances |
+| 2026-12-02 | `npm run dev` et `npm run build` régénèrent d'abord les données (`tools.build_site_data`) | Le site ne peut pas partir avec des données périmées |
+| 2026-12-02 | Le service worker met en cache l'interface et `data/*.json` ; `registerType: prompt` affiche « Nouvelle version disponible » | Hors connexion complet, et mise à jour visible quand des questions sont publiées |
+| 2026-12-02 | Icône : `site/public/icons/icon.svg` (Q sur fond indigo), PNG générés une fois par un script Python sans dépendance, non conservé | Pas d'outil d'image à installer ; à refaire si l'icône change |

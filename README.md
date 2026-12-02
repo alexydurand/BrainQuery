@@ -16,6 +16,16 @@ uv run python -m tools.check_sql
 uv run python -m tools.build_site_data   # -> site/public/data/*.json
 ```
 
+## Lancer le site
+
+Il faut Node (version dans `.nvmrc`) et uv.
+
+```bash
+cd site
+npm install
+npm run dev
+```
+
 ## Contenu du dépôt
 
 - `questions/` : une question par fichier YAML, au format de `schema/question.schema.json`
@@ -23,6 +33,7 @@ uv run python -m tools.build_site_data   # -> site/public/data/*.json
 - `datasets/` : petits CSV pour les vérifications SQL (`datasets/ventes.csv` = table `ventes`)
 - `tools/` : `validate` (format et règles), `check_sql` (exécute les requêtes avec DuckDB), `build_site_data` (JSON du site)
 - `concepts/programme.yml` : les 7 domaines et 22 concepts, dans l'ordre d'apprentissage
+- `site/` : l'application (React, Vite, PWA)
 - `docs/` : cahier des charges, programme, avancement, décisions
 
 ## Licence
