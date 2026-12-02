@@ -47,3 +47,6 @@
 | 2026-12-02 | Icônes PNG produites avec Chrome sans interface (capture d'une page contenant le SVG) | Aucune nouvelle dépendance ; reprend le logo de `ui.tsx` |
 | 2026-12-02 | Licences confirmées par l'auteur : MIT pour le code, CC BY 4.0 pour le contenu | Réutilisation libre ; le contenu exige de citer l'auteur |
 | 2026-12-02 | iPhone : barre d'état `black-translucent`, la barre du haut de l'app s'étend sous l'heure ; point d'interrogation réduit (blanc sur l'icône, rouge dans l'app) ; barre mobile plus petite | Demande de l'auteur : app plus immersive. En thème clair, un point blanc serait invisible dans le logo de l'app |
+| 2026-12-02 | Parcours « Cours → QCM → Réviser » : accueil réduit à la prochaine étape ; onglet Cours séparé ; Programme fusionné dans Progrès | L'auteur se perdait : trop d'informations éparpillées |
+| 2026-12-02 | « Cours lu » = ouvert sur cet appareil (localStorage) ou au moins une question répondue (synchronisé via le journal) | Pas de nouvelle table Supabase ; sur un autre appareil, un cours ouvert sans réponse réapparaît « à lire » |
+| 2026-12-02 | `theme-color` mis à jour à chaque changement de thème | La barre d'état et le navigateur suivent le fond de l'app |

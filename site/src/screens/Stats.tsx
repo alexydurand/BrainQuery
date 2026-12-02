@@ -13,10 +13,10 @@ export function Stats({ content, cards, events, go }: ScreenProps) {
 
   return (
     <>
-      <Header title="Statistiques" />
+      <Header title="Progrès" />
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="lg:sticky lg:top-24">
-          <dl className="grid grid-cols-3 gap-2 border-t-2 border-b border-t-ink border-b-rule py-4 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-rule lg:py-0">
+          <dl className="grid grid-cols-3 gap-2 lg:grid-cols-1 lg:gap-0">
             <div className="flex flex-col-reverse lg:py-4">
               <dt className="text-sm text-muted">réponses</dt>
               <dd className="text-3xl font-extrabold tracking-tight md:text-4xl">{events.length}</dd>

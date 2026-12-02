@@ -30,6 +30,8 @@ Reste à faire pour la 1.0 :
 - [x] Refonte graphique (2026-12-02, demande de l'auteur) : direction « Sémiologie graphique », matrice de maîtrise, 60/30/10, texte à 18 px, thème clair/sombre avec bouton lune/soleil, barre du haut (ordinateur) et barre flottante (mobile), logo loupe. `PRODUCT.md` et brief dans `.impeccable/`. Icônes de l'app refaites (loupe et point d'interrogation rouge sur fond sombre, version maskable avec marge) et `theme_color` à `#121214`.
 - [x] README (2026-12-02) : problème posé, schéma d'architecture (Mermaid), installer son propre exemplaire, section « Limites ». Capture d'écran sur téléphone, exemple de bout en bout et `CONTRIBUTING.md` : après la 1.1.
 
+- [x] Retouches après test sur iPhone (2026-12-02, demande de l'auteur) : l'app passe sous la barre d'état et sa couleur suit le thème ; texte à 17 px ; traits de séparation supprimés ; navigation Accueil · Cours · Progrès · Réglages. L'accueil montre une seule « prochaine étape » (lire le cours → QCM → réviser) avec un bouton ; l'écran Cours liste les 22 cours (lu ✓, à lire, à relire, bientôt) ; Progrès fusionne Programme et Statistiques. Vérifié en captures à 390 px (Chrome sans interface), pas encore sur iPhone.
+
 **Version 1.0 terminée.**
 
 ## Versions suivantes

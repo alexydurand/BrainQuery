@@ -4,15 +4,15 @@ import { allEvents, recordAnswer } from "./core/db";
 import { replay } from "./core/sm2";
 import { sync } from "./core/sync";
 import type { AnswerEvent, Content } from "./core/types";
+import { Courses } from "./screens/Courses";
 import { Home } from "./screens/Home";
 import { Login } from "./screens/Login";
-import { Programme } from "./screens/Programme";
 import type { Screen } from "./screens/props";
 import { Session } from "./screens/Session";
 import { SettingsScreen } from "./screens/Settings";
 import { Sheet } from "./screens/Sheet";
 import { Stats } from "./screens/Stats";
-import { applyTheme, loadSettings, saveSettings, type Settings } from "./settings";
+import { applyTheme, loadRead, loadSettings, saveRead, saveSettings, type Settings } from "./settings";
 import { supabase, supabaseRemote } from "./supabase";
 import { btn, Icon, Logo, panel } from "./ui";
 
@@ -24,8 +24,8 @@ async function loadContent(): Promise<Content> {
 
 const TABS = [
   { name: "home", label: "Accueil" },
-  { name: "programme", label: "Programme" },
-  { name: "stats", label: "Statistiques" },
+  { name: "courses", label: "Cours" },
+  { name: "stats", label: "Progrès" },
   { name: "settings", label: "Réglages" },
 ] as const;
 
@@ -35,6 +35,7 @@ export default function App() {
   const [failed, setFailed] = useState(false);
   const [screen, setScreen] = useState<Screen>({ name: "home" });
   const [settings, setSettings] = useState<Settings>(loadSettings);
+  const [opened, setOpened] = useState<string[]>(loadRead);
   const [auth, setAuth] = useState<"loading" | "in" | "out">("loading");
   const [syncStatus, setSyncStatus] = useState("Pas encore synchronisé.");
   const {
@@ -86,6 +87,8 @@ export default function App() {
   }, [auth, runSync]);
 
   const cards = useMemo(() => replay(events), [events]);
+  const markRead = useCallback((id: string) => setOpened((prev) => (prev.includes(id) ? prev : [...prev, id])), []);
+  useEffect(() => saveRead(opened), [opened]);
 
   // the phone tab bar shrinks while the user scrolls down, and grows back as soon as they scroll up
   const [compact, setCompact] = useState(false);
@@ -113,7 +116,8 @@ export default function App() {
   if (failed) return <p className="p-6">Impossible de charger les questions. Vérifie ta connexion puis recharge la page.</p>;
   if (!content) return <p className="p-6 text-muted">Chargement…</p>;
 
-  const props = { content, cards, events, settings, go: setScreen };
+  const read = new Set([...opened, ...content.questions.filter((q) => cards.has(q.id)).map((q) => q.concept)]);
+  const props = { content, cards, events, settings, read, go: setScreen };
   const inSession = screen.name === "session";
   const dark = settings.theme === "dark" || (settings.theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
 
@@ -126,12 +130,12 @@ export default function App() {
       <Icon name={dark ? "sun" : "moon"} />
     </button>
   );
-  const isActive = (name: string) => screen.name === name || (name === "programme" && screen.name === "sheet");
+  const isActive = (name: string) => screen.name === name || (name === "courses" && screen.name === "sheet");
 
   return (
     <>
       {!inSession && (
-        <header className="sticky top-0 z-20 -mt-[env(safe-area-inset-top)] pt-[env(safe-area-inset-top)] border-b border-rule bg-paper/90 backdrop-blur-md">
+        <header className="sticky top-0 z-20 -mt-[env(safe-area-inset-top)] pt-[env(safe-area-inset-top)] bg-paper/90 backdrop-blur-md">
           <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5 md:px-8">
             <button onClick={() => setScreen({ name: "home" })} className="flex items-center gap-2.5" aria-label="BrainQuery, accueil">
               <Logo />
@@ -168,8 +172,8 @@ export default function App() {
         )}
 
         {screen.name === "home" && <Home {...props} />}
-        {screen.name === "programme" && <Programme {...props} />}
-        {screen.name === "sheet" && <Sheet {...props} conceptId={screen.conceptId} />}
+        {screen.name === "courses" && <Courses {...props} />}
+        {screen.name === "sheet" && <Sheet {...props} conceptId={screen.conceptId} onRead={markRead} />}
         {screen.name === "stats" && <Stats {...props} />}
         {screen.name === "settings" && <SettingsScreen {...props} onChange={setSettings} syncStatus={syncStatus} onSync={runSync} onLogout={() => client.auth.signOut()} />}
         {screen.name === "session" && (

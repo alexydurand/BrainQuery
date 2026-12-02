@@ -27,7 +27,7 @@ export function Login({ client }: { client: NonNullable<typeof supabase> }) {
       <Logo className="mb-5 h-14 w-14" />
       <h1 className="text-4xl leading-none font-extrabold tracking-tight">BrainQuery</h1>
       <p className="mt-3 mb-8 text-lg text-muted">QCM Data & BI sourcés, datés et contrôlés.</p>
-      <form onSubmit={submit} className={`border-t-2 border-ink pt-6 space-y-5`}>
+      <form onSubmit={submit} className={`pt-2 space-y-5`}>
         <label className="block">
           <span className="font-semibold">E-mail</span>
           <input className={input} type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />

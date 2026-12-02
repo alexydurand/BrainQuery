@@ -11,8 +11,8 @@ export const btn = {
   link: "underline decoration-ink/40 decoration-2 underline-offset-4 hover:decoration-ink",
 };
 
-/** A section opened by a heavy ink rule. */
-export const block = "border-t-2 border-ink pt-4";
+/** Spacing between sections: no rules, white space separates them. */
+export const block = "pt-2";
 
 /** A card, kept for what deserves its own box: the next action, key numbers, a group of settings. */
 export const panel = "rounded-lg border border-rule bg-surface p-5 md:p-6";
@@ -26,7 +26,7 @@ const ICONS = {
   chevron: "M6 9l6 6 6-6",
   // navigation icons drawn after Lucide (ISC licence), same 2px stroke as the rest
   home: "M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM15 21v-7a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v7",
-  programme: "M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z",
+  courses: "M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z",
   stats: "M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3",
   settings: "M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4",
 };
@@ -84,7 +84,7 @@ export function Matrix({ concepts, questions, cards, currentId, onOpen }: { conc
         const current = c.id === currentId;
         return (
           <li key={c.id}>
-            <button onClick={() => onOpen(c.id)} className="group grid w-full grid-cols-[1.75rem_minmax(0,1fr)] items-center gap-x-2.5 py-2 text-left sm:flex sm:gap-3">
+            <button onClick={() => onOpen(c.id)} className="group grid w-full grid-cols-[1.75rem_minmax(0,1fr)] items-baseline gap-x-2.5 py-2 text-left sm:flex sm:gap-3">
               <span className={`w-7 shrink-0 font-mono text-xs ${current ? "text-accent" : "text-muted"}`}>{String(c.order).padStart(2, "0")}</span>
               <span className={`min-w-0 flex-1 leading-snug group-hover:underline sm:max-w-72 ${current ? "font-bold" : ""}`}>{c.title}</span>
               {qs.length === 0 ? (

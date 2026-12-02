@@ -46,9 +46,9 @@
   --font-mono: "Martian Mono", ui-monospace, monospace;
 }
 
-/* Larger reading size everywhere: every rem-based size scales with it (16px -> 18px). */
+/* Larger reading size everywhere: every rem-based size scales with it (16px -> 17px). */
 html {
-  font-size: 112.5%;
+  font-size: 106.25%;
 }
 
 body {
@@ -71,8 +71,8 @@ body {
 .sheet {
   max-width: 68ch;
 }
-.sheet h1 { @apply mb-4 text-3xl leading-tight font-extrabold tracking-tight; }
-.sheet h2 { @apply mt-8 mb-2 border-t-2 border-ink pt-3 text-xl font-bold; }
+.sheet h1 { display: none; } /* the screen header already shows the course title */
+.sheet h2 { @apply mt-8 mb-2 text-xl font-bold; }
 .sheet p, .sheet ul { @apply my-3 leading-relaxed; }
 .sheet ul { @apply list-disc pl-5; }
 .sheet li { @apply my-1; }

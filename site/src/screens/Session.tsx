@@ -218,7 +218,7 @@ function Bilan({ content, go, title, results, seconds }: Pick<ScreenProps, "cont
 
       <section className={`${block} mt-6`}>
         <h2 className="mb-2 text-lg font-bold">Par concept</h2>
-        <ul className="divide-y divide-rule">
+        <ul className="space-y-1">
           {[...byConcept].map(([id, s]) => (
             <li key={id} className="flex justify-between gap-3 py-2">
               <span>{title_(id)}</span>

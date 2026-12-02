@@ -26,4 +26,25 @@ export function saveSettings(s: Settings) {
 export function applyTheme(theme: Theme) {
   const dark = theme === "dark" || (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.classList.toggle("dark", dark);
+  // the phone's status bar and browser chrome follow the app's background
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#121214" : "#fafaf8");
+}
+
+// Courses opened on this device (not synced: answering a question also counts as reading its course).
+const READ_KEY = "brainquery.read";
+
+export function loadRead(): string[] {
+  try {
+    return JSON.parse(localStorage.getItem(READ_KEY) ?? "[]");
+  } catch {
+    return [];
+  }
+}
+
+export function saveRead(ids: string[]) {
+  try {
+    localStorage.setItem(READ_KEY, JSON.stringify(ids));
+  } catch {
+    // private mode: kept for this visit only
+  }
 }

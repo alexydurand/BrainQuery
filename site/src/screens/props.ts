@@ -3,7 +3,7 @@ import type { AnswerEvent, Content, Question } from "../core/types";
 import type { Settings } from "../settings";
 
 export type Screen =
-  | { name: "home" | "programme" | "stats" | "settings" }
+  | { name: "home" | "courses" | "stats" | "settings" }
   | { name: "sheet"; conceptId: string }
   | { name: "session"; id: string; title: string; questions: Question[] };
 
@@ -12,6 +12,8 @@ export type ScreenProps = {
   cards: Map<string, Card>;
   events: AnswerEvent[];
   settings: Settings;
+  /** Courses read: opened on this device, or with at least one answered question. */
+  read: Set<string>;
   go: (s: Screen) => void;
 };
 
