@@ -1,41 +1,112 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRegisterSW } from "virtual:pwa-register/react";
+import { allEvents, recordAnswer } from "./core/db";
+import { replay } from "./core/sm2";
+import type { AnswerEvent, Content } from "./core/types";
+import { Home } from "./screens/Home";
+import { Programme } from "./screens/Programme";
+import type { Screen } from "./screens/props";
+import { Session } from "./screens/Session";
+import { SettingsScreen } from "./screens/Settings";
+import { Sheet } from "./screens/Sheet";
+import { Stats } from "./screens/Stats";
+import { applyTheme, loadSettings, saveSettings, type Settings } from "./settings";
+import { btn } from "./ui";
 
-type Concepts = { concepts: { id: string; title: string; question_count: number }[] };
+
+async function loadContent(): Promise<Content> {
+  const get = (f: string) => fetch(`/data/${f}`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(f))));
+  const [questions, { concepts, domains }] = await Promise.all([get("questions.json"), get("concepts.json")]);
+  return { questions, concepts, domains };
+}
+
+const TABS = [
+  { name: "home", label: "Accueil" },
+  { name: "programme", label: "Programme" },
+  { name: "stats", label: "Statistiques" },
+  { name: "settings", label: "Réglages" },
+] as const;
 
 export default function App() {
-  const [data, setData] = useState<Concepts | null>(null);
-  const [error, setError] = useState(false);
+  const [content, setContent] = useState<Content | null>(null);
+  const [events, setEvents] = useState<AnswerEvent[]>([]);
+  const [failed, setFailed] = useState(false);
+  const [screen, setScreen] = useState<Screen>({ name: "home" });
+  const [settings, setSettings] = useState<Settings>(loadSettings);
   const {
     needRefresh: [needRefresh],
     updateServiceWorker,
   } = useRegisterSW();
 
   useEffect(() => {
-    fetch("/data/concepts.json")
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(setData, () => setError(true));
+    Promise.all([loadContent(), allEvents()]).then(([c, e]) => {
+      setContent(c);
+      setEvents(e);
+    }, () => setFailed(true));
   }, []);
 
-  const questions = data?.concepts.reduce((n, c) => n + c.question_count, 0) ?? 0;
+  useEffect(() => {
+    applyTheme(settings.theme);
+    saveSettings(settings);
+    const media = matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => applyTheme(settings.theme);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, [settings]);
+
+  const cards = useMemo(() => replay(events), [events]);
+
+  const answer = async (e: AnswerEvent) => {
+    await recordAnswer(e);
+    setEvents((prev) => [...prev, e]);
+  };
+
+  if (failed) return <p className="p-4">Impossible de charger les questions. Vérifie ta connexion puis recharge la page.</p>;
+  if (!content) return <p className="p-4 text-slate-500">Chargement…</p>;
+
+  const props = { content, cards, events, settings, go: setScreen };
+  const inSession = screen.name === "session";
 
   return (
-    <main className="mx-auto max-w-xl p-4">
+    <div className={`mx-auto max-w-2xl px-4 pt-4 ${inSession ? "pb-8" : "pb-24"}`}>
       {needRefresh && (
-        <div role="status" className="mb-4 flex items-center justify-between gap-2 rounded-lg bg-indigo-100 p-3 text-indigo-950 dark:bg-indigo-900 dark:text-indigo-50">
-          <span>Nouvelle version disponible (nouvelles questions).</span>
-          <button className="rounded-md bg-indigo-700 px-3 py-1 font-medium text-white" onClick={() => updateServiceWorker(true)}>
+        <div role="status" className="mb-4 flex items-center justify-between gap-2 rounded-xl bg-indigo-100 p-3 text-indigo-950 dark:bg-indigo-950 dark:text-indigo-50">
+          <span>Nouvelles questions disponibles.</span>
+          <button className={btn.primary + " py-1.5"} onClick={() => updateServiceWorker(true)}>
             Recharger
           </button>
         </div>
       )}
-      <h1 className="text-2xl font-bold">BrainQuery</h1>
-      {error && <p className="mt-2">Impossible de charger les données.</p>}
-      {data && (
-        <p className="mt-2">
-          {data.concepts.length} concepts, {questions} questions.
-        </p>
+
+      {screen.name === "home" && <Home {...props} />}
+      {screen.name === "programme" && <Programme {...props} />}
+      {screen.name === "sheet" && <Sheet {...props} conceptId={screen.conceptId} />}
+      {screen.name === "stats" && <Stats {...props} />}
+      {screen.name === "settings" && <SettingsScreen {...props} onChange={setSettings} />}
+      {screen.name === "session" && (
+        <Session key={screen.id} {...props} sessionId={screen.id} title={screen.title} questions={screen.questions} onAnswer={answer} />
       )}
-    </main>
+
+      {!inSession && (
+        <nav className="fixed inset-x-0 bottom-0 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+          <ul className="mx-auto flex max-w-2xl">
+            {TABS.map((t) => {
+              const active = screen.name === t.name || (t.name === "programme" && screen.name === "sheet");
+              return (
+                <li key={t.name} className="flex-1">
+                  <button
+                    onClick={() => setScreen({ name: t.name })}
+                    aria-current={active ? "page" : undefined}
+                    className={`w-full py-3 text-sm ${active ? "font-semibold text-indigo-700 dark:text-indigo-300" : "text-slate-600 dark:text-slate-400"}`}
+                  >
+                    {t.label}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
+    </div>
   );
 }

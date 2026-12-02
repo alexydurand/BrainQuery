@@ -98,6 +98,13 @@ def test_on_key_is_not_a_boolean():
     }
 
 
+def test_programme_title_with_unquoted_comma_fails(tmp_path):
+    root = make_repo(tmp_path, VALID)
+    p = root / "concepts" / "programme.yml"
+    p.write_text(p.read_text().replace("title: Plus tard}", "title: Plus, tard}"))
+    assert any("quote titles with commas" in e for e in validate_repo(root))
+
+
 def test_sheet_must_be_in_programme(tmp_path):
     root = make_repo(tmp_path, VALID)
     (root / "concepts" / "c09-orphan.md").write_text("---\nid: c09-orphan\ndomain: sql-analytique\n---\n")

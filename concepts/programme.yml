@@ -16,11 +16,11 @@ concepts:
   - {order: 5, id: c05-explain-index, domain: sql-analytique, title: Plan d'exécution et index}
   - {order: 6, id: c06-schema-etoile, domain: modelisation-qualite, title: Schéma en étoile}
   - {order: 7, id: c07-scd, domain: modelisation-qualite, title: Dimensions à évolution lente}
-  - {order: 8, id: c08-etl-elt, domain: modelisation-qualite, title: ETL, ELT, lots et temps réel}
+  - {order: 8, id: c08-etl-elt, domain: modelisation-qualite, title: "ETL, ELT, lots et temps réel"}
   - {order: 9, id: c09-qualite-donnees, domain: modelisation-qualite, title: Qualité des données}
-  - {order: 10, id: c10-gouvernance-rgpd, domain: modelisation-qualite, title: Gouvernance, lignage et RGPD}
+  - {order: 10, id: c10-gouvernance-rgpd, domain: modelisation-qualite, title: "Gouvernance, lignage et RGPD"}
   - {order: 11, id: c11-pandas, domain: python-fichiers, title: "pandas : nettoyage et agrégats"}
-  - {order: 12, id: c12-fichiers-duckdb, domain: python-fichiers, title: Fichiers (CSV, Parquet) et DuckDB}
+  - {order: 12, id: c12-fichiers-duckdb, domain: python-fichiers, title: "Fichiers (CSV, Parquet) et DuckDB"}
   - {order: 13, id: c13-bigquery-facturation, domain: cloud-ingenierie, title: "BigQuery : fonctionnement et facturation"}
   - {order: 14, id: c14-bigquery-partitionnement, domain: cloud-ingenierie, title: "BigQuery : partitionnement et clustering"}
   - {order: 15, id: c15-dbt-modeles, domain: cloud-ingenierie, title: "dbt : modèles et matérialisations"}

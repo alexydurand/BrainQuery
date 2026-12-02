@@ -24,4 +24,9 @@
 | 2026-12-02 | Séance du jour : révisions dues (la plus en retard d'abord), puis nouvelles questions du concept en cours, coupé à la taille de séance | Règle du cahier (7.2 « Progression »), sans aléatoire pour rester testable |
 | 2026-12-02 | IndexedDB sans bibliothèque ; une connexion ouverte et refermée par opération | Moins de 80 lignes, aucune dépendance, et chaque test repart d'une base vide |
 | 2026-12-02 | `fake-indexeddb` (dépendance de développement) pour tester IndexedDB sous Node | Accord de l'auteur ; absent du site publié |
+| 2026-12-02 | `prism-react-renderer` pour colorer SQL et Python ; le DAX reste en texte brut | Accord de l'auteur ; DAX absent de Prism, à revoir au lot 4 |
+| 2026-12-02 | Les 4 options sont mélangées à chaque affichage ; l'ordre est gardé dans l'état de l'écran | Évite d'apprendre la position de la bonne réponse ; jamais remélangé en cours de question |
+| 2026-12-02 | Réglages (taille de séance, thème) dans `localStorage`, propres à l'appareil | Préférences non critiques, pas besoin de les synchroniser |
+| 2026-12-02 | « Séance libre » = questions tirées au hasard parmi toutes ; « Revoir les erreurs » = questions dont la dernière réponse est fausse ; la fiche lance les questions du concept, jamais vues d'abord | Le cahier ne précise pas ; règles simples |
+| 2026-12-02 | `validate` exige exactement `order, id, domain, title` pour chaque concept de `programme.yml` | Une virgule non protégée dans `{…}` coupait 3 titres sans erreur |
 

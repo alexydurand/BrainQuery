@@ -35,6 +35,10 @@ export type Question = {
   independent_check?: { result: "pass" | "fail"; on: string };
 };
 
+export type Domain = { id: string; label: string; kind: "durable" | "perissable" };
+
+export type Content = { questions: Question[]; concepts: Concept[]; domains: Domain[] };
+
 export type Concept = {
   order: number;
   id: string;

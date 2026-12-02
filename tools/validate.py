@@ -50,6 +50,10 @@ def validate_repo(root: Path) -> list[str]:
     errors = []
     seen_texts = {}
     programme = {c["id"]: c for c in load_programme(root)["concepts"]}
+    for c in programme.values():
+        # an unquoted comma in a {...} entry silently splits the title into extra keys
+        if set(c) != {"order", "id", "domain", "title"}:
+            errors.append(f"programme.yml: {c['id']} must have exactly order, id, domain, title (quote titles with commas)")
 
     for sheet in sorted((root / "concepts").glob("*.md")):
         try:

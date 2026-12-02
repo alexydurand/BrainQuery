@@ -1,0 +1,29 @@
+import { DEFAULT_SESSION_SIZE } from "./core/session";
+
+// Per-device preferences: localStorage is enough (not synced, not critical).
+export type Theme = "system" | "light" | "dark";
+export type Settings = { sessionSize: number; theme: Theme };
+
+const KEY = "brainquery.settings";
+const DEFAULTS: Settings = { sessionSize: DEFAULT_SESSION_SIZE, theme: "system" };
+
+export function loadSettings(): Settings {
+  try {
+    return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") };
+  } catch {
+    return DEFAULTS;
+  }
+}
+
+export function saveSettings(s: Settings) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(s));
+  } catch {
+    // private mode: the setting lasts for this visit only
+  }
+}
+
+export function applyTheme(theme: Theme) {
+  const dark = theme === "dark" || (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark", dark);
+}
