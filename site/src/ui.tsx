@@ -37,8 +37,10 @@ export function Logo({ className = "h-8 w-8" }: { className?: string }) {
     <svg viewBox="0 0 32 32" fill="none" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
       <circle cx="14" cy="14" r="10.5" stroke="currentColor" />
       <path d="M21.5 21.5L29 29" stroke="currentColor" />
-      <path d="M10.6 10.8a3.5 3.5 0 1 1 4.9 3.2c-.9.4-1.5 1.1-1.5 2v.6" stroke="var(--accent)" strokeWidth={2.6} />
+      <g transform="translate(14 14) scale(0.75) translate(-14 -14)">
+        <path d="M10.6 10.8a3.5 3.5 0 1 1 4.9 3.2c-.9.4-1.5 1.1-1.5 2v.6" stroke="var(--accent)" strokeWidth={2.6} />
       <circle cx="14" cy="20.2" r="1.5" fill="var(--accent)" />
+      </g>
     </svg>
   );
 }

@@ -131,7 +131,7 @@ export default function App() {
   return (
     <>
       {!inSession && (
-        <header className="sticky top-0 z-20 border-b border-rule bg-paper/90 backdrop-blur-md">
+        <header className="sticky top-0 z-20 -mt-[env(safe-area-inset-top)] pt-[env(safe-area-inset-top)] border-b border-rule bg-paper/90 backdrop-blur-md">
           <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5 md:px-8">
             <button onClick={() => setScreen({ name: "home" })} className="flex items-center gap-2.5" aria-label="BrainQuery, accueil">
               <Logo />
@@ -184,16 +184,16 @@ export default function App() {
           className={`fixed inset-x-0 z-20 mx-auto w-fit origin-bottom transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${compact ? "scale-[0.82]" : ""}`}
           style={{ bottom: "calc(env(safe-area-inset-bottom) + 12px)" }}
         >
-          <ul className="flex gap-1 rounded-full border border-rule bg-surface/90 p-1.5 shadow-[0_2px_6px_rgb(0_0_0/0.08),0_16px_40px_-12px_rgb(0_0_0/0.35)] backdrop-blur-md">
+          <ul className="flex gap-1 rounded-full border border-rule bg-surface/90 p-1 shadow-[0_2px_6px_rgb(0_0_0/0.08),0_16px_40px_-12px_rgb(0_0_0/0.35)] backdrop-blur-md">
             {TABS.map((t) => (
               <li key={t.name}>
                 <button
                   onClick={() => setScreen({ name: t.name })}
                   aria-current={isActive(t.name) ? "page" : undefined}
                   aria-label={t.label}
-                  className={`flex h-14 w-[4.25rem] items-center justify-center rounded-full ${isActive(t.name) ? "bg-ink text-paper" : "text-muted hover:text-ink"}`}
+                  className={`flex h-12 w-[3.75rem] items-center justify-center rounded-full ${isActive(t.name) ? "bg-ink text-paper" : "text-muted hover:text-ink"}`}
                 >
-                  <Icon name={t.name} className="h-6 w-6" />
+                  <Icon name={t.name} className="h-[1.35rem] w-[1.35rem]" />
                 </button>
               </li>
             ))}

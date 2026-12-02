@@ -46,3 +46,4 @@
 | 2026-12-02 | Navigation : barre en haut sur ordinateur ; barre flottante à icônes sur mobile, qui rétrécit au défilement vers le bas | Demande de l'auteur (modèle : barre d'Instagram) |
 | 2026-12-02 | Icônes PNG produites avec Chrome sans interface (capture d'une page contenant le SVG) | Aucune nouvelle dépendance ; reprend le logo de `ui.tsx` |
 | 2026-12-02 | Licences confirmées par l'auteur : MIT pour le code, CC BY 4.0 pour le contenu | Réutilisation libre ; le contenu exige de citer l'auteur |
+| 2026-12-02 | iPhone : barre d'état `black-translucent`, la barre du haut de l'app s'étend sous l'heure ; point d'interrogation réduit (blanc sur l'icône, rouge dans l'app) ; barre mobile plus petite | Demande de l'auteur : app plus immersive. En thème clair, un point blanc serait invisible dans le logo de l'app |
