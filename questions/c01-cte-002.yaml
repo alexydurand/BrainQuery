@@ -1,0 +1,52 @@
+id: c01-cte-002
+concept: c01-cte
+domain: sql-analytique
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "La table ventes contient 8 lignes réparties sur 4 régions (Nord 200, Sud 450, Est 100, Ouest 290 au total). Quel nombre renvoie cette requête ?"
+code:
+  language: sql
+  text: |
+    WITH total_region AS (
+      SELECT region, SUM(montant) AS total
+      FROM ventes
+      GROUP BY region
+    ), grandes_regions AS (
+      SELECT region
+      FROM total_region
+      WHERE total > (SELECT AVG(total) FROM total_region)
+    )
+    SELECT COUNT(*) FROM grandes_regions;
+options:
+  - "1"
+  - "2"
+  - "3"
+  - "4"
+correct_index: 1
+explanation: >-
+  total_region donne un total par région (200, 450, 100, 290), dont la moyenne vaut 260.
+  grandes_regions lit total_region et garde les régions au-dessus de 260 : Sud et Ouest, soit 2.
+  1 serait la réponse si on ne gardait que la région au total maximal.
+  3 serait la réponse avec le seuil SUM(total)/10 (104) de l'exemple de la documentation, pas avec AVG.
+  4 serait la réponse sans le filtre WHERE : toutes les régions.
+key_takeaway: "Une CTE peut lire une CTE définie avant elle : on enchaîne les étapes comme un pipeline."
+sources:
+  - url: https://www.postgresql.org/docs/current/queries-with.html
+    quote: "the output of regional_sales is used in top_regions and the output of top_regions is used in the primary SELECT query."
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+check:
+  dataset: datasets/ventes.csv
+  query: |
+    WITH total_region AS (
+      SELECT region, SUM(montant) AS total
+      FROM ventes
+      GROUP BY region
+    ), grandes_regions AS (
+      SELECT region
+      FROM total_region
+      WHERE total > (SELECT AVG(total) FROM total_region)
+    )
+    SELECT COUNT(*) FROM grandes_regions;
+  expected_result: "2"

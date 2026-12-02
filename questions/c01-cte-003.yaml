@@ -1,0 +1,39 @@
+id: c01-cte-003
+concept: c01-cte
+domain: sql-analytique
+kind: durable
+difficulty: intermediaire
+format: debug
+question: "On exécute ce script. La première instruction fonctionne, la seconde échoue. Pourquoi ?"
+code:
+  language: sql
+  text: |
+    WITH total_region AS (
+      SELECT region, SUM(montant) AS total
+      FROM ventes
+      GROUP BY region
+    )
+    SELECT * FROM total_region WHERE total > 200;
+
+    SELECT AVG(total) FROM total_region;
+options:
+  - "Une CTE ne peut être lue qu'une seule fois, et la première instruction l'a déjà lue"
+  - "total_region n'existe que pour l'instruction à laquelle le WITH est attaché"
+  - "AVG ne peut pas s'appliquer à une colonne calculée par SUM"
+  - "Il manque le mot-clé MATERIALIZED pour conserver total_region après la première instruction"
+correct_index: 1
+explanation: >-
+  Une CTE se comporte comme une table temporaire qui n'existe que pour une seule requête :
+  après le point-virgule, total_region n'existe plus, d'où l'erreur « relation inconnue ».
+  « Lue une seule fois » est faux : une CTE peut être lue plusieurs fois, mais dans la même requête.
+  « AVG sur SUM » est faux : total est une colonne comme une autre, AVG(total) marcherait dans la même requête.
+  « MATERIALIZED » est faux : ce mot-clé choisit comment la CTE est calculée, il ne prolonge pas sa durée de vie.
+key_takeaway: "Une CTE vit le temps d'une requête ; pour réutiliser un résultat entre requêtes, il faut une vue ou une table."
+sources:
+  - url: https://www.postgresql.org/docs/current/queries-with.html
+    quote: "can be thought of as defining temporary tables that exist just for one query."
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+independent_check:
+  result: pass
+  on: 2026-12-02

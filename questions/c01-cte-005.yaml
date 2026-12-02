@@ -1,0 +1,40 @@
+id: c01-cte-005
+concept: c01-cte
+domain: sql-analytique
+kind: durable
+difficulty: avance
+format: mise-en-situation
+question: "En PostgreSQL, big_table a un index sur key. Cette requête est lente : l'index n'est pas utilisé. Quelle modification la rend efficace ?"
+code:
+  language: sql
+  text: |
+    WITH w AS (
+      SELECT * FROM big_table
+    )
+    SELECT * FROM w AS w1 JOIN w AS w2 ON w1.key = w2.ref
+    WHERE w2.key = 123;
+options:
+  - "Écrire WITH w AS MATERIALIZED (...) pour forcer un calcul unique de w"
+  - "Écrire WITH w AS NOT MATERIALIZED (...) pour que le filtre s'applique directement à big_table"
+  - "Créer un index sur la colonne key de la CTE w"
+  - "Écrire WITH RECURSIVE pour que w puisse se joindre à elle-même"
+correct_index: 1
+explanation: >-
+  w est lue deux fois, donc PostgreSQL la matérialise : une copie temporaire de big_table, jointe à elle-même,
+  sans aucun index. Avec NOT MATERIALIZED, w est intégrée à la requête principale et le filtre
+  w2.key = 123 s'applique directement à big_table, qui peut utiliser son index.
+  « MATERIALIZED » est faux : c'est déjà le comportement actuel, la cause de la lenteur.
+  « Index sur la CTE » est faux : une CTE n'est pas une table, on ne peut pas l'indexer.
+  « WITH RECURSIVE » est faux : RECURSIVE sert à lire sa propre sortie, pas à une auto-jointure, qui marche déjà.
+key_takeaway: "Une CTE matérialisée perd les index de ses tables : NOT MATERIALIZED laisse les filtres descendre jusqu'à la table."
+sources:
+  - url: https://www.postgresql.org/docs/current/queries-with.html
+    quote: "producing a temporary copy of big_table that is then joined with itself — without benefit of any index."
+    retrieved_on: 2026-12-02
+  - url: https://www.postgresql.org/docs/current/queries-with.html
+    quote: "so that the parent query's restrictions can be applied directly to scans of big_table."
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+independent_check:
+  result: pass
+  on: 2026-12-02

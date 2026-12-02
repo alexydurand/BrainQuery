@@ -1,0 +1,26 @@
+# BrainQuery
+
+QCM Data & BI **sourcés, datés et contrôlés** : chaque question cite une page officielle (citation mot pour mot) ou se vérifie en exécutant du SQL. Version 0.1 : fondations (schéma, validateur, CI) et concept 1.
+
+## Lancer les contrôles
+
+Il faut [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync
+uv run pytest -q
+uv run python -m tools.validate
+uv run python -m tools.check_sql
+```
+
+## Contenu du dépôt
+
+- `questions/` : une question par fichier YAML, au format de `schema/question.schema.json`
+- `concepts/` : une fiche par concept, à lire avant les questions
+- `datasets/` : petits CSV pour les vérifications SQL (`datasets/ventes.csv` = table `ventes`)
+- `tools/` : `validate` (format et règles), `check_sql` (exécute les requêtes avec DuckDB)
+- `docs/` : cahier des charges, programme, avancement, décisions
+
+## Licence
+
+Code : MIT. Contenu (`questions/`, `concepts/`, `datasets/`) : CC BY 4.0. Voir `LICENSE`.

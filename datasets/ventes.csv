@@ -1,0 +1,9 @@
+region,produit,montant
+Nord,cafe,120
+Nord,the,80
+Sud,cafe,300
+Sud,chocolat,150
+Est,the,60
+Est,cafe,40
+Ouest,chocolat,200
+Ouest,cafe,90

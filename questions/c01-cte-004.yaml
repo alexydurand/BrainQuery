@@ -1,0 +1,31 @@
+id: c01-cte-004
+concept: c01-cte
+domain: sql-analytique
+kind: durable
+difficulty: avance
+format: conceptuelle
+question: "En PostgreSQL, une CTE non récursive, sans effet de bord et sans mot-clé MATERIALIZED, est lue deux fois par la requête principale. Que fait PostgreSQL par défaut ?"
+options:
+  - "Il l'intègre à la requête principale à chacun des deux endroits, comme une sous-requête"
+  - "Il la recalcule à chaque lecture, soit deux fois"
+  - "Il refuse la requête : une CTE ne peut être lue qu'une fois"
+  - "Il la calcule une seule fois (matérialisation), puis relit ce résultat aux deux endroits"
+correct_index: 3
+explanation: >-
+  Par défaut, PostgreSQL n'intègre (folding) une CTE dans la requête principale que si elle est lue une seule fois.
+  Lue deux fois, elle est matérialisée : calculée une fois par exécution, puis relue.
+  « Intégrée aux deux endroits » est le comportement de NOT MATERIALIZED, pas celui par défaut avec deux lectures.
+  « Recalculée à chaque lecture » est faux : une CTE est normalement évaluée une seule fois par exécution.
+  « Refusée » est faux : lire une CTE plusieurs fois est permis, c'est même un de ses usages.
+key_takeaway: "PostgreSQL : CTE lue une fois → intégrée ; lue plusieurs fois → matérialisée, sauf MATERIALIZED ou NOT MATERIALIZED explicite."
+sources:
+  - url: https://www.postgresql.org/docs/current/queries-with.html
+    quote: "By default, this happens if the parent query references the WITH query just once, but not if it references the WITH query more than once."
+    retrieved_on: 2026-12-02
+  - url: https://www.postgresql.org/docs/current/queries-with.html
+    quote: "they are normally evaluated only once per execution of the parent query, even if they are referred to more than once"
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+independent_check:
+  result: pass
+  on: 2026-12-02

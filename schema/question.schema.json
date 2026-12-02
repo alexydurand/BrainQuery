@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BrainQuery question",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "concept", "domain", "kind", "difficulty", "format", "question", "options", "correct_index", "explanation", "key_takeaway", "verified_on"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^c[0-9]{2}-[a-z0-9-]+-[0-9]{3}$" },
+    "concept": { "type": "string", "pattern": "^c[0-9]{2}-[a-z0-9-]+$" },
+    "domain": { "enum": ["sql-analytique", "modelisation-qualite", "python-fichiers", "cloud-ingenierie", "bi-restitution", "machine-learning", "ia-appliquee"] },
+    "kind": { "enum": ["durable", "perissable"] },
+    "difficulty": { "enum": ["intermediaire", "avance"] },
+    "format": { "enum": ["conceptuelle", "debug", "mise-en-situation"] },
+    "question": { "type": "string", "minLength": 10 },
+    "code": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["language", "text"],
+      "properties": {
+        "language": { "enum": ["sql", "python", "dax"] },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "options": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "string", "minLength": 1 } },
+    "correct_index": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "explanation": { "type": "string", "minLength": 20 },
+    "key_takeaway": { "type": "string", "minLength": 10 },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "quote", "retrieved_on"],
+        "properties": {
+          "url": { "type": "string", "pattern": "^https://" },
+          "quote": { "type": "string", "minLength": 1, "pattern": "^\\s*\\S+(\\s+\\S+){0,24}\\s*$" },
+          "retrieved_on": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "tool": { "type": "string", "minLength": 1 },
+    "tech_status": { "enum": ["ga", "preview", "deprecated"] },
+    "verified_on": { "type": "string", "format": "date" },
+    "review_after": { "type": "string", "format": "date" },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset", "query", "expected_result"],
+      "properties": {
+        "dataset": { "type": "string", "pattern": "^datasets/[a-z0-9_]+\\.csv$" },
+        "query": { "type": "string", "minLength": 1 },
+        "expected_result": { "type": "string", "minLength": 1 }
+      }
+    },
+    "independent_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result", "on"],
+      "properties": {
+        "result": { "enum": ["pass", "fail"] },
+        "on": { "type": "string", "format": "date" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "not": { "required": ["check"] } },
+      "then": {
+        "required": ["sources", "independent_check"],
+        "properties": { "independent_check": { "properties": { "result": { "const": "pass" } } } }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "perissable" } } },
+      "then": { "required": ["tool", "tech_status", "review_after"] },
+      "else": { "properties": { "tool": false, "tech_status": false, "review_after": false } }
+    }
+  ]
+}
