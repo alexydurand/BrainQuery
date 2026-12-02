@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import type { supabase } from "../supabase";
-import { btn, card } from "../ui";
+import { btn, Logo } from "../ui";
 
 export function Login({ client }: { client: NonNullable<typeof supabase> }) {
   const [email, setEmail] = useState("");
@@ -20,31 +20,32 @@ export function Login({ client }: { client: NonNullable<typeof supabase> }) {
     else setError("Serveur injoignable pour le moment. Réessaie dans un instant.");
   };
 
-  const input = "mt-1 w-full rounded-lg border border-slate-300 bg-white p-3 dark:border-slate-700 dark:bg-slate-950";
+  const input = "mt-2 w-full rounded border-2 border-ink bg-paper p-3";
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-4">
-      <img src="/icons/icon.svg" alt="" className="mx-auto mb-4 h-16 w-16" />
-      <h1 className="mb-6 text-center text-2xl font-bold">BrainQuery</h1>
-      <form onSubmit={submit} className={`${card} space-y-4`}>
+    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-5">
+      <Logo className="mb-5 h-14 w-14" />
+      <h1 className="text-4xl leading-none font-extrabold tracking-tight">BrainQuery</h1>
+      <p className="mt-3 mb-8 text-lg text-muted">QCM Data & BI sourcés, datés et contrôlés.</p>
+      <form onSubmit={submit} className={`border-t-2 border-ink pt-6 space-y-5`}>
         <label className="block">
-          <span className="text-sm font-medium">E-mail</span>
+          <span className="font-semibold">E-mail</span>
           <input className={input} type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
         </label>
         <label className="block">
-          <span className="text-sm font-medium">Mot de passe</span>
+          <span className="font-semibold">Mot de passe</span>
           <input className={input} type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
         </label>
         {error && (
-          <p role="alert" className="text-sm text-rose-700 dark:text-rose-400">
+          <p role="alert" className="font-semibold text-accent">
             {error}
           </p>
         )}
-        <button className={`${btn.primary} w-full`} disabled={busy}>
+        <button className={`${btn.primary} w-full text-lg`} disabled={busy}>
           {busy ? "Connexion…" : "Se connecter"}
         </button>
       </form>
-      <p className="mt-4 text-center text-xs text-slate-500">Application personnelle : les inscriptions sont fermées.</p>
+      <p className="mt-6 text-sm text-muted">Application personnelle : les inscriptions sont fermées.</p>
     </main>
   );
 }

@@ -1,4 +1,4 @@
-import { btn, card, Header } from "../ui";
+import { btn, Header } from "../ui";
 import { session, type ScreenProps } from "./props";
 
 export function Sheet({ content, cards, settings, go, conceptId }: ScreenProps & { conceptId: string }) {
@@ -13,20 +13,21 @@ export function Sheet({ content, cards, settings, go, conceptId }: ScreenProps &
 
   return (
     <>
-      <Header title={`${concept.order}. ${concept.title}`} onBack={() => go({ name: "programme" })} />
+      <Header title={concept.title} onBack={() => go({ name: "programme" })} />
+      <p className="-mt-4 mb-6 font-mono text-xs text-muted">Concept {String(concept.order).padStart(2, "0")} / 22</p>
       {concept.sheet ? (
         <>
           {/* HTML built from the repo's Markdown, raw HTML escaped by tools/build_site_data */}
-          <article className={`${card} sheet`} dangerouslySetInnerHTML={{ __html: concept.sheet.html }} />
-          <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+          <article className="sheet" dangerouslySetInnerHTML={{ __html: concept.sheet.html }} />
+          <p className="mt-6 border-t border-rule pt-3 text-sm text-muted">
             Sources consultées le {[...new Set(concept.sheet.sources.map((s) => s.retrieved_on))].join(", ")}.
           </p>
         </>
       ) : (
-        <p className={card}>La fiche de ce concept arrive avec son lot de contenu.</p>
+        <p className="text-lg">La fiche de ce concept arrive avec son lot de contenu.</p>
       )}
       {questions.length > 0 && (
-        <button className={`${btn.primary} mt-4 w-full`} onClick={() => go(session(concept.title, questions))}>
+        <button className={`${btn.primary} mt-6 w-full text-lg`} onClick={() => go(session(concept.title, questions))}>
           Commencer les questions ({questions.length})
         </button>
       )}

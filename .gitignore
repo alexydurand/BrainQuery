@@ -7,3 +7,8 @@ __pycache__/
 .DS_Store
 site/public/data/
 .claude/
+
+# impeccable runtime files (decision sketches, review captures)
+.impeccable/mocks/
+.impeccable/review/
+*.egg-info/

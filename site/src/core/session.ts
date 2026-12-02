@@ -54,3 +54,25 @@ export function isMastered(card: Card | undefined): boolean {
 export function conceptsToReview(questions: Question[], cards: Map<string, Card>): Set<string> {
   return new Set(questions.filter((q) => cards.get(q.id)?.confidentError).map((q) => q.concept));
 }
+
+/** Dot size in the mastery matrix: 0 unseen, 1 last answer wrong, 2 right, 3 interval of a week or more, 4 mastered. */
+export function masteryLevel(card: Card | undefined): 0 | 1 | 2 | 3 | 4 {
+  if (!card) return 0;
+  if (!card.lastCorrect) return 1;
+  if (isMastered(card)) return 4;
+  return card.interval >= 7 ? 3 : 2;
+}
+
+/** Consecutive days with at least one answer, ending today or yesterday (local time). */
+export function streakDays(events: { ts: string }[], now = new Date()): number {
+  const day = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+  const days = new Set(events.map((e) => day(new Date(e.ts))));
+  const d = new Date(now);
+  if (!days.has(day(d))) d.setDate(d.getDate() - 1); // today not played yet: the streak is still alive
+  let n = 0;
+  while (days.has(day(d))) {
+    n++;
+    d.setDate(d.getDate() - 1);
+  }
+  return n;
+}

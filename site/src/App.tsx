@@ -14,7 +14,7 @@ import { Sheet } from "./screens/Sheet";
 import { Stats } from "./screens/Stats";
 import { applyTheme, loadSettings, saveSettings, type Settings } from "./settings";
 import { supabase, supabaseRemote } from "./supabase";
-import { btn } from "./ui";
+import { btn, Icon, Logo, panel } from "./ui";
 
 async function loadContent(): Promise<Content> {
   const get = (f: string) => fetch(`/data/${f}`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(f))));
@@ -87,61 +87,119 @@ export default function App() {
 
   const cards = useMemo(() => replay(events), [events]);
 
+  // the phone tab bar shrinks while the user scrolls down, and grows back as soon as they scroll up
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    let last = scrollY;
+    const onScroll = () => {
+      if (Math.abs(scrollY - last) < 6) return;
+      setCompact(scrollY > last && scrollY > 48);
+      last = scrollY;
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
+  useEffect(() => setCompact(false), [screen]);
+
   const answer = async (e: AnswerEvent) => {
     await recordAnswer(e);
     setEvents((prev) => [...prev, e]);
   };
 
-  if (!supabase) return <p className="p-4">Configuration manquante : renseigne VITE_SUPABASE_URL et VITE_SUPABASE_KEY (voir site/.env.example).</p>;
-  if (auth === "loading") return <p className="p-4 text-slate-500">Chargement…</p>;
+  if (!supabase) return <p className="p-6">Configuration manquante : renseigne VITE_SUPABASE_URL et VITE_SUPABASE_KEY (voir site/.env.example).</p>;
+  if (auth === "loading") return <p className="p-6 text-muted">Chargement…</p>;
   const client = supabase; // narrowed: usable inside callbacks below
   if (auth === "out") return <Login client={client} />;
-  if (failed) return <p className="p-4">Impossible de charger les questions. Vérifie ta connexion puis recharge la page.</p>;
-  if (!content) return <p className="p-4 text-slate-500">Chargement…</p>;
+  if (failed) return <p className="p-6">Impossible de charger les questions. Vérifie ta connexion puis recharge la page.</p>;
+  if (!content) return <p className="p-6 text-muted">Chargement…</p>;
 
   const props = { content, cards, events, settings, go: setScreen };
   const inSession = screen.name === "session";
+  const dark = settings.theme === "dark" || (settings.theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+
+  const toggleTheme = (
+    <button
+      onClick={() => setSettings({ ...settings, theme: dark ? "light" : "dark" })}
+      className="rounded-full p-2.5 hover:bg-faint"
+      aria-label={dark ? "Passer en thème clair" : "Passer en thème sombre"}
+    >
+      <Icon name={dark ? "sun" : "moon"} />
+    </button>
+  );
+  const isActive = (name: string) => screen.name === name || (name === "programme" && screen.name === "sheet");
 
   return (
-    <div className={`mx-auto max-w-2xl px-4 pt-4 ${inSession ? "pb-8" : "pb-24"}`}>
-      {needRefresh && (
-        <div role="status" className="mb-4 flex items-center justify-between gap-2 rounded-xl bg-indigo-100 p-3 text-indigo-950 dark:bg-indigo-950 dark:text-indigo-50">
-          <span>Nouvelles questions disponibles.</span>
-          <button className={btn.primary + " py-1.5"} onClick={() => updateServiceWorker(true)}>
-            Recharger
-          </button>
-        </div>
+    <>
+      {!inSession && (
+        <header className="sticky top-0 z-20 border-b border-rule bg-paper/90 backdrop-blur-md">
+          <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5 md:px-8">
+            <button onClick={() => setScreen({ name: "home" })} className="flex items-center gap-2.5" aria-label="BrainQuery, accueil">
+              <Logo />
+              <span className="text-xl font-extrabold tracking-tight">BrainQuery</span>
+            </button>
+            <nav className="ml-auto hidden md:block" aria-label="Navigation principale">
+              <ul className="flex gap-1">
+                {TABS.map((t) => (
+                  <li key={t.name}>
+                    <button
+                      onClick={() => setScreen({ name: t.name })}
+                      aria-current={isActive(t.name) ? "page" : undefined}
+                      className={`rounded-full px-4 py-2 ${isActive(t.name) ? "bg-ink font-semibold text-paper" : "text-muted hover:bg-faint hover:text-ink"}`}
+                    >
+                      {t.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="ml-auto md:ml-0">{toggleTheme}</div>
+          </div>
+        </header>
       )}
 
-      {screen.name === "home" && <Home {...props} />}
-      {screen.name === "programme" && <Programme {...props} />}
-      {screen.name === "sheet" && <Sheet {...props} conceptId={screen.conceptId} />}
-      {screen.name === "stats" && <Stats {...props} />}
-      {screen.name === "settings" && <SettingsScreen {...props} onChange={setSettings} syncStatus={syncStatus} onSync={runSync} onLogout={() => client.auth.signOut()} />}
-      {screen.name === "session" && (
-        <Session key={screen.id} {...props} sessionId={screen.id} title={screen.title} questions={screen.questions} onAnswer={answer} onFinish={runSync} />
-      )}
+      <main className={`mx-auto px-5 pt-6 md:px-8 md:pt-10 ${inSession || screen.name === "sheet" ? "max-w-3xl" : "max-w-6xl"} ${inSession ? "pb-12" : "pb-36 md:pb-16"}`}>
+        {needRefresh && (
+          <div role="status" className={`${panel} mb-6 flex items-center justify-between gap-3`}>
+            <span>Nouvelles questions disponibles.</span>
+            <button className={btn.primary + " py-2"} onClick={() => updateServiceWorker(true)}>
+              Recharger
+            </button>
+          </div>
+        )}
+
+        {screen.name === "home" && <Home {...props} />}
+        {screen.name === "programme" && <Programme {...props} />}
+        {screen.name === "sheet" && <Sheet {...props} conceptId={screen.conceptId} />}
+        {screen.name === "stats" && <Stats {...props} />}
+        {screen.name === "settings" && <SettingsScreen {...props} onChange={setSettings} syncStatus={syncStatus} onSync={runSync} onLogout={() => client.auth.signOut()} />}
+        {screen.name === "session" && (
+          <Session key={screen.id} {...props} sessionId={screen.id} title={screen.title} questions={screen.questions} onAnswer={answer} onFinish={runSync} />
+        )}
+      </main>
 
       {!inSession && (
-        <nav className="fixed inset-x-0 bottom-0 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
-          <ul className="mx-auto flex max-w-2xl">
-            {TABS.map((t) => {
-              const active = screen.name === t.name || (t.name === "programme" && screen.name === "sheet");
-              return (
-                <li key={t.name} className="flex-1">
-                  <button
-                    onClick={() => setScreen({ name: t.name })}
-                    aria-current={active ? "page" : undefined}
-                    className={`w-full py-3 text-sm ${active ? "font-semibold text-indigo-700 dark:text-indigo-300" : "text-slate-600 dark:text-slate-400"}`}
-                  >
-                    {t.label}
-                  </button>
-                </li>
-              );
-            })}
+        // phone only: a floating bar that shrinks while scrolling down and comes back on the way up
+        <nav
+          aria-label="Navigation principale"
+          className={`fixed inset-x-0 z-20 mx-auto w-fit origin-bottom transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${compact ? "scale-[0.82]" : ""}`}
+          style={{ bottom: "calc(env(safe-area-inset-bottom) + 12px)" }}
+        >
+          <ul className="flex gap-1 rounded-full border border-rule bg-surface/90 p-1.5 shadow-[0_2px_6px_rgb(0_0_0/0.08),0_16px_40px_-12px_rgb(0_0_0/0.35)] backdrop-blur-md">
+            {TABS.map((t) => (
+              <li key={t.name}>
+                <button
+                  onClick={() => setScreen({ name: t.name })}
+                  aria-current={isActive(t.name) ? "page" : undefined}
+                  aria-label={t.label}
+                  className={`flex h-14 w-[4.25rem] items-center justify-center rounded-full ${isActive(t.name) ? "bg-ink text-paper" : "text-muted hover:text-ink"}`}
+                >
+                  <Icon name={t.name} className="h-6 w-6" />
+                </button>
+              </li>
+            ))}
           </ul>
         </nav>
       )}
-    </div>
+    </>
   );
 }

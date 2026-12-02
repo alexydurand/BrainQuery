@@ -1,28 +1,82 @@
 @import "tailwindcss";
+@import "@fontsource-variable/public-sans/wght.css";
+@import "@fontsource/martian-mono/latin-400.css";
+@import "@fontsource/martian-mono/latin-600.css";
 
 /* Theme follows the setting (system, light or dark), applied as a class on <html>. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-html {
+/* 60/30/10: paper ground, ink for type, rules and the matrix, red only for the action and the current concept. */
+:root {
+  --paper: #fafaf8;
+  --ink: #1c1c1e;
+  --muted: #55555a;
+  --rule: #d8d8d3;
+  --faint: #efefea;
+  --surface: #ffffff;
+  --accent: #c63a26;
+  --on-accent: #ffffff;
+  --ok: #1d7347;
   color-scheme: light;
 }
-html.dark {
+.dark {
+  --paper: #121214;
+  --ink: #ededE8;
+  --muted: #a3a3a8;
+  --rule: #34343a;
+  --faint: #1e1e22;
+  --surface: #1a1a1e;
+  --accent: #f0604a;
+  --on-accent: #121214;
+  --ok: #4cc38a;
   color-scheme: dark;
 }
 
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-faint: var(--faint);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --font-sans: "Public Sans Variable", system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, monospace;
+}
+
+/* Larger reading size everywhere: every rem-based size scales with it (16px -> 18px). */
+html {
+  font-size: 112.5%;
+}
+
 body {
-  @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  @apply bg-paper font-sans text-ink antialiased;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   -webkit-tap-highlight-color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* Concept sheets: HTML produced by tools/build_site_data (raw HTML escaped there). */
-.sheet h1 { @apply mb-3 text-2xl font-bold; }
-.sheet h2 { @apply mt-6 mb-2 text-lg font-semibold; }
-.sheet p, .sheet ul { @apply my-2 leading-relaxed; }
+.sheet {
+  max-width: 68ch;
+}
+.sheet h1 { @apply mb-4 text-3xl leading-tight font-extrabold tracking-tight; }
+.sheet h2 { @apply mt-8 mb-2 border-t-2 border-ink pt-3 text-xl font-bold; }
+.sheet p, .sheet ul { @apply my-3 leading-relaxed; }
 .sheet ul { @apply list-disc pl-5; }
 .sheet li { @apply my-1; }
-.sheet a { @apply text-indigo-700 underline dark:text-indigo-300; }
-.sheet code { @apply rounded bg-slate-200 px-1 font-mono text-[0.9em] dark:bg-slate-800; }
-.sheet pre { @apply my-3 overflow-x-auto rounded-lg bg-slate-900 p-3 text-sm text-slate-100 dark:border dark:border-slate-700 dark:bg-slate-950; }
-.sheet pre code { @apply bg-transparent p-0; }
+.sheet a { @apply underline decoration-ink/40 decoration-2 underline-offset-4 hover:decoration-ink; }
+.sheet code { @apply rounded-sm bg-faint px-1 font-mono text-[0.8em]; }
+.sheet pre { @apply my-4 overflow-x-auto rounded bg-[#1c1c1e] p-4 text-sm leading-relaxed text-[#ededE8] dark:border dark:border-rule; }
+.sheet pre code { @apply bg-transparent p-0 text-[0.85em]; }

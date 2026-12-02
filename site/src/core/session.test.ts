@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { conceptsToReview, currentConcept, dailySession, errorQuestions, isConceptDone } from "./session";
+import { conceptsToReview, currentConcept, dailySession, errorQuestions, isConceptDone, masteryLevel, streakDays } from "./session";
 import { replay } from "./sm2";
 import { ev } from "./testing";
 import type { Concept, Question } from "./types";
@@ -57,5 +57,25 @@ describe("errors", () => {
     ]);
     expect(errorQuestions(questions, cards).map((q) => q.id)).toEqual(["c01-a-001", "c02-b-001"]);
     expect([...conceptsToReview(questions, cards)]).toEqual(["c01-a"]);
+  });
+});
+
+describe("home matrix and streak", () => {
+  it("grades a card from unseen to mastered", () => {
+    const base = { ease: 2.5, reps: 1, due: 0, confidentError: false, everCorrect: true };
+    expect(masteryLevel(undefined)).toBe(0);
+    expect(masteryLevel({ ...base, interval: 1, lastCorrect: false })).toBe(1);
+    expect(masteryLevel({ ...base, interval: 1, lastCorrect: true })).toBe(2);
+    expect(masteryLevel({ ...base, interval: 8, lastCorrect: true })).toBe(3);
+    expect(masteryLevel({ ...base, interval: 21, lastCorrect: true })).toBe(4);
+  });
+
+  it("counts consecutive days and keeps the streak alive until tonight", () => {
+    const at = (d: number) => ({ ts: new Date(2026, 11, d, 12).toISOString() });
+    const now = new Date(2026, 11, 10, 9);
+    expect(streakDays([at(7), at(8), at(9)], now)).toBe(3);
+    expect(streakDays([at(8), at(9), at(10)], now)).toBe(3);
+    expect(streakDays([at(7), at(8)], now)).toBe(0);
+    expect(streakDays([], now)).toBe(0);
   });
 });

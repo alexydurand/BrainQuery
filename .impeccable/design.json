@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T00:00:00Z",
+  "title": "Design System: BrainQuery",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Proofmark Red",
+        "canonical": "#c63a26",
+        "tonalRamp": [
+          "#3d120c",
+          "#5e1b12",
+          "#842619",
+          "#c63a26",
+          "#e05a45",
+          "#ec8a7a",
+          "#f5b9ae",
+          "#fbe6e2"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Proofmark Red (dark)",
+        "canonical": "#f0604a"
+      },
+      "ok": {
+        "role": "secondary",
+        "displayName": "Ledger Green",
+        "canonical": "#1d7347",
+        "tonalRamp": [
+          "#0a2818",
+          "#103d25",
+          "#165533",
+          "#1d7347",
+          "#2f9a62",
+          "#4cc38a",
+          "#93dcb6",
+          "#e0f5ea"
+        ]
+      },
+      "ok-dark": {
+        "role": "secondary",
+        "displayName": "Ledger Green (dark)",
+        "canonical": "#4cc38a"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fafaf8"
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Paper (dark)",
+        "canonical": "#121214"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1c1c1e",
+        "tonalRamp": [
+          "#121214",
+          "#1c1c1e",
+          "#34343a",
+          "#55555a",
+          "#a3a3a8",
+          "#d8d8d3",
+          "#efefea",
+          "#fafaf8"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#edede8"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Pencil Grey",
+        "canonical": "#55555a"
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Pencil Grey (dark)",
+        "canonical": "#a3a3a8"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d8d8d3"
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "#34343a"
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "#efefea"
+      },
+      "faint-dark": {
+        "role": "neutral",
+        "displayName": "Wash (dark)",
+        "canonical": "#1e1e22"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#ffffff"
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Card White (dark)",
+        "canonical": "#1a1a1e"
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "On Red",
+        "canonical": "#ffffff"
+      },
+      "on-accent-dark": {
+        "role": "neutral",
+        "displayName": "On Red (dark)",
+        "canonical": "#121214"
+      },
+      "code-bg": {
+        "role": "neutral",
+        "displayName": "Terminal",
+        "canonical": "#1c1c1e"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Greeting, login title, session score."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Screen titles and the current concept name."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings opened by a rule."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Key numbers with muted unit and label."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text; sheets capped at 68ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Subtitles, legends, verification lines."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Codes, numbering and positions: 01, Q1, A, 3 / 10."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating-bar",
+        "value": "0 2px 6px rgb(0 0 0 / 0.08), 0 16px 40px -12px rgb(0 0 0 / 0.35)",
+        "purpose": "Phone tab bar only; it floats over scrolling content."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Tab bar shrink to 82% on scroll down and back, 300ms."
+      },
+      {
+        "name": "colors-fast",
+        "value": "150ms",
+        "purpose": "Button background and brightness transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one red action per screen, full width on phones.",
+      "html": "<button class=\"ds-btn-primary\">Séance du jour</button>",
+      "css": ".ds-btn-primary{font-family:'Public Sans Variable',system-ui,sans-serif;border-radius:4px;padding:0.875rem 1.25rem;font-weight:600;font-size:1rem;cursor:pointer;transition:background-color .15s,filter .15s;background:var(--accent,#c63a26);color:var(--on-accent,#fff);border:none;font-size:1.125rem;} .ds-btn-primary:hover{filter:brightness(1.1);} .ds-btn-primary:focus-visible{outline:2px solid var(--accent,#c63a26);outline-offset:2px;} .ds-btn-primary:disabled{opacity:.4;cursor:not-allowed;}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Alternative sessions and settings actions: 2px ink frame.",
+      "html": "<button class=\"ds-btn-secondary\">Séance libre</button>",
+      "css": ".ds-btn-secondary{font-family:'Public Sans Variable',system-ui,sans-serif;border-radius:4px;padding:0.875rem 1.25rem;font-weight:600;font-size:1rem;cursor:pointer;transition:background-color .15s,filter .15s;background:var(--paper,#fafaf8);color:var(--ink,#1c1c1e);border:2px solid var(--ink,#1c1c1e);} .ds-btn-secondary:hover{background:var(--faint,#efefea);} .ds-btn-secondary:focus-visible{outline:2px solid var(--accent,#c63a26);outline-offset:2px;}"
+    },
+    {
+      "name": "Answer Option",
+      "kind": "custom",
+      "refersTo": "answer-option",
+      "description": "Session answer row with mono letter tile; selected frame turns ink.",
+      "html": "<button class=\"ds-option\"><span class=\"ds-option-letter\">A</span><span>LEFT JOIN conserve toutes les lignes de gauche</span></button>",
+      "css": ".ds-option{font-family:'Public Sans Variable',system-ui,sans-serif;display:flex;width:100%;align-items:flex-start;gap:.75rem;padding:.875rem;border:2px solid var(--rule,#d8d8d3);border-radius:4px;background:var(--paper,#fafaf8);color:var(--ink,#1c1c1e);text-align:left;font-size:1rem;cursor:pointer;} .ds-option:hover{border-color:var(--ink,#1c1c1e);} .ds-option:focus-visible{outline:2px solid var(--accent,#c63a26);outline-offset:2px;} .ds-option-letter{display:flex;width:1.75rem;height:1.75rem;flex-shrink:0;align-items:center;justify-content:center;border-radius:2px;background:var(--faint,#efefea);font-family:'Martian Mono',ui-monospace,monospace;font-size:.75rem;font-weight:600;}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Login and settings fields: paper, 2px ink border.",
+      "html": "<label class=\"ds-field\"><span>E-mail</span><input class=\"ds-input\" type=\"email\"></label>",
+      "css": ".ds-field{font-family:'Public Sans Variable',system-ui,sans-serif;display:block;color:var(--ink,#1c1c1e);font-weight:600;} .ds-input{font-family:'Public Sans Variable',system-ui,sans-serif;margin-top:.5rem;width:100%;padding:.75rem;border:2px solid var(--ink,#1c1c1e);border-radius:4px;background:var(--paper,#fafaf8);color:var(--ink,#1c1c1e);font-size:1rem;} .ds-input:focus-visible{outline:2px solid var(--accent,#c63a26);outline-offset:2px;}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Only for the desktop next action, settings groups and the update notice.",
+      "html": "<section class=\"ds-card\"><h2>Réglages de séance</h2><p>10 questions par séance</p></section>",
+      "css": ".ds-card{font-family:'Public Sans Variable',system-ui,sans-serif;border:1px solid var(--rule,#d8d8d3);border-radius:8px;background:var(--surface,#fff);padding:1.25rem;color:var(--ink,#1c1c1e);} .ds-card h2{margin:0 0 .5rem;font-size:1.25rem;font-weight:700;} .ds-card p{margin:0;color:var(--muted,#55555a);}"
+    },
+    {
+      "name": "Desktop Nav",
+      "kind": "nav",
+      "refersTo": "nav-pill-active",
+      "description": "Top bar text pills on md+; active pill filled ink.",
+      "html": "<nav class=\"ds-topnav\"><button class=\"ds-topnav-item\" aria-current=\"page\">Accueil</button><button class=\"ds-topnav-item\">Programme</button><button class=\"ds-topnav-item\">Statistiques</button><button class=\"ds-topnav-item\">Réglages</button></nav>",
+      "css": ".ds-topnav{display:flex;gap:.25rem;} .ds-topnav-item{font-family:'Public Sans Variable',system-ui,sans-serif;border:none;background:none;border-radius:9999px;padding:.5rem 1rem;font-size:1rem;color:var(--muted,#55555a);cursor:pointer;} .ds-topnav-item:hover{background:var(--faint,#efefea);color:var(--ink,#1c1c1e);} .ds-topnav-item:focus-visible{outline:2px solid var(--accent,#c63a26);outline-offset:2px;} .ds-topnav-item[aria-current=page]{background:var(--ink,#1c1c1e);color:var(--paper,#fafaf8);font-weight:600;}"
+    },
+    {
+      "name": "Phone Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab-bar-item",
+      "description": "Floating pill under md; the only shadow in the system.",
+      "html": "<nav><ul class=\"ds-tabbar\"><li><button class=\"ds-tab\" aria-current=\"page\" aria-label=\"Accueil\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM15 21v-7a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v7\"/></svg></button></li><li><button class=\"ds-tab\" aria-label=\"Programme\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/></svg></button></li><li><button class=\"ds-tab\" aria-label=\"Statistiques\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3\"/></svg></button></li><li><button class=\"ds-tab\" aria-label=\"Réglages\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4\"/></svg></button></li></ul></nav>",
+      "css": ".ds-tabbar{display:inline-flex;gap:.25rem;margin:0;padding:.375rem;list-style:none;border:1px solid var(--rule,#d8d8d3);border-radius:9999px;background:color-mix(in srgb,var(--surface,#fff) 90%,transparent);backdrop-filter:blur(12px);box-shadow:0 2px 6px rgb(0 0 0/.08),0 16px 40px -12px rgb(0 0 0/.35);transition:transform .3s cubic-bezier(.16,1,.3,1);} .ds-tab{display:flex;height:3.5rem;width:4.25rem;align-items:center;justify-content:center;border:none;border-radius:9999px;background:none;color:var(--muted,#55555a);cursor:pointer;} .ds-tab:hover{color:var(--ink,#1c1c1e);} .ds-tab:focus-visible{outline:2px solid var(--accent,#c63a26);outline-offset:2px;} .ds-tab[aria-current=page]{background:var(--ink,#1c1c1e);color:var(--paper,#fafaf8);}"
+    },
+    {
+      "name": "Bertin Matrix Row",
+      "kind": "custom",
+      "description": "Signature: one row per concept, dot size = mastery; current concept in red.",
+      "html": "<div class=\"ds-matrix\"><span class=\"ds-mx-num ds-cur\">03</span><span class=\"ds-mx-title ds-cur\">Window functions</span><span class=\"ds-mx-dots\"><span class=\"ds-cell\"><span class=\"ds-dot ds-l4\"></span></span><span class=\"ds-cell\"><span class=\"ds-dot ds-l3\"></span></span><span class=\"ds-cell\"><span class=\"ds-dot ds-l2\"></span></span><span class=\"ds-cell\"><span class=\"ds-dot ds-l1\"></span></span><span class=\"ds-cell\"><span class=\"ds-dot ds-l0\"></span></span></span></div>",
+      "css": ".ds-matrix{font-family:'Public Sans Variable',system-ui,sans-serif;display:flex;align-items:center;gap:.75rem;color:var(--ink,#1c1c1e);} .ds-mx-num{width:1.75rem;font-family:'Martian Mono',ui-monospace,monospace;font-size:.75rem;color:var(--muted,#55555a);} .ds-mx-num.ds-cur{color:var(--accent,#c63a26);} .ds-mx-title{flex:1;} .ds-mx-title.ds-cur{font-weight:700;} .ds-mx-dots{display:flex;} .ds-cell{display:grid;place-items:center;width:28px;height:28px;} .ds-dot{border-radius:9999px;} .ds-l0{width:6px;height:6px;background:var(--rule,#d8d8d3);} .ds-l1{width:8px;height:8px;border:2px solid var(--muted,#55555a);box-sizing:border-box;} .ds-l2{width:14px;height:14px;background:var(--accent,#c63a26);} .ds-l3{width:18px;height:18px;background:var(--accent,#c63a26);} .ds-l4{width:22px;height:22px;background:var(--accent,#c63a26);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Bertin Sheet",
+    "overview": "BrainQuery reads like a printed sheet of graphic semiology: a paper ground, heavy ink type, ruled sections and one matrix of dots that draws progress instead of counting it. Mastery is a dot that grows; a wrong last answer is a hollow ring; the concept in progress turns red. The matrix is the app's face, and everything around it stays quiet so the dots can carry the meaning.\n\nDensity is moderate and reading-first: the whole interface is scaled up (18px base) because sessions are read on a phone at arm's length and on a Mac for long concept sheets. Sections are opened by a heavy ink rule rather than boxed; cards exist only where something deserves its own box. Red is scarce on purpose: it marks the one thing to press, the one concept you are on, and the answer you got wrong.\n\nThe world rejects the category default of quiz apps: pastel cards, progress rings, badges and confetti. Credibility comes from typographic weight, ruled structure and visible sourcing, not decoration.",
+    "keyCharacteristics": [
+      "60/30/10: paper ground, ink for type, rules and the matrix, red for action and attention.",
+      "Progress drawn as a Bertin matrix (concepts by questions, dot size = mastery).",
+      "Sections opened by a 2px ink rule; 1px rules group within.",
+      "Public Sans at 800 for display, Martian Mono for codes and numbering.",
+      "Flat paper; the only shadow belongs to the floating phone tab bar.",
+      "Light and dark themes with identical roles, toggled by a sun/moon button."
+    ],
+    "rules": [
+      {
+        "name": "The 60/30/10 Rule",
+        "body": "Paper covers the screen, ink carries type, rules and the matrix, red is at most a tenth. If two red things compete on one screen besides feedback, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Means Here Rule",
+        "body": "Red is reserved for the primary action, the current concept, the logo's \"?\" and a wrong answer. Never use it for headings, links, icons or decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Means Right Rule",
+        "body": "Green appears only when an answer is correct. No green buttons, badges or success states elsewhere.",
+        "section": "colors"
+      },
+      {
+        "name": "The Index Rule",
+        "body": "Anything that is a code, an order or a count of position (01, Q1, A, 3 / 10) is set in Martian Mono; everything else is Public Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Weight Not Size Rule",
+        "body": "Hierarchy comes from 800 against 400 and from rules, not from many sizes. Do not add sizes beyond the ramp above.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Nothing on the page casts a shadow. The one exception is the floating phone tab bar, which genuinely sits above the content.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Two Rules Rule",
+        "body": "A 2px ink rule opens a section; a 1px hairline rule groups inside it. Never box a section that a rule can open.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep the 60/30/10 split: paper ground, ink for type, rules and the matrix, red only for the primary action, the current concept, the logo \"?\" and a wrong answer.",
+      "**Do** open every section with a 2px ink rule and group inside it with 1px hairlines.",
+      "**Do** draw progress with the Bertin matrix encoding (dot size = mastery, hollow ring = wrong last answer, tiny hairline dot = unseen).",
+      "**Do** set codes, numbering and positions (01, Q1, A, 3 / 10) in Martian Mono and everything else in Public Sans, with 800 for display.",
+      "**Do** use 4px corners on controls, 8px on cards and full round only for navigation pills, dots and progress segments.",
+      "**Do** reserve cards (8px, hairline border, Card White, no shadow) for the next action on desktop and grouped settings.",
+      "**Do** keep roles identical in dark mode, swapping only values."
+    ],
+    "donts": [
+      "**Don't** use red for headings, links, icons or decoration, and don't use green for anything but a correct answer.",
+      "**Don't** add progress rings, badges, pastel cards or confetti; progress is drawn in the matrix.",
+      "**Don't** add shadows to cards, buttons or panels; only the floating phone tab bar casts one.",
+      "**Don't** box a section that a rule can open.",
+      "**Don't** shrink the type: the 18px root is a reading commitment for phone sessions."
+    ]
+  }
+}

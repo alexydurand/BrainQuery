@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { AnswerEvent, Confidence, Question } from "../core/types";
-import { btn, card, CodeBlock, Header, shuffle, Sources, Verification } from "../ui";
+import { block, btn, CodeBlock, Header, Icon, shuffle, Sources, Verification } from "../ui";
 import type { ScreenProps } from "./props";
 
 type Result = { q: Question; correct: boolean; confidence: Confidence };
@@ -87,55 +87,56 @@ export function Session({ content, go, sessionId, title, questions, onAnswer, on
     return (
       <>
         <Header title={title} onBack={quit} />
-        <p className={card}>Aucune question pour cette séance. Reviens plus tard ou lance une séance libre.</p>
+        <p className="text-lg">Aucune question pour cette séance. Reviens plus tard ou lance une séance libre.</p>
       </>
     );
 
   if (showBilan) return <Bilan content={content} go={go} title={title} results={results} seconds={Math.round((Date.now() - startedAt) / 1000)} />;
 
-  const conceptTitle = content.concepts.find((c) => c.id === q.concept)?.title ?? q.concept;
+  const concept = content.concepts.find((c) => c.id === q.concept);
+  const conceptTitle = concept?.title ?? q.concept;
   const last = results[results.length - 1];
 
   return (
     <>
-      <Header
-        title={title}
-        onBack={quit}
-        right={
-          <span className="text-sm text-slate-500" aria-label={`Question ${i + 1} sur ${questions.length}`}>
+      <Header title={title} subtitle={concept ? `${String(concept.order).padStart(2, "0")} · ${conceptTitle}` : conceptTitle} onBack={quit} right={
+          <span className="font-mono text-sm text-muted">
             {i + 1} / {questions.length}
           </span>
-        }
-      />
-      <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-        <div className="h-full bg-indigo-600 transition-[width] dark:bg-indigo-400" style={{ width: `${((i + (validated ? 1 : 0)) / questions.length) * 100}%` }} />
-      </div>
+        } />
+      <ol className="-mt-3 mb-6 flex gap-1.5" aria-label={`Question ${i + 1} sur ${questions.length}`}>
+        {questions.map((_, k) => {
+          const r = results[k];
+          const tone = r ? (r.correct ? "bg-ok" : "bg-accent") : k === i ? "bg-ink" : "bg-rule";
+          return <li key={k} className={`h-1.5 flex-1 rounded-full ${tone}`} />;
+        })}
+      </ol>
 
-      <article className={card}>
-        <p className="mb-1 text-xs font-medium tracking-wide text-slate-500 uppercase">{conceptTitle}</p>
-        <h2 className="text-lg leading-snug font-semibold">{q.question}</h2>
+      <article>
+        <h2 className="text-2xl leading-snug font-bold tracking-tight">{q.question}</h2>
         {q.code && <CodeBlock code={q.code} />}
 
-        <fieldset className="mt-4 space-y-2" disabled={validated}>
+        <fieldset className="mt-5 space-y-2.5" disabled={validated}>
           <legend className="sr-only">Réponses</legend>
           {order.map((optIndex, pos) => {
             const selected = choice === pos;
             const isRight = optIndex === q.correct_index;
-            let state = selected ? "border-indigo-600 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-950" : "border-slate-200 dark:border-slate-700";
-            let mark = "";
-            if (validated && isRight) [state, mark] = ["border-emerald-600 bg-emerald-50 dark:border-emerald-500 dark:bg-emerald-950", "✓ Bonne réponse"];
-            else if (validated && selected) [state, mark] = ["border-rose-600 bg-rose-50 dark:border-rose-500 dark:bg-rose-950", "✗ Ta réponse"];
+            const verdict = validated && isRight ? "right" : validated && selected ? "wrong" : null;
+            const frame = verdict === "right" ? "border-ok" : verdict === "wrong" ? "border-accent" : selected ? "border-ink" : "border-rule";
+            const letter = verdict === "right" ? "bg-ok text-paper" : verdict === "wrong" ? "bg-accent text-on-accent" : selected ? "bg-ink text-paper" : "bg-faint";
             return (
               <button
                 key={optIndex}
                 onClick={() => setChoice(pos)}
                 aria-pressed={selected}
-                className={`flex w-full items-start gap-3 rounded-xl border-2 p-3 text-left ${state} ${validated ? "" : "hover:border-indigo-400"}`}
+                className={`flex w-full items-start gap-3 rounded border-2 p-3.5 text-left ${frame} ${validated ? "" : "hover:border-ink"} ${validated && !verdict ? "opacity-60" : ""}`}
               >
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-200 text-sm font-semibold dark:bg-slate-700">{LETTERS[pos]}</span>
-                <span className="flex-1">
+                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-sm font-mono text-xs font-semibold ${letter}`}>
+                  {verdict ? <Icon name={verdict === "right" ? "check" : "cross"} className="h-4 w-4" /> : LETTERS[pos]}
+                </span>
+                <span className="flex-1 leading-snug">
                   {q.options[optIndex]}
-                  {mark && <span className="mt-1 block text-sm font-semibold">{mark}</span>}
+                  {verdict && <span className={`mt-1 block text-sm font-bold ${verdict === "right" ? "text-ok" : "text-accent"}`}>{verdict === "right" ? "Bonne réponse" : "Ta réponse"}</span>}
                 </span>
               </button>
             );
@@ -144,45 +145,46 @@ export function Session({ content, go, sessionId, title, questions, onAnswer, on
 
         {!validated && (
           <>
-            <div className="mt-4" role="radiogroup" aria-label="Certitude">
-              <p className="mb-2 text-sm text-slate-600 dark:text-slate-400">Certitude</p>
-              <div className="grid grid-cols-3 gap-2">
+            <div className="mt-6" role="radiogroup" aria-labelledby="confidence-label">
+              <p id="confidence-label" className="mb-2 font-semibold">
+                Certitude
+              </p>
+              <div className="grid grid-cols-3 gap-1 rounded border-2 border-ink p-1">
                 {CONFIDENCE.map((c) => (
                   <button
                     key={c.value}
                     role="radio"
                     aria-checked={confidence === c.value}
                     onClick={() => setConfidence(c.value)}
-                    className={`rounded-lg border py-2 text-sm ${confidence === c.value ? "border-indigo-600 bg-indigo-600 font-semibold text-white dark:border-indigo-400 dark:bg-indigo-400 dark:text-slate-950" : "border-slate-300 dark:border-slate-700"}`}
+                    className={`rounded-sm px-2 py-2 ${confidence === c.value ? "bg-ink font-semibold text-paper" : "hover:bg-faint"}`}
                   >
                     {c.label}
                   </button>
                 ))}
               </div>
             </div>
-            <button className={`${btn.primary} mt-4 w-full`} disabled={choice === null} onClick={validate}>
+            <button className={`${btn.primary} mt-4 w-full text-lg`} disabled={choice === null} onClick={validate}>
               Valider
             </button>
-            <p className="mt-2 hidden text-center text-xs text-slate-500 sm:block">Clavier : 1-4 ou A-D pour choisir, Entrée pour valider</p>
+            <p className="mt-3 hidden text-center text-sm text-muted sm:block">Clavier : 1-4 ou A-D pour choisir, Entrée pour valider</p>
           </>
         )}
       </article>
 
       {validated && last && (
-        <section className={`${card} mt-4 space-y-3`} aria-live="polite">
-          <p className={`text-lg font-bold ${last.correct ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400"}`}>
-            {last.correct ? "✓ Bonne réponse" : "✗ Mauvaise réponse"}
-          </p>
+        <section className={`${block} mt-8 space-y-4`} aria-live="polite">
+          <p className={`text-2xl font-extrabold tracking-tight ${last.correct ? "text-ok" : "text-accent"}`}>{last.correct ? "Bonne réponse" : "Mauvaise réponse"}</p>
           <p className="leading-relaxed">{q.explanation}</p>
-          <p className="rounded-lg bg-amber-50 p-3 text-amber-950 dark:bg-amber-950 dark:text-amber-100">
-            <strong>Règle d'or :</strong> {q.key_takeaway}
-          </p>
+          <div className="border-y border-rule py-3">
+            <p className="font-bold">Règle d'or</p>
+            <p className="mt-1 text-lg leading-snug">{q.key_takeaway}</p>
+          </div>
           {q.sources && <Sources sources={q.sources} />}
           <Verification q={q} />
-          <button className={btn.link + " text-sm"} onClick={() => go({ name: "sheet", conceptId: q.concept })}>
+          <button className={btn.link} onClick={() => go({ name: "sheet", conceptId: q.concept })}>
             Voir la fiche « {conceptTitle} » (quitte la séance)
           </button>
-          <button className={`${btn.primary} w-full`} onClick={next}>
+          <button className={`${btn.primary} w-full text-lg`} onClick={next}>
             {finished ? "Voir le bilan" : "Question suivante"}
           </button>
         </section>
@@ -204,22 +206,23 @@ function Bilan({ content, go, title, results, seconds }: Pick<ScreenProps, "cont
   return (
     <>
       <Header title={`Bilan — ${title}`} />
-      <section className={`${card} text-center`}>
-        <p className="text-4xl font-bold">
-          {score} / {results.length}
+      <section className="flex items-baseline gap-4">
+        <p className="text-6xl font-extrabold tracking-tight">
+          {score}
+          <span className="text-muted"> / {results.length}</span>
         </p>
-        <p className="mt-1 text-slate-600 dark:text-slate-400">
+        <p className="text-muted">
           en {Math.floor(seconds / 60)} min {seconds % 60} s
         </p>
       </section>
 
-      <section className={`${card} mt-4`}>
-        <h2 className="mb-2 font-semibold">Par concept</h2>
-        <ul className="space-y-1">
+      <section className={`${block} mt-6`}>
+        <h2 className="mb-2 text-lg font-bold">Par concept</h2>
+        <ul className="divide-y divide-rule">
           {[...byConcept].map(([id, s]) => (
-            <li key={id} className="flex justify-between gap-2">
+            <li key={id} className="flex justify-between gap-3 py-2">
               <span>{title_(id)}</span>
-              <span className="font-medium tabular-nums">
+              <span className="font-mono text-sm font-semibold">
                 {s.ok} / {s.total}
               </span>
             </li>
@@ -228,19 +231,23 @@ function Bilan({ content, go, title, results, seconds }: Pick<ScreenProps, "cont
       </section>
 
       {errors.length > 0 && (
-        <section className="mt-4 space-y-3">
-          <h2 className="font-semibold">Tes erreurs</h2>
+        <section className="mt-8 space-y-8">
+          <h2 className="text-lg font-bold">Tes erreurs</h2>
           {errors.map(({ q, confidence }) => (
-            <article key={q.id} className={`${card} space-y-2`}>
-              <p className="font-medium">{q.question}</p>
+            <article key={q.id} className={`${block} space-y-3`}>
+              <p className="text-lg font-semibold">{q.question}</p>
               {q.code && <CodeBlock code={q.code} />}
-              <p>
-                <span className="font-semibold text-emerald-700 dark:text-emerald-400">✓ Bonne réponse :</span> {q.options[q.correct_index]}
+              <p className="flex gap-2">
+                <Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-ok" />
+                <span>
+                  <span className="font-bold text-ok">Bonne réponse : </span>
+                  {q.options[q.correct_index]}
+                </span>
               </p>
-              {confidence === "sur" && <p className="text-sm font-semibold text-rose-700 dark:text-rose-400">Erreur faite en étant sûr : concept à revoir.</p>}
-              <p className="text-sm leading-relaxed">{q.explanation}</p>
+              {confidence === "sur" && <p className="font-bold text-accent">Erreur faite en étant sûr : concept à revoir.</p>}
+              <p className="leading-relaxed">{q.explanation}</p>
               {q.sources && <Sources sources={q.sources} />}
-              <button className={btn.link + " text-sm"} onClick={() => go({ name: "sheet", conceptId: q.concept })}>
+              <button className={btn.link} onClick={() => go({ name: "sheet", conceptId: q.concept })}>
                 Relire la fiche « {title_(q.concept)} »
               </button>
             </article>
@@ -248,7 +255,7 @@ function Bilan({ content, go, title, results, seconds }: Pick<ScreenProps, "cont
         </section>
       )}
 
-      <button className={`${btn.primary} mt-6 w-full`} onClick={() => go({ name: "home" })}>
+      <button className={`${btn.primary} mt-8 w-full text-lg`} onClick={() => go({ name: "home" })}>
         Retour à l'accueil
       </button>
     </>

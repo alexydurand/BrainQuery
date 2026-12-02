@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-12-02T17:08:02.638Z",
+        "reason": "decision-round sketch of an alternative direction, not shipping code; fonts differ by design"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-12-02T17:08:02.657Z",
+        "reason": "decision-round sketch of an alternative direction, not shipping code; fonts differ by design"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-acetate.html"
+        ],
+        "createdAt": "2026-12-02T17:08:02.676Z",
+        "reason": "decision-round sketch of an alternative direction, not shipping code; fonts differ by design"
+      }
+    ]
+  }
+}
