@@ -1,5 +1,7 @@
 # BrainQuery
 
+[![CI](https://github.com/alexydurand/BrainQuery/actions/workflows/ci.yml/badge.svg)](https://github.com/alexydurand/BrainQuery/actions/workflows/ci.yml)
+
 QCM Data & BI **sourcés, datés et contrôlés** : chaque question cite une page officielle (citation mot pour mot) ou se vérifie en exécutant du SQL. Version 0.1 : fondations (schéma, validateur, CI) et concept 1.
 
 ## Lancer les contrôles
