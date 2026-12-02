@@ -1,0 +1,42 @@
+id: c03-fenetres-comparaison-005
+concept: c03-fenetres-comparaison
+domain: sql-analytique
+kind: durable
+difficulty: avance
+format: debug
+question: "La table ca_mensuel contient le chiffre d'affaires de 6 mois : 1 → 100, 2 → 120, 3 → 90, 4 → 150, 5 → 150, 6 → 130. On veut afficher sur chaque ligne le chiffre d'affaires du dernier mois. Que vaut dernier pour le mois 3 ?"
+code:
+  language: sql
+  text: |
+    SELECT mois, LAST_VALUE(ca) OVER (ORDER BY mois) AS dernier
+    FROM ca_mensuel;
+options:
+  - "130"
+  - "150"
+  - "NULL"
+  - "90"
+correct_index: 3
+explanation: >-
+  Avec ORDER BY et sans cadre explicite, le cadre va du début de la partition jusqu'à la ligne courante :
+  pour le mois 3, la dernière ligne du cadre est le mois 3 lui-même, donc 90.
+  130 (le mois 6) est le résultat voulu : il faut écrire ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING.
+  150 est la valeur des mois 4 et 5, hors du cadre du mois 3.
+  NULL est faux : le cadre n'est jamais vide, il contient au moins la ligne courante.
+key_takeaway: "LAST_VALUE avec le cadre par défaut renvoie la ligne courante : élargir le cadre jusqu'à UNBOUNDED FOLLOWING."
+sources:
+  - url: https://www.postgresql.org/docs/current/functions-window.html
+    quote: "which by default contains the rows from the start of the partition through the last peer of the current row."
+    retrieved_on: 2026-12-02
+  - url: https://www.postgresql.org/docs/current/functions-window.html
+    quote: "This is likely to give unhelpful results for last_value and sometimes also nth_value."
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+check:
+  dataset: datasets/ca_mensuel.csv
+  query: |
+    SELECT dernier FROM (
+      SELECT mois, LAST_VALUE(ca) OVER (ORDER BY mois) AS dernier
+      FROM ca_mensuel
+    ) AS r
+    WHERE mois = 3;
+  expected_result: "90"

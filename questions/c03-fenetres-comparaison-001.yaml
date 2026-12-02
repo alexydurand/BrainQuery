@@ -1,0 +1,39 @@
+id: c03-fenetres-comparaison-001
+concept: c03-fenetres-comparaison
+domain: sql-analytique
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "La table ca_mensuel contient le chiffre d'affaires de 6 mois : 1 → 100, 2 → 120, 3 → 90, 4 → 150, 5 → 150, 6 → 130. Quelle valeur prend evolution pour le mois 3 ?"
+code:
+  language: sql
+  text: |
+    SELECT mois, ca - LAG(ca) OVER (ORDER BY mois) AS evolution
+    FROM ca_mensuel;
+options:
+  - "30"
+  - "-30"
+  - "-10"
+  - "NULL"
+correct_index: 1
+explanation: >-
+  LAG(ca) lit la valeur de la ligne précédente dans l'ordre des mois : pour le mois 3, c'est 120 (mois 2).
+  L'évolution vaut donc 90 - 120 = -30.
+  30 inverse le calcul (mois précédent moins mois courant).
+  -10 compare au mois 1 (90 - 100), ce que ferait LAG(ca, 2).
+  NULL n'arrive que pour le mois 1, qui n'a pas de ligne précédente.
+key_takeaway: "Évolution d'une période à l'autre : valeur - LAG(valeur) OVER (ORDER BY période)."
+sources:
+  - url: https://www.postgresql.org/docs/current/functions-window.html
+    quote: "Returns value evaluated at the row that is offset rows before the current row within the partition"
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+check:
+  dataset: datasets/ca_mensuel.csv
+  query: |
+    SELECT evolution FROM (
+      SELECT mois, ca - LAG(ca) OVER (ORDER BY mois) AS evolution
+      FROM ca_mensuel
+    ) AS r
+    WHERE mois = 3;
+  expected_result: "-30"

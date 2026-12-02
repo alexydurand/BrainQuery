@@ -1,0 +1,28 @@
+id: c05-explain-index-001
+concept: c05-explain-index
+domain: sql-analytique
+kind: durable
+difficulty: intermediaire
+format: conceptuelle
+question: "En PostgreSQL, que fait EXPLAIN ANALYZE de plus qu'un simple EXPLAIN ?"
+options:
+  - "Il met à jour les statistiques de la table avant de calculer le plan"
+  - "Il exécute réellement la requête et affiche, pour chaque étape du plan, le nombre réel de lignes et le temps réel"
+  - "Il affiche le même plan, sans exécuter la requête, mais avec le détail des coûts"
+  - "Il crée les index que le plan aurait besoin d'utiliser"
+correct_index: 1
+explanation: >-
+  Avec l'option ANALYZE, EXPLAIN exécute la requête et ajoute aux estimations les vraies valeurs mesurées :
+  lignes produites et temps passé dans chaque nœud du plan.
+  « Mettre à jour les statistiques » est le rôle de la commande ANALYZE seule, pas de l'option de EXPLAIN : le nom prête à confusion.
+  « Sans exécuter la requête » décrit EXPLAIN tout court, qui affiche déjà les coûts estimés.
+  « Créer les index » est faux : EXPLAIN n'a aucun effet sur le schéma, il montre seulement le plan.
+key_takeaway: "EXPLAIN estime, EXPLAIN ANALYZE exécute et mesure : comparer les deux révèle les mauvaises estimations."
+sources:
+  - url: https://www.postgresql.org/docs/current/using-explain.html
+    quote: "With this option, EXPLAIN actually executes the query, and then displays the true row counts and true run time accumulated within each plan node"
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+independent_check:
+  result: pass
+  on: 2026-12-02

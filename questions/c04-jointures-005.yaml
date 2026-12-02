@@ -1,0 +1,44 @@
+id: c04-jointures-005
+concept: c04-jointures
+domain: sql-analytique
+kind: durable
+difficulty: avance
+format: debug
+question: "Table clients : Ana (1), Ben (2), Cleo (3), Dan (4). Table commandes : 10 → client 1 (50 €), 11 → client 1 (30 €), 12 → client 2 (20 €), 13 → client inconnu, client_id NULL (15 €). On veut tous les clients, avec leurs commandes de plus de 25 € s'ils en ont. Combien de lignes renvoie cette requête ?"
+code:
+  language: sql
+  text: |
+    SELECT cl.nom, co.montant
+    FROM clients cl
+    LEFT JOIN commandes co ON co.client_id = cl.client_id
+    WHERE co.montant > 25;
+options:
+  - "5"
+  - "4"
+  - "2"
+  - "3"
+correct_index: 2
+explanation: >-
+  Le filtre est dans WHERE, donc appliqué après la jointure : les lignes complétées par NULL (Cleo, Dan)
+  et la commande de 20 € de Ben sont éliminées. Il reste les 2 commandes d'Ana (50 € et 30 €), soit 2 lignes :
+  le LEFT JOIN se comporte comme une jointure interne.
+  5 est le résultat voulu (Ana deux fois, Ben, Cleo et Dan avec NULL) : il faut mettre la condition dans ON,
+  « ON co.client_id = cl.client_id AND co.montant > 25 ».
+  4 compterait chaque client une fois, ce qu'aucune des deux écritures ne fait.
+  3 garderait la commande de Ben, alors que 20 € ne dépasse pas 25 €.
+key_takeaway: "Avec un LEFT JOIN, un filtre sur la table de droite va dans ON, sinon il annule le LEFT."
+sources:
+  - url: https://www.postgresql.org/docs/current/queries-table-expressions.html
+    quote: "a restriction placed in the ON clause is processed before the join, while a restriction placed in the WHERE clause is processed after the join."
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+check:
+  dataset: datasets/clients.csv
+  query: |
+    SELECT COUNT(*) FROM (
+      SELECT cl.nom, co.montant
+      FROM clients cl
+      LEFT JOIN commandes co ON co.client_id = cl.client_id
+      WHERE co.montant > 25
+    ) AS r;
+  expected_result: "2"

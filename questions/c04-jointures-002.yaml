@@ -1,0 +1,40 @@
+id: c04-jointures-002
+concept: c04-jointures
+domain: sql-analytique
+kind: durable
+difficulty: intermediaire
+format: conceptuelle
+question: "Table clients : Ana (1), Ben (2), Cleo (3), Dan (4). Table commandes : 10 → client 1 (50 €), 11 → client 1 (30 €), 12 → client 2 (20 €), 13 → client inconnu, client_id NULL (15 €). Combien de lignes renvoie cette requête ?"
+code:
+  language: sql
+  text: |
+    SELECT cl.nom, co.commande_id
+    FROM clients cl
+    LEFT JOIN commandes co ON co.client_id = cl.client_id;
+options:
+  - "3"
+  - "4"
+  - "5"
+  - "6"
+correct_index: 2
+explanation: >-
+  LEFT JOIN fait d'abord la jointure interne (Ana 2 lignes, Ben 1), puis ajoute une ligne complétée par NULL
+  pour chaque client sans commande (Cleo, Dan) : 3 + 2 = 5.
+  3 serait le résultat de la jointure interne, qui perd Cleo et Dan.
+  4 est le nombre de clients : LEFT JOIN garantit au moins une ligne par client, pas exactement une.
+  6 serait le résultat d'un FULL JOIN, qui ajouterait aussi la commande 13 sans client.
+key_takeaway: "LEFT JOIN : au moins une ligne par ligne de gauche, plusieurs si plusieurs correspondances."
+sources:
+  - url: https://www.postgresql.org/docs/current/queries-table-expressions.html
+    quote: "Thus, the joined table always has at least one row for each row in T1."
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+check:
+  dataset: datasets/clients.csv
+  query: |
+    SELECT COUNT(*) FROM (
+      SELECT cl.nom, co.commande_id
+      FROM clients cl
+      LEFT JOIN commandes co ON co.client_id = cl.client_id
+    ) AS r;
+  expected_result: "5"

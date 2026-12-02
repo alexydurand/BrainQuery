@@ -1,0 +1,38 @@
+id: c03-fenetres-comparaison-003
+concept: c03-fenetres-comparaison
+domain: sql-analytique
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "La table ca_mensuel contient le chiffre d'affaires de 6 mois : 1 → 100, 2 → 120, 3 → 90, 4 → 150, 5 → 150, 6 → 130. Que vaut dans_2_mois pour le mois 4 ?"
+code:
+  language: sql
+  text: |
+    SELECT mois, LEAD(ca, 2) OVER (ORDER BY mois) AS dans_2_mois
+    FROM ca_mensuel;
+options:
+  - "150"
+  - "90"
+  - "NULL"
+  - "130"
+correct_index: 3
+explanation: >-
+  LEAD(ca, 2) lit la valeur 2 lignes après la ligne courante : pour le mois 4, c'est le mois 6, soit 130.
+  150 est la valeur du mois 5 (LEAD(ca) avec le décalage par défaut de 1), ou celle du mois 4 lui-même.
+  90 est la valeur du mois 3 : ce serait LAG(ca), qui regarde en arrière.
+  NULL n'arrive que pour les mois 5 et 6, qui n'ont pas de ligne 2 mois plus loin.
+key_takeaway: "LEAD regarde vers l'avant, LAG vers l'arrière ; le 2e argument fixe le nombre de lignes de décalage."
+sources:
+  - url: https://www.postgresql.org/docs/current/functions-window.html
+    quote: "Returns value evaluated at the row that is offset rows after the current row within the partition"
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+check:
+  dataset: datasets/ca_mensuel.csv
+  query: |
+    SELECT dans_2_mois FROM (
+      SELECT mois, LEAD(ca, 2) OVER (ORDER BY mois) AS dans_2_mois
+      FROM ca_mensuel
+    ) AS r
+    WHERE mois = 4;
+  expected_result: "130"

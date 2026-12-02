@@ -1,0 +1,44 @@
+id: c02-fenetres-classement-004
+concept: c02-fenetres-classement
+domain: sql-analytique
+kind: durable
+difficulty: avance
+format: mise-en-situation
+question: "Dans le service bi, les salaires sont : Hugo 3100, Farid 3600, Gina 3600, Emma 4000. Quelle valeur prend la colonne cumul sur la ligne de Farid ?"
+code:
+  language: sql
+  text: |
+    SELECT employe,
+           SUM(salaire) OVER (ORDER BY salaire) AS cumul
+    FROM salaires
+    WHERE service = 'bi';
+options:
+  - "6700"
+  - "10300"
+  - "14300"
+  - "3600"
+correct_index: 1
+explanation: >-
+  Avec ORDER BY dans OVER, le cadre par défaut va du début de la partition jusqu'à la ligne courante,
+  en incluant les lignes ex æquo avec elle. Farid et Gina ont le même salaire : le cumul de Farid compte
+  donc Hugo, Farid et Gina, soit 3100 + 3600 + 3600 = 10300 (et Gina a la même valeur).
+  6700 (3100 + 3600) serait le cumul ligne par ligne, obtenu avec ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.
+  14300 serait le total du service, obtenu sans ORDER BY dans OVER.
+  3600 est le salaire de Farid seul, sans cumul.
+key_takeaway: "SUM() OVER (ORDER BY …) fait un cumul qui inclut les ex æquo ; pour un cumul ligne par ligne, préciser ROWS."
+sources:
+  - url: https://www.postgresql.org/docs/current/tutorial-window.html
+    quote: "Here the sum is taken from the first (lowest) salary up through the current one, including any duplicates of the current one"
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+check:
+  dataset: datasets/salaires.csv
+  query: |
+    SELECT cumul FROM (
+      SELECT employe,
+             SUM(salaire) OVER (ORDER BY salaire) AS cumul
+      FROM salaires
+      WHERE service = 'bi'
+    ) AS r
+    WHERE employe = 'Farid';
+  expected_result: "10300"

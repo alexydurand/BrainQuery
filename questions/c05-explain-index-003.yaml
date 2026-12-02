@@ -1,0 +1,31 @@
+id: c05-explain-index-003
+concept: c05-explain-index
+domain: sql-analytique
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Une table de 10 millions de lignes n'a aucun index. L'application lance très souvent SELECT * FROM commandes WHERE id = 42; qui renvoie une seule ligne, et c'est lent. Quelle est la bonne réponse ?"
+options:
+  - "Ne rien faire : PostgreSQL crée de lui-même un index sur les colonnes souvent filtrées"
+  - "Lancer EXPLAIN ANALYZE sur la requête, ce qui l'accélère pour les fois suivantes"
+  - "Écrire la requête dans une CTE, pour qu'elle soit calculée une seule fois"
+  - "Créer un index sur id, pour trouver la ligne sans lire toute la table"
+correct_index: 3
+explanation: >-
+  Sans index, PostgreSQL doit lire toute la table, ligne par ligne, pour trouver la seule qui convient.
+  Un index sur id lui permet de la localiser en parcourant quelques niveaux d'un arbre.
+  « PostgreSQL crée l'index de lui-même » est faux : prévoir les index utiles est le travail du développeur.
+  « EXPLAIN ANALYZE accélère » est faux : il exécute et mesure la requête, il ne change rien au plan suivant.
+  « Une CTE » est faux : une CTE n'existe que le temps d'une requête et ne remplace pas un index entre deux appels.
+key_takeaway: "Requête fréquente qui renvoie peu de lignes sur une grosse table : un index sur la colonne filtrée."
+sources:
+  - url: https://www.postgresql.org/docs/current/indexes-intro.html
+    quote: "With no advance preparation, the system would have to scan the entire test1 table, row by row, to find all matching entries."
+    retrieved_on: 2026-12-02
+  - url: https://www.postgresql.org/docs/current/indexes-intro.html
+    quote: "it is the task of the database programmer to foresee which indexes will be useful."
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+independent_check:
+  result: pass
+  on: 2026-12-02

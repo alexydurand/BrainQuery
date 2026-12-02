@@ -35,4 +35,7 @@
 | 2026-12-02 | La déconnexion garde le journal local de l'appareil | Un seul utilisateur ; aucune réponse non envoyée perdue. À revoir si plusieurs comptes partagent un appareil |
 | 2026-12-02 | Raccourci : un envoi encore en cours côté serveur au moment d'une lecture peut recevoir un received_at plus ancien que le curseur | Risque négligeable pour un seul utilisateur ; à revoir si des réponses manquent sur un appareil |
 | 2026-12-02 | 4 alertes `npm audit` moyennes laissées (glob/minimatch via `workbox-build`) | Outil de build uniquement, rien n'est livré au site ; le correctif proposé rétrograde `vite-plugin-pwa` |
+| 2026-12-02 | `check_sql` charge tous les `datasets/*.csv` comme tables ; `check.dataset` reste le jeu principal | Les questions de jointure lisent deux tables |
+| 2026-12-02 | Source du concept 4 : pages PostgreSQL « Joined Tables » et « Subquery Expressions » | Le programme indiquait « à retrouver » |
+| 2026-12-02 | Lot 1 : une question « que renvoie cette requête ? » sert aussi aux pièges (rang après WHERE, NOT IN et NULL, filtre après LEFT JOIN) | Garder ces questions vérifiables par exécution |
 

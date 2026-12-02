@@ -1,0 +1,47 @@
+id: c02-fenetres-classement-003
+concept: c02-fenetres-classement
+domain: sql-analytique
+kind: durable
+difficulty: intermediaire
+format: debug
+question: "Pour garder les 2 meilleurs salaires de chacun des 2 services, un collègue écrit cette requête. Combien de lignes renvoie-t-elle ? (data : 4200, 3800, 3800, 3500 ; bi : 4000, 3600, 3600, 3100)"
+code:
+  language: sql
+  text: |
+    SELECT employe FROM (
+      SELECT employe,
+             RANK() OVER (PARTITION BY service ORDER BY salaire DESC) AS rang
+      FROM salaires
+    ) AS r
+    WHERE rang <= 2;
+options:
+  - "4"
+  - "8"
+  - "5"
+  - "6"
+correct_index: 3
+explanation: >-
+  Avec RANK, les ex æquo partagent le même rang : dans chaque service, le premier a le rang 1 et les deux salaires égaux
+  ont tous les deux le rang 2. Le filtre rang <= 2 garde donc 3 lignes par service, soit 6.
+  4 serait la réponse avec ROW_NUMBER, qui numérote les ex æquo 2 et 3 dans un ordre non garanti.
+  8 serait la réponse sans le filtre.
+  5 supposerait des ex æquo dans un seul des deux services.
+key_takeaway: "Pour exactement N lignes par groupe, ROW_NUMBER ; pour garder tous les ex æquo, RANK ou DENSE_RANK."
+sources:
+  - url: https://www.postgresql.org/docs/current/functions-window.html
+    quote: "Returns the rank of the current row, with gaps; that is, the row_number of the first row in its peer group."
+    retrieved_on: 2026-12-02
+  - url: https://www.postgresql.org/docs/current/tutorial-window.html
+    quote: "with tied rows numbered in an unspecified order"
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+check:
+  dataset: datasets/salaires.csv
+  query: |
+    SELECT COUNT(*) FROM (
+      SELECT employe,
+             RANK() OVER (PARTITION BY service ORDER BY salaire DESC) AS rang
+      FROM salaires
+    ) AS r
+    WHERE rang <= 2;
+  expected_result: "6"

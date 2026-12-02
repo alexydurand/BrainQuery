@@ -1,0 +1,31 @@
+id: c05-explain-index-005
+concept: c05-explain-index
+domain: sql-analytique
+kind: durable
+difficulty: avance
+format: mise-en-situation
+question: "En PostgreSQL, la table clients a un index B-tree sur la colonne nom (créé avec CREATE INDEX, sans option). Pour laquelle de ces conditions le planificateur peut-il envisager d'utiliser cet index ?"
+options:
+  - "WHERE nom LIKE '%son'"
+  - "WHERE UPPER(nom) = 'DUPONT'"
+  - "WHERE nom BETWEEN 'D' AND 'F'"
+  - "WHERE nom <> 'Dupont'"
+correct_index: 2
+explanation: >-
+  Un B-tree sert aux comparaisons <, <=, =, >=, > et aux écritures qui les combinent, comme BETWEEN et IN.
+  BETWEEN 'D' AND 'F' revient à nom >= 'D' AND nom <= 'F' : une recherche par intervalle dans l'arbre.
+  LIKE '%son' n'est pas ancré au début de la chaîne : l'index trié par début de nom ne peut pas aider.
+  UPPER(nom) compare le résultat d'une fonction, pas la colonne indexée : il faudrait un index sur l'expression UPPER(nom).
+  <> ne fait pas partie des opérateurs qu'un B-tree sait parcourir.
+key_takeaway: "Un B-tree sert pour =, <, >, BETWEEN, IN et LIKE 'début%', pas pour LIKE '%fin' ni une fonction appliquée à la colonne."
+sources:
+  - url: https://www.postgresql.org/docs/current/indexes-types.html
+    quote: "Constructs equivalent to combinations of these operators, such as BETWEEN and IN, can also be implemented with a B-tree index search."
+    retrieved_on: 2026-12-02
+  - url: https://www.postgresql.org/docs/current/indexes-types.html
+    quote: "for example, col LIKE 'foo%' or col ~ '^foo', but not col LIKE '%bar'."
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+independent_check:
+  result: pass
+  on: 2026-12-02

@@ -1,0 +1,40 @@
+id: c04-jointures-004
+concept: c04-jointures
+domain: sql-analytique
+kind: durable
+difficulty: avance
+format: debug
+question: "Table clients : Ana (1), Ben (2), Cleo (3), Dan (4). Table commandes : 10 → client 1 (50 €), 11 → client 1 (30 €), 12 → client 2 (20 €), 13 → client inconnu, client_id NULL (15 €). On cherche les clients sans commande avec NOT IN. Combien de lignes renvoie cette requête ?"
+code:
+  language: sql
+  text: |
+    SELECT nom
+    FROM clients
+    WHERE client_id NOT IN (SELECT client_id FROM commandes);
+options:
+  - "2"
+  - "0"
+  - "1"
+  - "4"
+correct_index: 1
+explanation: >-
+  La sous-requête renvoie 1, 1, 2 et NULL (commande 13). Pour Cleo, « 3 NOT IN (1, 1, 2, NULL) » ne vaut pas vrai
+  mais NULL, car 3 pourrait être égal à la valeur inconnue. Il en va de même pour Dan, donc aucune ligne : 0.
+  2 (Cleo et Dan) est le résultat attendu : NOT EXISTS ou un LEFT JOIN … IS NULL le donnent, ou NOT IN avec WHERE client_id IS NOT NULL dans la sous-requête.
+  1 ne correspond à aucune lecture de la requête.
+  4 supposerait que NOT IN ignore la sous-requête.
+key_takeaway: "Un seul NULL dans la sous-requête et NOT IN ne renvoie plus rien : préférer NOT EXISTS."
+sources:
+  - url: https://www.postgresql.org/docs/current/functions-subquery.html
+    quote: "at least one right-hand row yields null, the result of the NOT IN construct will be null, not true."
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+check:
+  dataset: datasets/clients.csv
+  query: |
+    SELECT COUNT(*) FROM (
+      SELECT nom
+      FROM clients
+      WHERE client_id NOT IN (SELECT client_id FROM commandes)
+    ) AS r;
+  expected_result: "0"

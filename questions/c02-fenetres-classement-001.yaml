@@ -1,0 +1,34 @@
+id: c02-fenetres-classement-001
+concept: c02-fenetres-classement
+domain: sql-analytique
+kind: durable
+difficulty: intermediaire
+format: conceptuelle
+question: "La table salaires contient 8 employés répartis dans 2 services. Combien de lignes renvoie cette requête ?"
+code:
+  language: sql
+  text: |
+    SELECT service, AVG(salaire) OVER (PARTITION BY service)
+    FROM salaires;
+options:
+  - "2"
+  - "1"
+  - "8"
+  - "4"
+correct_index: 2
+explanation: >-
+  Une fonction de fenêtre calcule sur un groupe de lignes sans les fusionner : chaque ligne garde son identité,
+  donc la requête renvoie les 8 lignes, chacune avec la moyenne de son service.
+  2 serait la réponse avec GROUP BY service, qui regroupe les lignes en une par service.
+  1 serait la réponse d'un AVG sans OVER ni GROUP BY, qui agrège toute la table.
+  4 ne correspond à aucun découpage : PARTITION BY forme des groupes de calcul, il ne supprime pas de lignes.
+key_takeaway: "OVER calcule sur un groupe mais garde toutes les lignes ; GROUP BY réduit à une ligne par groupe."
+sources:
+  - url: https://www.postgresql.org/docs/current/tutorial-window.html
+    quote: "window functions do not cause rows to become grouped into a single output row like non-window aggregate calls would."
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+check:
+  dataset: datasets/salaires.csv
+  query: "SELECT COUNT(*) FROM (SELECT service, AVG(salaire) OVER (PARTITION BY service) FROM salaires);"
+  expected_result: "8"

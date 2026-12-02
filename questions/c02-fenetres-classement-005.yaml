@@ -1,0 +1,38 @@
+id: c02-fenetres-classement-005
+concept: c02-fenetres-classement
+domain: sql-analytique
+kind: durable
+difficulty: avance
+format: debug
+question: "On cherche le rang de David dans le service data (4200, 3800, 3800, 3500). Quelle valeur renvoie cette requête ?"
+code:
+  language: sql
+  text: |
+    SELECT DENSE_RANK() OVER (PARTITION BY service ORDER BY salaire DESC) AS rang
+    FROM salaires
+    WHERE employe = 'David';
+options:
+  - "3"
+  - "4"
+  - "1"
+  - "NULL"
+correct_index: 2
+explanation: >-
+  WHERE s'exécute avant les fonctions de fenêtre : la seule ligne qui reste est celle de David,
+  qui est donc seul dans sa partition et prend le rang 1.
+  3 serait le bon rang, mais il faut calculer le rang dans une sous-requête (ou une CTE) puis filtrer sur David.
+  4 serait le rang avec RANK sur toute la partition, pas le résultat de cette requête.
+  NULL est faux : une fonction de classement renvoie toujours un nombre pour chaque ligne.
+key_takeaway: "Les fenêtres voient les lignes après WHERE : calculer le rang d'abord (sous-requête ou CTE), filtrer ensuite."
+sources:
+  - url: https://www.postgresql.org/docs/current/tutorial-window.html
+    quote: "For example, a row removed because it does not meet the WHERE condition is not seen by any window function."
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+check:
+  dataset: datasets/salaires.csv
+  query: |
+    SELECT DENSE_RANK() OVER (PARTITION BY service ORDER BY salaire DESC) AS rang
+    FROM salaires
+    WHERE employe = 'David';
+  expected_result: "1"

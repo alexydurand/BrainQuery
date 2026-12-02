@@ -1,0 +1,35 @@
+id: c05-explain-index-002
+concept: c05-explain-index
+domain: sql-analytique
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "EXPLAIN SELECT * FROM tenk1; affiche la ligne ci-dessous. Que représente 445.00 ?"
+code:
+  language: sql
+  text: |
+    Seq Scan on tenk1  (cost=0.00..445.00 rows=10000 width=244)
+options:
+  - "Le temps d'exécution réel de la requête, en millisecondes"
+  - "Le coût estimé avant de pouvoir renvoyer la première ligne"
+  - "Le coût total estimé pour lire toutes les lignes, dans une unité arbitraire du planificateur"
+  - "Le nombre de lignes que la requête va renvoyer"
+correct_index: 2
+explanation: >-
+  Les deux nombres de cost sont, de gauche à droite, le coût de démarrage et le coût total, estimés en supposant
+  que le nœud lit toutes les lignes ; leur unité est arbitraire, fixée par les paramètres de coût du planificateur.
+  « Temps réel en millisecondes » est faux : EXPLAIN sans ANALYZE n'exécute rien et ne mesure aucun temps.
+  « Coût avant la première ligne » est le premier nombre, 0.00 ici.
+  « Nombre de lignes » est la valeur rows=10000, pas le coût.
+key_takeaway: "cost=a..b : a est le coût de démarrage, b le coût total, en unités arbitraires ; rows est une estimation."
+sources:
+  - url: https://www.postgresql.org/docs/current/using-explain.html
+    quote: "Estimated total cost. This is stated on the assumption that the plan node is run to completion, i.e., all available rows are retrieved."
+    retrieved_on: 2026-12-02
+  - url: https://www.postgresql.org/docs/current/using-explain.html
+    quote: "The costs are measured in arbitrary units determined by the planner's cost parameters"
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+independent_check:
+  result: pass
+  on: 2026-12-02

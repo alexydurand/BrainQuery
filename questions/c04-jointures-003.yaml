@@ -1,0 +1,42 @@
+id: c04-jointures-003
+concept: c04-jointures
+domain: sql-analytique
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Table clients : Ana (1), Ben (2), Cleo (3), Dan (4). Table commandes : 10 → client 1 (50 €), 11 → client 1 (30 €), 12 → client 2 (20 €), 13 → client inconnu, client_id NULL (15 €). Combien de clients renvoie cette requête ?"
+code:
+  language: sql
+  text: |
+    SELECT cl.nom
+    FROM clients cl
+    LEFT JOIN commandes co ON co.client_id = cl.client_id
+    WHERE co.commande_id IS NULL;
+options:
+  - "0"
+  - "1"
+  - "3"
+  - "2"
+correct_index: 3
+explanation: >-
+  C'est une anti-jointure : le LEFT JOIN complète par NULL les clients sans commande, et le filtre
+  IS NULL ne garde qu'eux. Cleo et Dan n'ont aucune commande, donc 2.
+  0 serait la réponse si le filtre portait sur une colonne jamais NULL après la jointure.
+  1 oublie un des deux clients sans commande.
+  3 compte les lignes qui ont une commande, l'inverse de ce que fait le filtre.
+key_takeaway: "Les lignes sans correspondance : LEFT JOIN puis WHERE droite.cle IS NULL (ou NOT EXISTS)."
+sources:
+  - url: https://www.postgresql.org/docs/current/queries-table-expressions.html
+    quote: "a joined row is added with null values in columns of T2."
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+check:
+  dataset: datasets/clients.csv
+  query: |
+    SELECT COUNT(*) FROM (
+      SELECT cl.nom
+      FROM clients cl
+      LEFT JOIN commandes co ON co.client_id = cl.client_id
+      WHERE co.commande_id IS NULL
+    ) AS r;
+  expected_result: "2"

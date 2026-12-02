@@ -1,6 +1,7 @@
 """Runs each question's check.query with DuckDB and compares it to the correct option.
-Dataset datasets/<name>.csv is exposed as table <name>. Usage: python -m tools.check_sql [repo_root]"""
+Every datasets/<name>.csv is exposed as table <name>; check.dataset names the main one. Usage: python -m tools.check_sql [repo_root]"""
 
+import re
 import sys
 from pathlib import Path
 
@@ -19,10 +20,13 @@ def check_question(root: Path, q: dict) -> list[str]:
     dataset = root / check["dataset"]
     if not dataset.exists():
         return [f"dataset {check['dataset']} not found"]
-    csv_path = dataset.as_posix().replace("'", "''")
     con = duckdb.connect()
     try:
-        con.execute(f"CREATE VIEW {dataset.stem} AS SELECT * FROM read_csv_auto('{csv_path}')")
+        # every datasets/<name>.csv is a table, so a query can join several of them
+        for csv in sorted((root / "datasets").glob("*.csv")):
+            if re.fullmatch(r"[a-z0-9_]+", csv.stem):
+                path = csv.as_posix().replace("'", "''")
+                con.execute(f"CREATE VIEW {csv.stem} AS SELECT * FROM read_csv_auto('{path}')")
         result = render(con.execute(check["query"]).fetchall())
     except duckdb.Error as e:
         return [f"query failed: {e}"]

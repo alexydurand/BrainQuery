@@ -1,0 +1,38 @@
+id: c03-fenetres-comparaison-002
+concept: c03-fenetres-comparaison
+domain: sql-analytique
+kind: durable
+difficulty: intermediaire
+format: conceptuelle
+question: "La table ca_mensuel contient le chiffre d'affaires de 6 mois : 1 → 100, 2 → 120, 3 → 90, 4 → 150, 5 → 150, 6 → 130. Que vaut precedent pour le mois 1 ?"
+code:
+  language: sql
+  text: |
+    SELECT mois, LAG(ca) OVER (ORDER BY mois) AS precedent
+    FROM ca_mensuel;
+options:
+  - "0"
+  - "100"
+  - "NULL"
+  - "120"
+correct_index: 2
+explanation: >-
+  Le mois 1 n'a pas de ligne avant lui. Sans troisième argument, LAG renvoie alors la valeur par défaut, NULL.
+  0 serait la réponse avec LAG(ca, 1, 0), qui fixe la valeur par défaut à 0.
+  100 est la valeur du mois 1 lui-même, pas celle d'une ligne précédente.
+  120 est la valeur du mois 2, que renverrait LEAD(ca).
+key_takeaway: "LAG et LEAD renvoient NULL au bord de la partition, sauf si on donne une valeur par défaut en 3e argument."
+sources:
+  - url: https://www.postgresql.org/docs/current/functions-window.html
+    quote: "If omitted, offset defaults to 1 and default to NULL."
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+check:
+  dataset: datasets/ca_mensuel.csv
+  query: |
+    SELECT precedent FROM (
+      SELECT mois, LAG(ca) OVER (ORDER BY mois) AS precedent
+      FROM ca_mensuel
+    ) AS r
+    WHERE mois = 1;
+  expected_result: "NULL"

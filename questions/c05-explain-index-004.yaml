@@ -1,0 +1,36 @@
+id: c05-explain-index-004
+concept: c05-explain-index
+domain: sql-analytique
+kind: durable
+difficulty: avance
+format: debug
+question: "Pour voir le plan d'une suppression sans rien supprimer, on lance la commande ci-dessous en PostgreSQL. Que se passe-t-il ?"
+code:
+  language: sql
+  text: |
+    EXPLAIN ANALYZE DELETE FROM commandes WHERE montant < 20;
+options:
+  - "Rien n'est supprimé : EXPLAIN affiche seulement le plan"
+  - "PostgreSQL refuse : EXPLAIN ANALYZE n'accepte que des SELECT"
+  - "Les lignes sont réellement supprimées ; il fallait entourer la commande de BEGIN; … ROLLBACK;"
+  - "Les lignes sont supprimées puis restaurées automatiquement à la fin de l'EXPLAIN"
+correct_index: 2
+explanation: >-
+  EXPLAIN ANALYZE exécute vraiment la commande : ses effets ont lieu comme d'habitude, seul le résultat affiché est
+  remplacé par le plan. Pour analyser une modification sans toucher aux données, on l'exécute dans une transaction
+  que l'on annule : BEGIN; EXPLAIN ANALYZE …; ROLLBACK;
+  « Rien n'est supprimé » vaut pour EXPLAIN sans ANALYZE.
+  « Refus » est faux : EXPLAIN ANALYZE accepte aussi INSERT, UPDATE, DELETE et MERGE.
+  « Restauration automatique » est faux : rien n'est annulé sans ROLLBACK explicite.
+key_takeaway: "EXPLAIN ANALYZE sur une modification la fait vraiment : toujours BEGIN; … ROLLBACK; autour."
+sources:
+  - url: https://www.postgresql.org/docs/current/using-explain.html
+    quote: "because EXPLAIN ANALYZE actually runs the query, any side-effects will happen as usual"
+    retrieved_on: 2026-12-02
+  - url: https://www.postgresql.org/docs/current/using-explain.html
+    quote: "If you want to analyze a data-modifying query without changing your tables, you can roll the command back afterwards"
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+independent_check:
+  result: pass
+  on: 2026-12-02

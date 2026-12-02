@@ -17,7 +17,7 @@
 | 1 | Requêtes en étapes (CTE) | écrire et lire une requête découpée avec `WITH`, savoir quand une CTE aide | À consolider | [PostgreSQL : requêtes WITH](https://www.postgresql.org/docs/current/queries-with.html) |
 | 2 | Fonctions de fenêtre : classement et cumul | utiliser `ROW_NUMBER`, `RANK`, `SUM() OVER` avec `PARTITION BY` et `ORDER BY` | Nouveau | [PostgreSQL : tutoriel fonctions de fenêtre](https://www.postgresql.org/docs/current/tutorial-window.html) |
 | 3 | Fonctions de fenêtre : comparaison et cadres | comparer une ligne à la précédente (`LAG`, `LEAD`), choisir un cadre de fenêtre | Nouveau | [PostgreSQL : liste des fonctions de fenêtre](https://www.postgresql.org/docs/current/functions-window.html) |
-| 4 | Jointures et pièges | repérer les doublons créés par une jointure, gérer `NULL`, écrire une anti-jointure | À consolider | À retrouver |
+| 4 | Jointures et pièges | repérer les doublons créés par une jointure, gérer `NULL`, écrire une anti-jointure | À consolider | [PostgreSQL : tables jointes](https://www.postgresql.org/docs/current/queries-table-expressions.html) et [expressions de sous-requête](https://www.postgresql.org/docs/current/functions-subquery.html) |
 | 5 | Plan d'exécution et index | lire un `EXPLAIN`, comprendre pourquoi une requête est lente, choisir un index | Nouveau | [PostgreSQL : utiliser EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html) et [chapitre Index](https://www.postgresql.org/docs/current/indexes.html) (sommaire) |
 
 ## B. Modélisation et qualité — domaine `modelisation-qualite`, durable

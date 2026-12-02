@@ -1,0 +1,38 @@
+id: c04-jointures-001
+concept: c04-jointures
+domain: sql-analytique
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Table clients : Ana (1), Ben (2), Cleo (3), Dan (4). Table commandes : 10 → client 1 (50 €), 11 → client 1 (30 €), 12 → client 2 (20 €), 13 → client inconnu, client_id NULL (15 €). Pour compter les clients qui ont commandé, on écrit cette requête. Que renvoie-t-elle ?"
+code:
+  language: sql
+  text: |
+    SELECT COUNT(*)
+    FROM clients cl
+    JOIN commandes co ON co.client_id = cl.client_id;
+options:
+  - "2"
+  - "4"
+  - "3"
+  - "1"
+correct_index: 2
+explanation: >-
+  Une jointure interne produit une ligne par couple client-commande qui vérifie la condition :
+  Ana a 2 commandes, Ben 1, donc 3 lignes. COUNT(*) compte les lignes, pas les clients.
+  2 est le nombre de clients qui ont commandé : il faudrait COUNT(DISTINCT cl.client_id).
+  4 est le nombre total de commandes, mais la commande 13 (client_id NULL) ne trouve aucun client.
+  1 ne correspond à aucun comptage de cette requête.
+key_takeaway: "Une jointure multiplie les lignes : après un JOIN, compter des entités demande COUNT(DISTINCT …)."
+sources:
+  - url: https://www.postgresql.org/docs/current/queries-table-expressions.html
+    quote: "For each row R1 of T1, the joined table has a row for each row in T2 that satisfies the join condition with R1."
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+check:
+  dataset: datasets/clients.csv
+  query: |
+    SELECT COUNT(*)
+    FROM clients cl
+    JOIN commandes co ON co.client_id = cl.client_id;
+  expected_result: "3"

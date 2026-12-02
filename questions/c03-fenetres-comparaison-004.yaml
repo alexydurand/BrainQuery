@@ -1,0 +1,43 @@
+id: c03-fenetres-comparaison-004
+concept: c03-fenetres-comparaison
+domain: sql-analytique
+kind: durable
+difficulty: avance
+format: mise-en-situation
+question: "La table ca_mensuel contient le chiffre d'affaires de 6 mois : 1 → 100, 2 → 120, 3 → 90, 4 → 150, 5 → 150, 6 → 130. Quelle valeur prend moyenne_mobile pour le mois 5 ?"
+code:
+  language: sql
+  text: |
+    SELECT mois,
+           ROUND(AVG(ca) OVER (ORDER BY mois
+                               ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 1) AS moyenne_mobile
+    FROM ca_mensuel;
+options:
+  - "122.0"
+  - "130.0"
+  - "143.3"
+  - "150.0"
+correct_index: 1
+explanation: >-
+  ROWS BETWEEN 2 PRECEDING AND CURRENT ROW prend la ligne courante et les 2 lignes avant elle :
+  mois 3, 4 et 5, soit (90 + 150 + 150) / 3 = 130.0.
+  122.0 est la moyenne des mois 1 à 5, celle du cadre par défaut (du début jusqu'à la ligne courante).
+  143.3 est la moyenne des mois 4 à 6 : ce serait un cadre centré, ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING.
+  150.0 est la valeur du mois 5 seul.
+key_takeaway: "Moyenne mobile sur N lignes : ROWS BETWEEN N-1 PRECEDING AND CURRENT ROW."
+sources:
+  - url: https://www.postgresql.org/docs/current/sql-expressions.html
+    quote: "the frame starts or ends the specified number of rows before or after the current row."
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+check:
+  dataset: datasets/ca_mensuel.csv
+  query: |
+    SELECT moyenne_mobile FROM (
+      SELECT mois,
+             ROUND(AVG(ca) OVER (ORDER BY mois
+                                 ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 1) AS moyenne_mobile
+      FROM ca_mensuel
+    ) AS r
+    WHERE mois = 5;
+  expected_result: "130.0"

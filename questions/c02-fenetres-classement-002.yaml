@@ -1,0 +1,43 @@
+id: c02-fenetres-classement-002
+concept: c02-fenetres-classement
+domain: sql-analytique
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Dans le service data, les salaires sont : Alice 4200, Bruno 3800, Chloe 3800, David 3500. Quel rang cette requête donne-t-elle à David ?"
+code:
+  language: sql
+  text: |
+    SELECT rang FROM (
+      SELECT employe,
+             DENSE_RANK() OVER (PARTITION BY service ORDER BY salaire DESC) AS rang
+      FROM salaires
+    ) AS r
+    WHERE employe = 'David';
+options:
+  - "2"
+  - "3"
+  - "4"
+  - "1"
+correct_index: 1
+explanation: >-
+  DENSE_RANK donne le même rang aux ex æquo et ne laisse pas de trou : Alice 1, Bruno et Chloe 2, David 3.
+  4 serait le rang donné par RANK (1, 2, 2, 4), qui saute un rang après les ex æquo, ou par ROW_NUMBER (1, 2, 3, 4).
+  2 confond David avec les ex æquo à 3800.
+  1 serait la réponse si le filtre sur David était appliqué avant le calcul du rang, ce que la sous-requête évite ici.
+key_takeaway: "RANK laisse des trous après les ex æquo (1, 2, 2, 4), DENSE_RANK non (1, 2, 2, 3)."
+sources:
+  - url: https://www.postgresql.org/docs/current/functions-window.html
+    quote: "Returns the rank of the current row, without gaps; this function effectively counts peer groups."
+    retrieved_on: 2026-12-02
+verified_on: 2026-12-02
+check:
+  dataset: datasets/salaires.csv
+  query: |
+    SELECT rang FROM (
+      SELECT employe,
+             DENSE_RANK() OVER (PARTITION BY service ORDER BY salaire DESC) AS rang
+      FROM salaires
+    ) AS r
+    WHERE employe = 'David';
+  expected_result: "3"

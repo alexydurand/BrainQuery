@@ -147,6 +147,13 @@ def test_invalid_sql_check_fails(tmp_path, change):
     assert check_repo(root)
 
 
+def test_query_can_join_several_datasets(tmp_path):
+    q = mutated(WITH_CHECK, lambda q: q["check"].update(query="SELECT count(*) FROM t JOIN u ON t.x = u.x"))
+    root = make_repo(tmp_path, q)
+    (root / "datasets" / "u.csv").write_text("x\n1\n2\n3\n")
+    assert check_repo(root) == []
+
+
 def test_multi_row_result_rendering(tmp_path):
     q = mutated(WITH_CHECK, lambda q: q.update(options=["1\n2", "1 | 2", "2\n3", "3"], correct_index=2))
     q["check"].update(query="SELECT x FROM t WHERE x > 1 ORDER BY x", expected_result="2\n3")

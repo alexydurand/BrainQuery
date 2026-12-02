@@ -25,8 +25,8 @@ Plan validé le 2026-12-02 : 1. données du site, 2. squelette, 3. cœur hors co
 
 Reste à faire pour la 1.0 :
 - [ ] Étape 5, Supabase — code fait (voir plus haut) ; reste : l'auteur crée le projet (étapes dans le README), puis test réel connexion + synchronisation.
-- [ ] Étape 6, déploiement : l'auteur crée le projet Cloudflare Pages ; vérifier si son build a Python (sinon la CI génère les données) ; installation sur iPhone et Mac ; test du service worker hors connexion ; séance hors connexion puis réponses visibles sur l'autre appareil (critère de fin de la 1.0).
-- [ ] Lot de contenu 1 : concepts 2 à 5 (≈ 20 questions, fiches). Concept 4 sans source choisie ; concept 5 (`EXPLAIN`, index) non exécutable avec DuckDB.
+- [ ] Étape 6, déploiement : l'auteur crée le projet Cloudflare Pages ; son build a Python mais pas forcément `uv` : commande prévue `pip install uv && cd site && npm ci && npm run build`, sortie `site/dist` (à confirmer au premier déploiement) ; installation sur iPhone et Mac ; test du service worker hors connexion ; séance hors connexion puis réponses visibles sur l'autre appareil (critère de fin de la 1.0).
+- [x] Lot de contenu 1 (2026-12-02) : fiches et 5 questions pour les concepts 2 à 5 (25 questions avec le concept 1). Concepts 2 à 4 : 15 questions vérifiées par exécution DuckDB (jeux `salaires`, `ca_mensuel`, `clients`, `commandes`). Concept 5 : 5 questions sur sources + contrôle indépendant (EXPLAIN et index ne s'exécutent pas avec DuckDB). Citations vérifiées mot pour mot sur les pages PostgreSQL ouvertes le 2026-12-02.
 - [ ] README : schéma d'architecture, installer son propre exemplaire, section « Limites » (critères de la section 11 du cahier).
 
 ## Versions suivantes
