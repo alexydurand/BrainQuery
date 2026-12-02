@@ -21,3 +21,19 @@ Plan validé le 2026-12-02 : 1. données du site, 2. squelette, 3. cœur hors co
 - Étape 2 faite : `site/` (Vite 8, React 19, TypeScript 7, Tailwind 4, `vite-plugin-pwa` 2, Vitest 5), Node 26 (`.nvmrc`), icônes, invite de mise à jour, CI (tests + build du site). Service worker non testé dans le navigateur intégré (il refuse les service workers) : à vérifier sur téléphone à l'étape 6.
 - Étape 3 faite : `site/src/core/` — SM-2 et rejeu du journal (`sm2.ts`), choix des questions (`session.ts` : séance du jour, concept en cours, erreurs, maîtrise), IndexedDB (`db.ts` : journal, file d'envoi, curseur). 14 tests Vitest (`fake-indexeddb` pour IndexedDB).
 - Étape 4 faite : écrans Accueil, Séance (clavier 1-4/A-D + Entrée, certitude, options mélangées, explication, règle d'or, sources, bandeau 7.8), Bilan, Programme, Fiche, Statistiques, Réglages (taille de séance, thème, export JSON/CSV). Coloration SQL/Python avec `prism-react-renderer`. Testé dans le navigateur intégré en taille mobile, thèmes clair et sombre. Déconnexion : étape 5.
+
+Reste à faire pour la 1.0 :
+- [ ] Étape 5, Supabase : vérifier l'offre gratuite (pause d'un projet inactif, e-mails) ; l'auteur crée le projet, applique `supabase/migrations/0001_events.sql`, crée son compte, ferme les inscriptions ; écran de connexion obligatoire, déconnexion dans Réglages, synchronisation (envoi de la file, réception par pages), tests.
+- [ ] Étape 6, déploiement : l'auteur crée le projet Cloudflare Pages ; vérifier si son build a Python (sinon la CI génère les données) ; installation sur iPhone et Mac ; test du service worker hors connexion ; séance hors connexion puis réponses visibles sur l'autre appareil (critère de fin de la 1.0).
+- [ ] Lot de contenu 1 : concepts 2 à 5 (≈ 20 questions, fiches). Concept 4 sans source choisie ; concept 5 (`EXPLAIN`, index) non exécutable avec DuckDB.
+- [ ] README : schéma d'architecture, installer son propre exemplaire, section « Limites » (critères de la section 11 du cahier).
+
+## Versions suivantes
+
+- [ ] 1.1 Veilleur : flux, `check_quotes` (citations et liens chaque nuit), demandes automatiques, `stale.json`, bouton « Signaler », appel quotidien à Supabase si le projet se met en pause.
+- [ ] 1.2 Traitement des demandes : procédure dans `CLAUDE.md`.
+- [ ] 1.3 Séance hebdomadaire « Ce qui a changé ».
+- [ ] 2.0 (option) : analyse du journal avec DuckDB et dbt, tableau de bord de progression.
+- [ ] Lots de contenu 2 (concepts 6-10), 3 (11-18), 4 (19-22, vérifier le DAX).
+
+À confirmer par l'auteur : licence (MIT pour le code, CC BY 4.0 pour le contenu) et identifiants des concepts 2 à 22 dans `programme.yml`.
