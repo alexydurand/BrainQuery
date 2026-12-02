@@ -38,4 +38,4 @@
 | 2026-12-02 | `check_sql` charge tous les `datasets/*.csv` comme tables ; `check.dataset` reste le jeu principal | Les questions de jointure lisent deux tables |
 | 2026-12-02 | Source du concept 4 : pages PostgreSQL « Joined Tables » et « Subquery Expressions » | Le programme indiquait « à retrouver » |
 | 2026-12-02 | Lot 1 : une question « que renvoie cette requête ? » sert aussi aux pièges (rang après WHERE, NOT IN et NULL, filtre après LEFT JOIN) | Garder ces questions vérifiables par exécution |
-
+| 2026-12-02 | Pas d'envoi après chaque réponse : la file part au démarrage, au retour du réseau et en fin de séance | Une séance interrompue (page fermée) n'est envoyée qu'à la réouverture de l'app ; acceptable pour un seul utilisateur, à revoir si une réponse manque sur l'autre appareil |

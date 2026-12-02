@@ -32,7 +32,7 @@ npm run dev
 2. *SQL Editor* : coller et exécuter `supabase/migrations/0001_events.sql`.
 3. *Authentication > Sign In / Providers* : désactiver « Allow new users to sign up ».
 4. *Authentication > Users > Add user > Create new user* : ton e-mail et un mot de passe, en cochant « Auto Confirm User ».
-5. *Project Settings > API Keys* : copier l'URL du projet et la clé publique (*publishable* ou *anon*) dans `site/.env.local`, à partir de `site/.env.example`. Ce fichier n'est jamais commité.
+5. *Project Settings > API Keys* : copier l'URL du projet (`https://xxxx.supabase.co`, sans `/rest/v1/`) et la clé publique (*publishable* ou *anon*) dans `site/.env.local`, à partir de `site/.env.example`. Ce fichier n'est jamais commité.
 
 Un projet gratuit se met en pause après 7 jours sans activité : l'utiliser régulièrement suffit.
 
