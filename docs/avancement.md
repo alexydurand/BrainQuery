@@ -13,7 +13,7 @@ Fait :
 
 Reporté depuis la 0.1 : `check_quotes` (1.1).
 
-## Version 1.0 — Application (en cours)
+## Version 1.0 — Application (terminée, 2026-12-02)
 
 Plan validé le 2026-12-02 : 1. données du site, 2. squelette, 3. cœur hors connexion, 4. écrans, 5. Supabase, 6. déploiement ; lot de contenu 1 en parallèle.
 
@@ -27,8 +27,10 @@ Reste à faire pour la 1.0 :
 - [x] Étape 5, Supabase (2026-12-02) : projet `brainquery` créé par l'auteur (offre gratuite), migration appliquée, inscriptions fermées, compte unique. Test réel dans Chrome en local : connexion, 3 réponses, « 3 envoyées, 3 reçues », lignes visibles dans `events`.
 - [x] Étape 6, déploiement : site en ligne sur https://brainquery.pages.dev (2026-12-02). Projet Cloudflare Pages relié à GitHub (le menu « Create application » mène à Workers : passer par `dash.cloudflare.com/?to=/:account/pages/new`), preset None, build `pip install uv && cd site && npm ci && npm run build`, sortie `site/dist`, variables `VITE_SUPABASE_URL` et `VITE_SUPABASE_KEY`. Test de l'auteur réussi : installation sur iPhone et Mac, séance hors connexion, réponses visibles sur l'autre appareil (critère de fin de la 1.0).
 - [x] Lot de contenu 1 (2026-12-02) : fiches et 5 questions pour les concepts 2 à 5 (25 questions avec le concept 1). Concepts 2 à 4 : 15 questions vérifiées par exécution DuckDB (jeux `salaires`, `ca_mensuel`, `clients`, `commandes`). Concept 5 : 5 questions sur sources + contrôle indépendant (EXPLAIN et index ne s'exécutent pas avec DuckDB). Citations vérifiées mot pour mot sur les pages PostgreSQL ouvertes le 2026-12-02.
-- [x] Refonte graphique (2026-12-02, demande de l'auteur) : direction « Sémiologie graphique », matrice de maîtrise, 60/30/10, texte à 18 px, thème clair/sombre avec bouton lune/soleil, barre du haut (ordinateur) et barre flottante (mobile), logo loupe. `PRODUCT.md` et brief dans `.impeccable/`. Reste : icône de l'app installée (PNG encore indigo).
-- [ ] README : schéma d'architecture, installer son propre exemplaire, section « Limites » (critères de la section 11 du cahier).
+- [x] Refonte graphique (2026-12-02, demande de l'auteur) : direction « Sémiologie graphique », matrice de maîtrise, 60/30/10, texte à 18 px, thème clair/sombre avec bouton lune/soleil, barre du haut (ordinateur) et barre flottante (mobile), logo loupe. `PRODUCT.md` et brief dans `.impeccable/`. Icônes de l'app refaites (loupe et point d'interrogation rouge sur fond sombre, version maskable avec marge) et `theme_color` à `#121214`.
+- [x] README (2026-12-02) : problème posé, schéma d'architecture (Mermaid), installer son propre exemplaire, section « Limites ». Capture d'écran sur téléphone, exemple de bout en bout et `CONTRIBUTING.md` : après la 1.1.
+
+**Version 1.0 terminée.**
 
 ## Versions suivantes
 
@@ -38,4 +40,4 @@ Reste à faire pour la 1.0 :
 - [ ] 2.0 (option) : analyse du journal avec DuckDB et dbt, tableau de bord de progression.
 - [ ] Lots de contenu 2 (concepts 6-10), 3 (11-18), 4 (19-22, vérifier le DAX).
 
-À confirmer par l'auteur : licence (MIT pour le code, CC BY 4.0 pour le contenu) et identifiants des concepts 2 à 22 dans `programme.yml`.
+À confirmer par l'auteur : identifiants des concepts 2 à 22 dans `programme.yml`.

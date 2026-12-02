@@ -44,3 +44,5 @@
 | 2026-12-02 | Polices Public Sans et Martian Mono via `@fontsource-variable/public-sans` et `@fontsource/martian-mono` (OFL), précachées par le service worker | Rendu identique sur iPhone et Mac, même hors connexion ; accord de l'auteur |
 | 2026-12-02 | Taille de base 18 px (`html { font-size: 112.5% }`), thème clair/sombre par bouton lune/soleil | Demande de l'auteur : texte plus confortable |
 | 2026-12-02 | Navigation : barre en haut sur ordinateur ; barre flottante à icônes sur mobile, qui rétrécit au défilement vers le bas | Demande de l'auteur (modèle : barre d'Instagram) |
+| 2026-12-02 | Icônes PNG produites avec Chrome sans interface (capture d'une page contenant le SVG) | Aucune nouvelle dépendance ; reprend le logo de `ui.tsx` |
+| 2026-12-02 | Licences confirmées par l'auteur : MIT pour le code, CC BY 4.0 pour le contenu | Réutilisation libre ; le contenu exige de citer l'auteur |
