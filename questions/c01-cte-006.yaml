@@ -1,0 +1,25 @@
+id: c01-cte-006
+concept: c01-cte
+domain: sql-analytique
+kind: durable
+difficulty: intermediaire
+format: conceptuelle
+question: "Question de test invalide : elle n a ni source ni bloc check."
+options:
+  - "Rendre la requête toujours plus rapide que la même requête écrite avec des sous-requêtes"
+  - "Garder un résultat en mémoire pour les requêtes suivantes de la session"
+  - "Découper une requête compliquée en étapes nommées, plus simples à lire"
+  - "Créer une vue enregistrée dans le schéma de la base"
+correct_index: 2
+explanation: >-
+  La documentation PostgreSQL le dit : l'intérêt de base de WITH est de découper une requête compliquée
+  en parties plus simples ; sans WITH, il faudrait des sous-requêtes imbriquées.
+  « Toujours plus rapide » est faux : une CTE n'apporte pas de gain systématique, et une CTE matérialisée
+  peut même empêcher l'usage d'un index.
+  « Garder un résultat pour les requêtes suivantes » est faux : une CTE n'existe que pour la requête qui la contient.
+  « Créer une vue » est faux : rien n'est enregistré dans le schéma, contrairement à CREATE VIEW.
+key_takeaway: "Une CTE sert d'abord à la lisibilité : chaque étape a un nom, et la requête se lit de haut en bas."
+verified_on: 2026-12-02
+independent_check:
+  result: pass
+  on: 2026-12-02
