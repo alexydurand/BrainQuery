@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .env
 .env.*
+!.env.example
 .DS_Store
 site/public/data/
 .claude/
