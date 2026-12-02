@@ -18,3 +18,10 @@
 | 2026-12-02 | `npm run dev` et `npm run build` régénèrent d'abord les données (`tools.build_site_data`) | Le site ne peut pas partir avec des données périmées |
 | 2026-12-02 | Le service worker met en cache l'interface et `data/*.json` ; `registerType: prompt` affiche « Nouvelle version disponible » | Hors connexion complet, et mise à jour visible quand des questions sont publiées |
 | 2026-12-02 | Icône : `site/public/icons/icon.svg` (Q sur fond indigo), PNG générés une fois par un script Python sans dépendance, non conservé | Pas d'outil d'image à installer ; à refaire si l'icône change |
+| 2026-12-02 | SM-2 : l'intervalle se calcule avec la facilité d'avant la réponse, puis la facilité est mise à jour (SM-2 d'origine) ; une erreur remet la série à zéro (intervalle 1 jour) | Fidèle à l'algorithme publié, déterministe |
+| 2026-12-02 | Rejeu trié par `Date.parse(ts)` puis `id` (comparaison binaire, pas `localeCompare`) | Même résultat sur tous les appareils, quel que soit le format de date renvoyé par le serveur |
+| 2026-12-02 | Concept en cours = le premier, dans l'ordre du programme, qui a des questions et n'est pas terminé | Un concept encore sans questions bloquerait toute la progression |
+| 2026-12-02 | Séance du jour : révisions dues (la plus en retard d'abord), puis nouvelles questions du concept en cours, coupé à la taille de séance | Règle du cahier (7.2 « Progression »), sans aléatoire pour rester testable |
+| 2026-12-02 | IndexedDB sans bibliothèque ; une connexion ouverte et refermée par opération | Moins de 80 lignes, aucune dépendance, et chaque test repart d'une base vide |
+| 2026-12-02 | `fake-indexeddb` (dépendance de développement) pour tester IndexedDB sous Node | Accord de l'auteur ; absent du site publié |
+
