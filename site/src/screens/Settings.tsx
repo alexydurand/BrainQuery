@@ -9,7 +9,9 @@ const THEMES: { value: Theme; label: string }[] = [
   { value: "dark", label: "Sombre" },
 ];
 
-export function SettingsScreen({ events, settings, onChange }: ScreenProps & { onChange: (s: Settings) => void }) {
+type Props = ScreenProps & { onChange: (s: Settings) => void; syncStatus: string; onSync: () => void; onLogout: () => void };
+
+export function SettingsScreen({ events, settings, onChange, syncStatus, onSync, onLogout }: Props) {
   const day = new Date().toISOString().slice(0, 10);
   const select = "mt-1 w-full rounded-lg border border-slate-300 bg-white p-2 dark:border-slate-700 dark:bg-slate-900";
 
@@ -40,6 +42,16 @@ export function SettingsScreen({ events, settings, onChange }: ScreenProps & { o
       </section>
 
       <section className={`${card} mt-4`}>
+        <h2 className="font-semibold">Synchronisation</h2>
+        <p className="mb-3 text-sm text-slate-600 dark:text-slate-400" role="status">
+          {syncStatus}
+        </p>
+        <button className={`${btn.secondary} w-full`} onClick={onSync}>
+          Synchroniser maintenant
+        </button>
+      </section>
+
+      <section className={`${card} mt-4`}>
         <h2 className="font-semibold">Exporter mon journal</h2>
         <p className="mb-3 text-sm text-slate-600 dark:text-slate-400">{events.length} réponses enregistrées sur cet appareil.</p>
         <div className="grid grid-cols-2 gap-3">
@@ -51,6 +63,10 @@ export function SettingsScreen({ events, settings, onChange }: ScreenProps & { o
           </button>
         </div>
       </section>
+
+      <button className={`${btn.secondary} mt-4 w-full`} onClick={onLogout}>
+        Se déconnecter
+      </button>
     </>
   );
 }

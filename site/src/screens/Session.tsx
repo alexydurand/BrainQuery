@@ -12,9 +12,9 @@ const CONFIDENCE: { value: Confidence; label: string }[] = [
 ];
 const LETTERS = ["A", "B", "C", "D"];
 
-type Props = ScreenProps & { sessionId: string; title: string; questions: Question[]; onAnswer: (e: AnswerEvent) => Promise<void> };
+type Props = ScreenProps & { sessionId: string; title: string; questions: Question[]; onAnswer: (e: AnswerEvent) => Promise<void>; onFinish: () => void };
 
-export function Session({ content, go, sessionId, title, questions, onAnswer }: Props) {
+export function Session({ content, go, sessionId, title, questions, onAnswer, onFinish }: Props) {
   const [i, setI] = useState(0);
   const [choice, setChoice] = useState<number | null>(null); // index in displayed order
   const [confidence, setConfidence] = useState<Confidence>("sur");
@@ -52,7 +52,10 @@ export function Session({ content, go, sessionId, title, questions, onAnswer }: 
   };
 
   const next = () => {
-    if (finished) return setShowBilan(true);
+    if (finished) {
+      onFinish(); // send this session's answers (cahier 7.3: after each session)
+      return setShowBilan(true);
+    }
     setI(i + 1);
     setOrder(shuffle([0, 1, 2, 3]));
     setChoice(null);

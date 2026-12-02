@@ -26,6 +26,16 @@ npm install
 npm run dev
 ```
 
+## Configurer Supabase (une fois)
+
+1. Créer un projet sur [supabase.com](https://supabase.com) (offre gratuite). Options de sécurité : API de données activée, exposition automatique des nouvelles tables **désactivée**, RLS automatique **activée**.
+2. *SQL Editor* : coller et exécuter `supabase/migrations/0001_events.sql`.
+3. *Authentication > Sign In / Providers* : désactiver « Allow new users to sign up ».
+4. *Authentication > Users > Add user > Create new user* : ton e-mail et un mot de passe, en cochant « Auto Confirm User ».
+5. *Project Settings > API Keys* : copier l'URL du projet et la clé publique (*publishable* ou *anon*) dans `site/.env.local`, à partir de `site/.env.example`. Ce fichier n'est jamais commité.
+
+Un projet gratuit se met en pause après 7 jours sans activité : l'utiliser régulièrement suffit.
+
 ## Contenu du dépôt
 
 - `questions/` : une question par fichier YAML, au format de `schema/question.schema.json`
@@ -34,6 +44,7 @@ npm run dev
 - `tools/` : `validate` (format et règles), `check_sql` (exécute les requêtes avec DuckDB), `build_site_data` (JSON du site)
 - `concepts/programme.yml` : les 7 domaines et 22 concepts, dans l'ordre d'apprentissage
 - `site/` : l'application (React, Vite, PWA)
+- `supabase/migrations/` : la table `events` (journal des réponses, en écriture seule, protégé par RLS)
 - `docs/` : cahier des charges, programme, avancement, décisions
 
 ## Licence

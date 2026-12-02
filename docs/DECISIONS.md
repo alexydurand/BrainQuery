@@ -29,4 +29,10 @@
 | 2026-12-02 | Réglages (taille de séance, thème) dans `localStorage`, propres à l'appareil | Préférences non critiques, pas besoin de les synchroniser |
 | 2026-12-02 | « Séance libre » = questions tirées au hasard parmi toutes ; « Revoir les erreurs » = questions dont la dernière réponse est fausse ; la fiche lance les questions du concept, jamais vues d'abord | Le cahier ne précise pas ; règles simples |
 | 2026-12-02 | `validate` exige exactement `order, id, domain, title` pour chaque concept de `programme.yml` | Une virgule non protégée dans `{…}` coupait 3 titres sans erreur |
+| 2026-12-02 | Offre gratuite Supabase vérifiée : pause après 7 jours de faible activité ; e-mails intégrés limités à 2/h | Compte créé dans le tableau de bord, connexion par mot de passe : aucun e-mail envoyé. Appel quotidien prévu en 1.1 |
+| 2026-12-02 | Réception paginée par curseur (received_at, id) et index `(user_id, received_at, id)` au lieu de `(user_id, received_at)` | Toutes les lignes d'un même envoi ont le même `now()` : un curseur sur received_at seul en perdrait en bordure de page |
+| 2026-12-02 | `sync.ts` dépend d'une interface `Remote` (insert, fetchAfter), Supabase n'est branché que dans `supabase.ts` | Synchronisation testable sans réseau |
+| 2026-12-02 | La déconnexion garde le journal local de l'appareil | Un seul utilisateur ; aucune réponse non envoyée perdue. À revoir si plusieurs comptes partagent un appareil |
+| 2026-12-02 | Raccourci : un envoi encore en cours côté serveur au moment d'une lecture peut recevoir un received_at plus ancien que le curseur | Risque négligeable pour un seul utilisateur ; à revoir si des réponses manquent sur un appareil |
+| 2026-12-02 | 4 alertes `npm audit` moyennes laissées (glob/minimatch via `workbox-build`) | Outil de build uniquement, rien n'est livré au site ; le correctif proposé rétrograde `vite-plugin-pwa` |
 
