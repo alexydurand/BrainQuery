@@ -143,7 +143,7 @@ Les tests couvrent le validateur, le calcul de la bonne réponse SQL, le planifi
 
 1. Lit `sources/feeds.yml` : pour chaque outil suivi, un flux de nouveautés ou une page, et son type (`rss`, `atom`, `page`).
 2. Récupère les nouvelles entrées depuis la dernière exécution (état dans `state/seen.json`, versionné).
-3. **Associe chaque entrée aux questions concernées** : même `tool`, et un mot-clé de `sources/concepts.yml` (concept → mots-clés) dans le titre ou le résumé. Priorité à la précision.
+3. **Associe chaque entrée aux questions concernées** : même `tool`, et un mot-clé de `sources/keywords.yml` (question → mots-clés) dans le titre ou le résumé. Priorité à la précision.
 4. **Ouvre une demande GitHub** par question touchée, étiquette `péremption`, sans doublon.
 5. Publie chaque semaine une demande « nouveautés non rattachées » pour enrichir les mots-clés.
 6. Fait les contrôles de citation et de liens (section 5).

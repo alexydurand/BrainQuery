@@ -55,3 +55,10 @@
 | 2026-12-03 | Sources des concepts 11 à 18 (« À retrouver » au programme) : documentations officielles de pandas, Apache Parquet, DuckDB, BigQuery, dbt, Airflow, Docker, Git et pip | Pages publiques, lisibles sans compte |
 | 2026-12-03 | DuckDB : citer l'adresse versionnée (`/docs/2.0/`) | L'adresse `stable` redirige en JavaScript : un script n'y trouverait pas la citation. À mettre à jour à la prochaine version majeure |
 | 2026-12-03 | `tool` vaut `bigquery`, `dbt`, `airflow`, `docker` ou `git` | Le Veilleur (1.1) rattachera les nouveautés aux questions avec cette valeur |
+| 2026-12-03 | Veilleur : mots-clés par question (`sources/keywords.yml`), et non par concept | Accord de l'auteur. Une nouveauté retirerait sinon jusqu'à 5 questions des séances |
+| 2026-12-03 | Sections de corrections de bugs et préversions ignorées | Elles contiennent les mots-clés sans périmer les questions |
+| 2026-12-03 | Airflow : lecture de `RELEASE_NOTES.rst` ; Git : aucun flux | Le flux GitHub d'Airflow ne montre que des `providers` ; celui de Git n'a pas de notes. La question Git reste couverte par sa citation et `review_after` |
+| 2026-12-03 | Le robot committe `state/` sur `main` quand l'état change | Accord de l'auteur. Mémorise ce qui a été vu ; le push doit aussi redéployer le site |
+| 2026-12-03 | `stale.json` vient des demandes ouvertes étiquetées `péremption` ou `signalement` ; il est mis à jour une fois par jour | Les étiquettes sont réservées aux personnes ayant des droits sur le dépôt : un inconnu ne peut pas retirer une question. Un signalement prend effet au passage suivant |
+| 2026-12-03 | Lien mort : demande `lien`, sans retirer les questions ; réponses 403 et 429 seulement notées dans le journal | Une panne de site ou un refus des robots ne rend pas une question fausse |
+| 2026-12-03 | Appel quotidien à Supabase sans compte : la réponse attendue est « permission refusée » (42501) | Elle vient de PostgreSQL, donc la base est active, sans ouvrir aucun droit. À confirmer : que cet appel suffit à éviter la pause |

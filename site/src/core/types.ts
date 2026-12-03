@@ -37,7 +37,8 @@ export type Question = {
 
 export type Domain = { id: string; label: string; kind: "durable" | "perissable" };
 
-export type Content = { questions: Question[]; concepts: Concept[]; domains: Domain[] };
+/** `questions` leaves out the `staleCount` questions waiting for a review. */
+export type Content = { questions: Question[]; staleCount: number; concepts: Concept[]; domains: Domain[] };
 
 export type Concept = {
   order: number;

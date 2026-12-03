@@ -12,6 +12,10 @@ const CONFIDENCE: { value: Confidence; label: string }[] = [
 ];
 const LETTERS = ["A", "B", "C", "D"];
 
+// GitHub opens the form prefilled: the author only types a comment
+const reportUrl = (id: string) =>
+  `https://github.com/alexydurand/BrainQuery/issues/new?${new URLSearchParams({ labels: "signalement", title: `Signalement : ${id}`, body: `Question : questions/${id}.yaml\n\nCommentaire : ` })}`;
+
 type Props = ScreenProps & { sessionId: string; title: string; questions: Question[]; onAnswer: (e: AnswerEvent) => Promise<void>; onFinish: () => void };
 
 export function Session({ content, go, sessionId, title, questions, onAnswer, onFinish }: Props) {
@@ -181,6 +185,9 @@ export function Session({ content, go, sessionId, title, questions, onAnswer, on
           </div>
           {q.sources && <Sources sources={q.sources} />}
           <Verification q={q} />
+          <a className={btn.link + " block"} href={reportUrl(q.id)} target="_blank" rel="noreferrer">
+            Signaler cette question
+          </a>
           <button className={btn.link} onClick={() => go({ name: "sheet", conceptId: q.concept })}>
             Voir la fiche « {conceptTitle} » (quitte la séance)
           </button>

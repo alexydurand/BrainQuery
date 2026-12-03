@@ -1,0 +1,47 @@
+name: Watch
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write # state/ is committed
+  issues: write
+
+concurrency: watch
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.1 # no floating major tag for this action
+      - run: uv sync --locked
+      - name: Keep Supabase awake (a free project pauses after 7 quiet days)
+        env:
+          URL: ${{ vars.SUPABASE_URL }}
+          KEY: ${{ vars.SUPABASE_KEY }}
+        # 42501 (permission denied) is the answer of PostgreSQL itself: the database is up and no row is readable
+        run: 'curl -sS --retry 2 -H "apikey: $KEY" "$URL/rest/v1/events?select=id&limit=1" | grep 42501'
+      - name: Labels
+        if: ${{ !cancelled() }}
+        run: for l in péremption signalement lien nouveautés; do gh label create "$l" --force; done
+      - name: News
+        if: ${{ !cancelled() }}
+        run: uv run python -m tools.watch_feeds
+      - name: Quotes and links
+        if: ${{ !cancelled() }}
+        run: uv run python -m tools.check_quotes
+      - name: Save state (the push also redeploys the site)
+        if: ${{ !cancelled() }}
+        run: |
+          uv run python -m tools.issues
+          git add state
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update watcher state"
+          git pull --rebase && git push

@@ -3,7 +3,7 @@ import { useRegisterSW } from "virtual:pwa-register/react";
 import { allEvents, recordAnswer } from "./core/db";
 import { replay } from "./core/sm2";
 import { sync } from "./core/sync";
-import type { AnswerEvent, Content } from "./core/types";
+import type { AnswerEvent, Content, Question } from "./core/types";
 import { Courses } from "./screens/Courses";
 import { Home } from "./screens/Home";
 import { Login } from "./screens/Login";
@@ -18,8 +18,9 @@ import { btn, Icon, Logo, panel } from "./ui";
 
 async function loadContent(): Promise<Content> {
   const get = (f: string) => fetch(`/data/${f}`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(f))));
-  const [questions, { concepts, domains }] = await Promise.all([get("questions.json"), get("concepts.json")]);
-  return { questions, concepts, domains };
+  const [all, { concepts, domains }, stale]: [Question[], Pick<Content, "concepts" | "domains">, string[]] = await Promise.all([get("questions.json"), get("concepts.json"), get("stale.json")]);
+  const questions = all.filter((q) => !stale.includes(q.id));
+  return { questions, staleCount: all.length - questions.length, concepts, domains };
 }
 
 const TABS = [

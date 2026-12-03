@@ -1,5 +1,5 @@
 """Builds the site's JSON data from questions/ and concepts/. The site never reads YAML.
-Usage: python -m tools.build_site_data [repo_root] -> site/public/data/{questions,concepts}.json"""
+Usage: python -m tools.build_site_data [repo_root] -> site/public/data/{questions,concepts,stale}.json"""
 
 import json
 import sys
@@ -35,7 +35,9 @@ def build(root: Path) -> dict[str, object]:
             sheet = {"html": to_html(body), "sources": header.get("sources", [])}
         concepts.append({**c, "sheet": sheet, "question_count": counts.get(c["id"], 0)})
 
+    stale = root / "state" / "stale.json"
     return {
+        "stale.json": json.loads(stale.read_text()) if stale.exists() else [],
         "questions.json": questions,
         "concepts.json": {"domains": programme["domains"], "concepts": concepts},
     }

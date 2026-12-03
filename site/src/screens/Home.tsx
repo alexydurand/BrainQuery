@@ -3,7 +3,7 @@ import { btn, Icon, shuffle } from "../ui";
 import { session, type ScreenProps } from "./props";
 
 export function Home({ content, cards, settings, read, go }: ScreenProps) {
-  const { questions, concepts } = content;
+  const { questions, concepts, staleCount } = content;
   const now = Date.now();
   const current = currentConcept(concepts, questions, cards);
   const due = dueQuestions(questions, cards, now);
@@ -68,6 +68,7 @@ export function Home({ content, cards, settings, read, go }: ScreenProps) {
           </button>
         )}
       </p>
+      {staleCount > 0 && <p className="mt-4 text-sm text-muted">{staleCount === 1 ? "1 question en cours de révision, retirée" : `${staleCount} questions en cours de révision, retirées`} des séances.</p>}
     </div>
   );
 }

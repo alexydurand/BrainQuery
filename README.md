@@ -67,7 +67,7 @@ Tout tient dans les offres gratuites, sans carte bancaire.
 
 - **Aucune relecture humaine** en dehors de l'auteur : les questions sont rédigées avec Claude Code puis passent des contrôles automatiques.
 - **Le contrôle indépendant n'est pas une garantie** : un sous-agent qui ne voit pas la réponse doit la retrouver depuis la citation, mais deux modèles peuvent se tromper de la même façon. Les questions avec bloc `check` (exécutées par DuckDB) sont plus sûres que celles qui reposent sur une citation.
-- **Pas encore de veille** (version 1.1) : rien ne détecte aujourd'hui qu'une page citée a changé ; seule la date `review_after` signale une question périssable à revoir.
+- **Veille par mots-clés** : une tâche quotidienne relit les citations et les nouveautés des outils, sans IA. Une nouveauté sans mot-clé connu peut passer inaperçue.
 - **Un seul utilisateur** : inscriptions fermées, pas de gestion de comptes.
 - Les concepts 19 à 22 du programme n'ont pas encore de questions.
 

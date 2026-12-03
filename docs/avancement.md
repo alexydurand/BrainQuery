@@ -36,7 +36,8 @@ Reste à faire pour la 1.0 :
 
 ## Versions suivantes
 
-- [ ] 1.1 Veilleur : flux, `check_quotes` (citations et liens chaque nuit), demandes automatiques, `stale.json`, bouton « Signaler », appel quotidien à Supabase si le projet se met en pause.
+- [ ] 1.1 Veilleur (code fait le 2026-12-03) : `watch_feeds`, `check_quotes`, `watch.yml`, `stale.json`, bouton « Signaler », appel quotidien à Supabase. Preuve : l'entrée Airflow 3.0.0 du vrai flux, rejouée comme nouvelle, a ouvert 4 demandes, dont `c17-airflow-005` (valeur par défaut de `catchup`) ; aucun doublon au second passage.
+  - Reste à faire : variables `SUPABASE_URL` et `SUPABASE_KEY` dans GitHub (auteur), premier passage de `watch.yml` sur GitHub, vérifier que le commit du robot redéploie le site, voir le bouton « Signaler » dans l'application.
 - [ ] 1.2 Traitement des demandes : procédure dans `CLAUDE.md`.
 - [ ] 1.3 Séance hebdomadaire « Ce qui a changé ».
 - [ ] 2.0 (option) : analyse du journal avec DuckDB et dbt, tableau de bord de progression.

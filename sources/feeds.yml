@@ -1,0 +1,8 @@
+# News sources read once a day by tools/watch_feeds.
+# type: atom = Atom feed; notes = text file with one "<version> (<date>)" heading per release.
+# Git has no feed: its releases carry no notes. Its question relies on check_quotes and review_after.
+- {tool: bigquery, type: atom, url: "https://docs.cloud.google.com/feeds/bigquery-release-notes.xml"}
+- {tool: dbt, type: atom, url: "https://github.com/dbt-labs/dbt/releases.atom"}
+- {tool: docker, type: atom, url: "https://github.com/moby/moby/releases.atom"}
+# the GitHub feed of Airflow only shows providers packages
+- {tool: airflow, type: notes, url: "https://raw.githubusercontent.com/apache/airflow/main/RELEASE_NOTES.rst"}
