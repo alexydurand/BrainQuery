@@ -1,0 +1,27 @@
+id: c07-scd-005
+concept: c07-scd
+domain: modelisation-qualite
+kind: durable
+difficulty: avance
+format: mise-en-situation
+question: "Une dimension client de type 2 contient trois versions de Cléo : Lille (janvier à février), Lyon (mars à juin), Paris (depuis juillet). En octobre, on charge en retard une vente du 10 mars. Quelle clé de dimension doit-elle recevoir ?"
+options:
+  - "Celle de la version Paris, la seule encore active"
+  - "Celle de la version Lyon, valable le 10 mars"
+  - "Celle de la version Lille, la première créée"
+  - "Celle d'une quatrième version, créée pour cette vente"
+correct_index: 1
+explanation: >-
+  La clé se cherche avec la date du fait, pas avec la date de chargement : le 10 mars, Cléo était à Lyon.
+  « Paris » est l'erreur classique : chercher la ligne active au moment du chargement fausse l'historique.
+  « Lille » n'était plus valable en mars.
+  « Une quatrième version » est inutile : une version naît d'un changement du client, pas d'une vente.
+key_takeaway: "La clé d'une dimension de type 2 se cherche avec la date de l'événement, pas celle du chargement."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+    quote: "related facts must use a time-based lookup to retrieve the dimension key value relevant to the fact date."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

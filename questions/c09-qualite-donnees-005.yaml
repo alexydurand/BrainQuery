@@ -1,0 +1,35 @@
+id: c09-qualite-donnees-005
+concept: c09-qualite-donnees
+domain: modelisation-qualite
+kind: durable
+difficulty: avance
+format: mise-en-situation
+question: "La table clients contient les identifiants 1 à 4. La table factures contient 5 lignes, dont les client_id sont 1, 2, 7, 9 et NULL. On cherche les factures rattachées à un client inexistant. Que renvoie cette requête ?"
+code:
+  language: sql
+  text: |
+    SELECT COUNT(*)
+    FROM factures f
+    LEFT JOIN clients c ON c.client_id = f.client_id
+    WHERE c.client_id IS NULL;
+options:
+  - "2"
+  - "5"
+  - "3"
+  - "1"
+correct_index: 2
+explanation: >-
+  Trois factures n'ont pas de correspondance : 7, 9 et celle dont client_id est NULL.
+  2 est le nombre de clients réellement inexistants (7 et 9) : pour l'obtenir, ajouter « AND f.client_id IS NOT NULL ».
+  5 serait le résultat sans le WHERE.
+  1 ne compterait que la facture sans client.
+key_takeaway: "Intégrité référentielle : séparer la clé inconnue (7, 9) de la clé absente (NULL)."
+verified_on: 2026-12-03
+check:
+  dataset: datasets/factures.csv
+  query: |
+    SELECT COUNT(*)
+    FROM factures f
+    LEFT JOIN clients c ON c.client_id = f.client_id
+    WHERE c.client_id IS NULL;
+  expected_result: "3"

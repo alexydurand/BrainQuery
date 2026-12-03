@@ -1,0 +1,29 @@
+id: c08-etl-elt-003
+concept: c08-etl-elt
+domain: modelisation-qualite
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Parmi ces quatre besoins d'une banque, lequel justifie un traitement en continu (streaming) plutôt qu'un traitement par lots ?"
+options:
+  - "Produire le rapport réglementaire de fin de mois"
+  - "Recalculer chaque nuit le solde moyen des clients"
+  - "Bloquer un paiement suspect avant qu'il soit validé"
+  - "Comparer les ventes de crédits des cinq dernières années"
+correct_index: 2
+explanation: >-
+  Bloquer un paiement exige une réponse immédiate, dès l'arrivée de l'événement : c'est le cas d'usage du streaming.
+  « Rapport de fin de mois » et « chaque nuit » ont une échéance connue : un lot planifié suffit et coûte moins cher à exploiter.
+  « Cinq dernières années » est une analyse d'un grand historique, typique du traitement par lots.
+key_takeaway: "Streaming si la donnée perd sa valeur en quelques secondes, lots dans les autres cas."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl
+    quote: "real-time streaming processes data as it arrives, enabling immediate insights and actions."
+    retrieved_on: 2026-12-03
+  - url: https://aws.amazon.com/what-is/streaming-data/
+    quote: "Batch processing is the method computers use to periodically complete high-volume, repetitive data jobs."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

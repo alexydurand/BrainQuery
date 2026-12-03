@@ -1,0 +1,41 @@
+id: c09-qualite-donnees-002
+concept: c09-qualite-donnees
+domain: modelisation-qualite
+kind: durable
+difficulty: intermediaire
+format: conceptuelle
+question: "La colonne inscription_id contient les valeurs 1, 2, 2, 3, 3, 3, 4. Combien de lignes renvoie ce contrôle d'unicité ?"
+code:
+  language: sql
+  text: |
+    SELECT inscription_id
+    FROM inscriptions
+    GROUP BY inscription_id
+    HAVING COUNT(*) > 1;
+options:
+  - "2"
+  - "3"
+  - "5"
+  - "4"
+correct_index: 0
+explanation: >-
+  GROUP BY donne une ligne par valeur, et HAVING garde celles présentes plusieurs fois : 2 et 3, soit 2 lignes.
+  3 est le nombre de lignes en trop (une pour la valeur 2, deux pour la valeur 3).
+  5 est le nombre de lignes concernées par un doublon dans la table.
+  4 est le nombre de valeurs distinctes, sans le filtre HAVING.
+key_takeaway: "Contrôle d'unicité : GROUP BY la clé, HAVING COUNT(*) > 1, et zéro ligne attendue."
+sources:
+  - url: https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework
+    quote: "Uniqueness describes the degree to which there is no duplication in records."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+check:
+  dataset: datasets/inscriptions.csv
+  query: |
+    SELECT COUNT(*) FROM (
+      SELECT inscription_id
+      FROM inscriptions
+      GROUP BY inscription_id
+      HAVING COUNT(*) > 1
+    ) AS r;
+  expected_result: "2"

@@ -40,6 +40,7 @@ Reste à faire pour la 1.0 :
 - [ ] 1.2 Traitement des demandes : procédure dans `CLAUDE.md`.
 - [ ] 1.3 Séance hebdomadaire « Ce qui a changé ».
 - [ ] 2.0 (option) : analyse du journal avec DuckDB et dbt, tableau de bord de progression.
-- [ ] Lots de contenu 2 (concepts 6-10), 3 (11-18), 4 (19-22, vérifier le DAX).
+- [x] Lot de contenu 2 (2026-12-03) : fiches et 5 questions pour les concepts 6 à 10 (50 questions au total). 8 questions vérifiées par exécution DuckDB, 17 par le contrôle indépendant (2 questions réécrites après ce contrôle). Citations retrouvées mot pour mot dans les pages ouvertes le 2026-12-03.
+- [ ] Lots de contenu 3 (concepts 11-18), 4 (19-22, vérifier le DAX). Ordre proposé : lot 3 avant la 1.1, car le Veilleur suit surtout BigQuery et dbt.
 
-À confirmer par l'auteur : identifiants des concepts 2 à 22 dans `programme.yml`.
+À confirmer par l'auteur : identifiants des concepts 11 à 22 dans `programme.yml`.

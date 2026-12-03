@@ -1,0 +1,30 @@
+id: c08-etl-elt-005
+concept: c08-etl-elt
+domain: modelisation-qualite
+kind: durable
+difficulty: avance
+format: mise-en-situation
+question: "La base cible est petite, déjà saturée et impossible à agrandir. Les transformations à faire sont lourdes. Quelle approche choisir ?"
+options:
+  - "Un ELT : charger les données brutes, puis les transformer dans la base cible"
+  - "Un ELT avec des vues, recalculées dans la base cible à chaque requête"
+  - "Un reverse ETL : envoyer les données de la base cible vers les applications"
+  - "Un ETL : transformer sur un moteur séparé, puis charger le résultat"
+correct_index: 3
+explanation: >-
+  L'ETL fait le travail lourd ailleurs et ne charge que le résultat dans la base contrainte.
+  « ELT » demande justement à la base saturée de faire les transformations.
+  « ELT avec des vues » est pire : le calcul est refait à chaque lecture.
+  « Reverse ETL » va dans l'autre sens, de l'entrepôt vers les applications métier.
+key_takeaway: "ELT si la cible est puissante, ETL s'il faut la soulager."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl
+    quote: "However, ELT only works well when the target system is powerful enough to transform the data efficiently."
+    retrieved_on: 2026-12-03
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl
+    quote: "You need to offload heavy transformations away from a constrained target system"
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

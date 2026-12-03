@@ -1,0 +1,28 @@
+id: c06-schema-etoile-005
+concept: c06-schema-etoile
+domain: modelisation-qualite
+kind: durable
+difficulty: avance
+format: debug
+question: "Table marges : café (CA 100 €, marge 50 €), thé (CA 300 €, marge 30 €). Un rapport affiche un taux de marge global de 30 %, la moyenne des taux des deux produits. Quel est le vrai taux de marge global ?"
+options:
+  - "60 %"
+  - "30 %"
+  - "20 %"
+  - "25 %"
+correct_index: 2
+explanation: >-
+  Un taux est non additif : on additionne d'abord ses composantes, puis on divise. (50 + 30) / (100 + 300) = 80 / 400 = 20 %.
+  30 % est la moyenne de 50 % et 10 % : elle donne le même poids au café qu'au thé, qui se vend trois fois plus.
+  60 % est la somme des deux taux, qui n'a pas de sens.
+  25 % divise la marge par le coût (80 / 320), pas par le chiffre d'affaires.
+key_takeaway: "Pour un ratio global : sommer le numérateur et le dénominateur, puis diviser."
+sources:
+  - url: https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/
+    quote: "some measures are completely non-additive, such as ratios."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+check:
+  dataset: datasets/marges.csv
+  query: "SELECT CAST(100 * SUM(marge) / SUM(ca) AS INTEGER) || ' %' FROM marges;"
+  expected_result: "20 %"

@@ -7,7 +7,7 @@ QCM Data & BI **sourcés, datés et contrôlés** : chaque question cite une pag
 
 Application en ligne (usage personnel, compte unique) : https://brainquery.pages.dev — PWA installable, utilisable hors connexion, répétition espacée (SM-2), synchronisation entre appareils.
 
-Version 1.0 : application et concepts 1 à 5 (25 questions). Suite : `docs/avancement.md`.
+Version 1.0 : application et concepts 1 à 10 (50 questions). Suite : `docs/avancement.md`.
 
 ## Architecture
 

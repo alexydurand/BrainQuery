@@ -1,0 +1,31 @@
+id: c06-schema-etoile-002
+concept: c06-schema-etoile
+domain: modelisation-qualite
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Tu conçois la table de faits des ventes d'une chaîne de magasins. Selon la méthode Kimball, que dois-tu fixer avant de choisir les dimensions et les mesures ?"
+options:
+  - "Ce que représente exactement une ligne de la table"
+  - "Les indicateurs affichés dans le tableau de bord"
+  - "Les clés de substitution de chaque dimension"
+  - "Le nombre de tables de dimension à créer"
+correct_index: 0
+explanation: >-
+  C'est la granularité (grain) : une ligne = un article d'un ticket, ou une ligne = un magasin et un jour. Elle se déclare
+  en premier, car chaque dimension et chaque mesure doit ensuite être cohérente avec elle.
+  « Les indicateurs du tableau de bord » se calculent à partir des mesures : les fixer d'abord limite la table aux questions déjà connues.
+  « Les clés de substitution » se créent avec les dimensions, donc après.
+  « Le nombre de dimensions » découle de la granularité, pas l'inverse.
+key_takeaway: "D'abord la granularité (une ligne = quoi ?), ensuite les dimensions, puis les mesures."
+sources:
+  - url: https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/
+    quote: "The grain must be declared before choosing dimensions or facts"
+    retrieved_on: 2026-12-03
+  - url: https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/
+    quote: "The grain establishes exactly what a single fact table row represents."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

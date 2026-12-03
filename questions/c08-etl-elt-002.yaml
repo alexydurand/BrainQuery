@@ -1,0 +1,30 @@
+id: c08-etl-elt-002
+concept: c08-etl-elt
+domain: modelisation-qualite
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Un an après le lancement, on découvre une erreur dans une règle de calcul. Les applications sources ont déjà supprimé leurs anciennes données. Quel choix de départ permet de recalculer tout l'historique ?"
+options:
+  - "Un ELT qui a chargé et conservé les données brutes dans l'entrepôt"
+  - "Un ETL qui n'a chargé que les résultats agrégés par mois"
+  - "Un ETL qui vide sa zone de préparation après chaque chargement"
+  - "Un flux en temps réel qui ne garde que les dernières 24 heures"
+correct_index: 0
+explanation: >-
+  Avec les données brutes dans l'entrepôt, il suffit de corriger la transformation et de la relancer.
+  « Résultats agrégés » : le détail est perdu et l'erreur est déjà dans les agrégats.
+  « Zone de préparation vidée » : les données d'origine n'existent plus nulle part.
+  « Dernières 24 heures » : tout l'historique plus ancien a disparu.
+key_takeaway: "Garder les données brutes permet de corriger une règle et de rejouer l'historique."
+sources:
+  - url: https://aws.amazon.com/compare/the-difference-between-etl-and-elt/
+    quote: "You can interact with and transform the raw data as many times as needed."
+    retrieved_on: 2026-12-03
+  - url: https://aws.amazon.com/compare/the-difference-between-etl-and-elt/
+    quote: "With ELT, all data cleansing, transformation, and enrichment occur within the data warehouse."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

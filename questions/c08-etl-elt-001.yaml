@@ -1,0 +1,30 @@
+id: c08-etl-elt-001
+concept: c08-etl-elt
+domain: modelisation-qualite
+kind: durable
+difficulty: intermediaire
+format: conceptuelle
+question: "Quelle est la différence essentielle entre ETL et ELT ?"
+options:
+  - "L'ELT traite les données en temps réel, l'ETL par lots"
+  - "L'ELT charge les données sans jamais les transformer"
+  - "L'ELT réserve la transformation à un serveur placé avant la cible"
+  - "L'ELT transforme les données dans le système cible, l'ETL avant d'y charger"
+correct_index: 3
+explanation: >-
+  Les trois étapes sont les mêmes, seul le lieu de la transformation change : dans l'entrepôt pour l'ELT, dans un moteur séparé pour l'ETL.
+  « Temps réel contre lots » est une autre question : les deux approches fonctionnent par lots.
+  « Sans jamais transformer » est faux : le T existe toujours, il vient après le chargement.
+  « Un serveur placé avant la cible » décrit l'ETL.
+key_takeaway: "ETL ou ELT : la question est où l'on transforme, pas si l'on transforme."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl
+    quote: "Extract, load, transform (ELT) differs from ETL solely in where the transformation takes place."
+    retrieved_on: 2026-12-03
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl
+    quote: "In the ELT pipeline, the transformation occurs in the target data store."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

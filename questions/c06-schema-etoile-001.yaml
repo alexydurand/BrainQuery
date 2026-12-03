@@ -1,0 +1,30 @@
+id: c06-schema-etoile-001
+concept: c06-schema-etoile
+domain: modelisation-qualite
+kind: durable
+difficulty: intermediaire
+format: conceptuelle
+question: "On modélise les ventes d'un magasin en étoile. Quelle colonne a sa place dans la table de faits plutôt que dans une dimension ?"
+options:
+  - "La catégorie du produit"
+  - "La ville du magasin"
+  - "La quantité vendue"
+  - "Le jour de la semaine"
+correct_index: 2
+explanation: >-
+  Une table de faits contient des clés vers les dimensions et des mesures numériques à résumer : la quantité vendue en est une.
+  « La catégorie du produit » décrit le produit : elle va dans la dimension produit et sert à filtrer ou grouper.
+  « La ville du magasin » décrit le magasin : elle va dans la dimension magasin.
+  « Le jour de la semaine » décrit la date : il va dans la dimension date.
+key_takeaway: "Ce qu'on additionne va dans les faits, ce qui sert à filtrer et grouper va dans les dimensions."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+    quote: "A fact table contains dimension key columns that relate to dimension tables, and numeric measure columns."
+    retrieved_on: 2026-12-03
+  - url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+    quote: "Dimension tables enable filtering and grouping."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

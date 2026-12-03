@@ -1,0 +1,30 @@
+id: c07-scd-001
+concept: c07-scd
+domain: modelisation-qualite
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Le numéro de téléphone d'un client change. Aucune analyse n'a besoin de l'ancien numéro. Quel traitement est le plus adapté dans la dimension client ?"
+options:
+  - "Type 2 : ajouter une ligne avec des dates de validité"
+  - "Type 1 : écraser l'ancienne valeur"
+  - "Type 3 : garder l'ancienne valeur dans une deuxième colonne"
+  - "Déplacer le numéro dans la table de faits"
+correct_index: 1
+explanation: >-
+  Le type 1 remplace la valeur et perd l'historique, ce qui convient ici puisque personne n'en a besoin.
+  « Type 2 » garde chaque version, au prix de lignes supplémentaires inutiles dans ce cas.
+  « Type 3 » garde l'ancienne valeur, que personne n'utilisera.
+  « Dans la table de faits » convient à des valeurs qui changent très souvent, comme un cours de bourse.
+key_takeaway: "Type 1 : on écrase, quand l'ancienne valeur n'intéresse personne."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+    quote: "when changes in source data are detected, the dimension table data is overwritten."
+    retrieved_on: 2026-12-03
+  - url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+    quote: "This design approach is common for columns that store supplementary values, like the email address or phone number of a customer."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

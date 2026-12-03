@@ -1,0 +1,27 @@
+id: c10-gouvernance-rgpd-004
+concept: c10-gouvernance-rgpd
+domain: modelisation-qualite
+kind: durable
+difficulty: avance
+format: mise-en-situation
+question: "Des adresses e-mail ont été collectées pour suivre des livraisons. Le marketing veut les réutiliser pour un modèle de ciblage publicitaire. Que faut-il vérifier en premier au regard du RGPD ?"
+options:
+  - "Que les adresses seront chiffrées pendant l'entraînement du modèle"
+  - "Que les données ne quitteront pas l'entreprise"
+  - "Que ce nouvel usage est compatible avec le but annoncé lors de la collecte"
+  - "Que le modèle est assez précis pour justifier l'usage des adresses"
+correct_index: 2
+explanation: >-
+  Les données sont collectées pour un but déterminé : un usage ultérieur incompatible est interdit, sauf nouvelle base comme le consentement.
+  « Chiffrées » est une mesure de sécurité utile, mais elle n'autorise pas un nouvel usage.
+  « Ne pas quitter l'entreprise » ne suffit pas : la règle vaut aussi pour un usage interne.
+  « Modèle précis » est un critère technique, sans effet sur le droit d'utiliser les données.
+key_takeaway: "Avoir déjà la donnée ne donne pas le droit de s'en servir pour autre chose."
+sources:
+  - url: https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre2
+    quote: "collectées pour des finalités déterminées, explicites et légitimes, et ne pas être traitées ultérieurement d'une manière incompatible avec ces finalités"
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

@@ -1,0 +1,28 @@
+id: c06-schema-etoile-004
+concept: c06-schema-etoile
+domain: modelisation-qualite
+kind: durable
+difficulty: avance
+format: mise-en-situation
+question: "Une table de faits stocke le solde de chaque compte bancaire à la fin de chaque jour. Comment obtenir le montant total détenu par la banque à la fin du mois de mars ?"
+options:
+  - "Additionner tous les soldes quotidiens de mars, tous comptes confondus"
+  - "Additionner les soldes quotidiens de chaque compte, puis faire la moyenne entre les comptes"
+  - "C'est impossible : un solde ne s'additionne dans aucune dimension"
+  - "Additionner les soldes de tous les comptes au 31 mars seulement"
+correct_index: 3
+explanation: >-
+  Un solde est semi-additif : il s'additionne entre comptes, mais pas dans le temps. On choisit donc un seul jour, le 31 mars,
+  et on additionne les comptes.
+  « Tous les soldes quotidiens » compterait 31 fois l'argent resté sur un compte.
+  « Additionner par compte puis moyenner » additionne aussi dans le temps, avec la même erreur.
+  « Impossible » décrirait une mesure non additive, comme un ratio.
+key_takeaway: "Un solde ou un stock s'additionne entre comptes ou produits, jamais entre les jours."
+sources:
+  - url: https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/
+    quote: "balance amounts are common semi-additive facts because they are additive across all dimensions except time."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

@@ -1,0 +1,34 @@
+id: c09-qualite-donnees-004
+concept: c09-qualite-donnees
+domain: modelisation-qualite
+kind: durable
+difficulty: avance
+format: debug
+question: "La colonne statut contient 5 valeurs : 'payee', 'annulee', 'remboursee', 'Payee' et NULL. Seules 'payee' et 'annulee' sont autorisées. Combien d'anomalies ce contrôle compte-t-il ?"
+code:
+  language: sql
+  text: |
+    SELECT COUNT(*)
+    FROM paiements
+    WHERE statut NOT IN ('payee', 'annulee');
+options:
+  - "3"
+  - "1"
+  - "0"
+  - "2"
+correct_index: 3
+explanation: >-
+  Le contrôle trouve 'remboursee' et 'Payee' (la casse compte), soit 2. La ligne NULL lui échappe : NULL NOT IN (…) donne NULL,
+  et WHERE ne garde que ce qui est vrai.
+  3 compterait aussi la ligne NULL ; il faudrait ajouter « OR statut IS NULL ».
+  1 supposerait une comparaison qui ignore la casse.
+  0 serait le résultat si NULL se trouvait dans la liste des valeurs autorisées.
+key_takeaway: "Un contrôle de valeurs acceptées laisse passer les NULL : ajouter un contrôle de valeurs nulles."
+verified_on: 2026-12-03
+check:
+  dataset: datasets/paiements.csv
+  query: |
+    SELECT COUNT(*)
+    FROM paiements
+    WHERE statut NOT IN ('payee', 'annulee');
+  expected_result: "2"

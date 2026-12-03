@@ -1,0 +1,30 @@
+id: c09-qualite-donnees-001
+concept: c09-qualite-donnees
+domain: modelisation-qualite
+kind: durable
+difficulty: intermediaire
+format: conceptuelle
+question: "Une personne née le 9 août est enregistrée au 8 septembre : jour et mois ont été inversés. La date est au bon format, plausible et renseignée. Quelle dimension de la qualité est en défaut ?"
+options:
+  - "La validité"
+  - "La complétude"
+  - "L'exactitude"
+  - "L'unicité"
+correct_index: 2
+explanation: >-
+  L'exactitude mesure l'accord avec la réalité : la date enregistrée n'est pas la vraie.
+  « La validité » est respectée : format et plage de valeurs sont corrects.
+  « La complétude » est respectée : la valeur est renseignée.
+  « L'unicité » concerne les doublons, et il n'y en a pas ici.
+key_takeaway: "Valide ne veut pas dire exact : une valeur au bon format peut être fausse."
+sources:
+  - url: https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework
+    quote: "Accuracy describes the degree to which data matches reality."
+    retrieved_on: 2026-12-03
+  - url: https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework
+    quote: "Validity describes the degree to which the data is in the range and format expected."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

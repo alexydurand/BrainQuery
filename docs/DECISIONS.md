@@ -50,3 +50,5 @@
 | 2026-12-02 | Parcours « Cours → QCM → Réviser » : accueil réduit à la prochaine étape ; onglet Cours séparé ; Programme fusionné dans Progrès | L'auteur se perdait : trop d'informations éparpillées |
 | 2026-12-02 | « Cours lu » = ouvert sur cet appareil (localStorage) ou au moins une question répondue (synchronisé via le journal) | Pas de nouvelle table Supabase ; sur un autre appareil, un cours ouvert sans réponse réapparaît « à lire » |
 | 2026-12-02 | `theme-color` mis à jour à chaque changement de thème | La barre d'état et le navigateur suivent le fond de l'app |
+| 2026-12-03 | Sources des concepts 8 à 10 (« À retrouver » au programme) : Microsoft Learn et AWS (ETL/ELT, streaming), cadre qualité du gouvernement britannique (dimensions DAMA UK), IBM (catalogue, lignage), CNIL (RGPD) | Pages publiques, stables et lisibles sans compte. Page Microsoft Purview écartée : produit en cours de retrait |
+| 2026-12-03 | Pas de question sur le délai de notification ni sur le registre du RGPD | Seuils susceptibles de changer ; les principes de l'article 5 sont durables |

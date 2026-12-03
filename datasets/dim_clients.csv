@@ -1,0 +1,4 @@
+client_key,client_id,nom,ville,debut,fin
+1,1,Ana,Lyon,2025-01-01,2025-07-01
+2,1,Ana,Paris,2025-07-01,9999-12-31
+3,2,Ben,Lille,2025-01-01,9999-12-31

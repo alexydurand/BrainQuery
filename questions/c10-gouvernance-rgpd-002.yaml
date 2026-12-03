@@ -1,0 +1,27 @@
+id: c10-gouvernance-rgpd-002
+concept: c10-gouvernance-rgpd
+domain: modelisation-qualite
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Tu dois renommer une colonne dans une table source. Avant de le faire, qu'est-ce qui te permet de savoir quels tableaux de bord seront touchés ?"
+options:
+  - "Le lignage des données"
+  - "Le dictionnaire des colonnes de la table source"
+  - "Le plan d'exécution des requêtes sur la table source"
+  - "L'historique des sauvegardes"
+correct_index: 0
+explanation: >-
+  Le lignage suit la donnée de sa source à ses usages : il montre tout ce qui dépend de la colonne en aval.
+  « Le dictionnaire des colonnes » décrit la table, pas ce qui l'utilise.
+  « Le plan d'exécution » explique comment une requête est calculée.
+  « L'historique des sauvegardes » aide à restaurer, pas à prévoir un impact.
+key_takeaway: "Lignage vers l'aval : que vais-je casser ? Vers l'amont : d'où vient l'erreur ?"
+sources:
+  - url: https://www.ibm.com/think/topics/data-lineage
+    quote: "Data lineage tools can provide visibility into the impact of specific business changes, such as any downstream reporting."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

@@ -1,0 +1,27 @@
+id: c10-gouvernance-rgpd-003
+concept: c10-gouvernance-rgpd
+domain: modelisation-qualite
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Pour un tableau de bord des ventes par région, une équipe copie toute la table clients, avec téléphone et date de naissance. L'accès est sécurisé, les données sont exactes et supprimées au bout d'un mois. Quel principe du RGPD n'est pas respecté ?"
+options:
+  - "La limitation de la conservation"
+  - "L'exactitude"
+  - "L'intégrité et la confidentialité"
+  - "La minimisation des données"
+correct_index: 3
+explanation: >-
+  Téléphone et date de naissance ne servent pas à compter des ventes par région : on ne doit traiter que le nécessaire.
+  « Limitation de la conservation » : les données sont supprimées au bout d'un mois.
+  « Exactitude » : l'énoncé précise qu'elles sont exactes.
+  « Intégrité et confidentialité » : l'accès est sécurisé.
+key_takeaway: "Minimisation : ne copier que les colonnes utiles au but du traitement."
+sources:
+  - url: https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre2
+    quote: "adéquates, pertinentes et limitées à ce qui est nécessaire au regard des finalités pour lesquelles elles sont traitées (minimisation des données)"
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

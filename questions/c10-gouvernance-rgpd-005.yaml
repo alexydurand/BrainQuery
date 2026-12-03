@@ -1,0 +1,30 @@
+id: c10-gouvernance-rgpd-005
+concept: c10-gouvernance-rgpd
+domain: modelisation-qualite
+kind: durable
+difficulty: avance
+format: mise-en-situation
+question: "Une équipe veut que ses données clients ne soient plus des données personnelles, pour pouvoir les garder sans limite de durée. Quelle opération le permet ?"
+options:
+  - "Les pseudonymiser, en gardant la table de correspondance à part"
+  - "Les anonymiser"
+  - "Les chiffrer, en confiant la clé à un seul responsable"
+  - "Les déplacer dans une archive à accès restreint"
+correct_index: 1
+explanation: >-
+  L'anonymisation rend impossible, en pratique, l'identification des personnes : les données ne sont plus personnelles.
+  « Pseudonymiser » est réversible grâce à la table de correspondance : les données restent personnelles.
+  « Chiffrer » est réversible aussi, pour qui détient la clé.
+  « Archive à accès restreint » conserve les mêmes données personnelles, seulement ailleurs.
+key_takeaway: "Pseudonymiser est réversible et reste soumis au RGPD ; anonymiser est irréversible."
+sources:
+  - url: https://www.cnil.fr/fr/technologies/lanonymisation-de-donnees-personnelles
+    quote: "L’anonymisation est un traitement qui consiste à utiliser un ensemble de techniques de manière à rendre impossible, en pratique, toute identification de la personne"
+    retrieved_on: 2026-12-03
+  - url: https://www.cnil.fr/fr/technologies/lanonymisation-de-donnees-personnelles
+    quote: "L’opération de pseudonymisation est également réversible, contrairement à l’anonymisation."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

@@ -1,0 +1,39 @@
+id: c08-etl-elt-004
+concept: c08-etl-elt
+domain: modelisation-qualite
+kind: durable
+difficulty: avance
+format: debug
+question: "La table source commandes contient 4 lignes différentes, déjà chargées hier dans la table entrepot, qui n'a aucune contrainte de clé. Après une panne, on relance ce chargement. Combien de lignes contient ensuite entrepot ?"
+code:
+  language: sql
+  text: |
+    INSERT INTO entrepot
+    SELECT DISTINCT * FROM commandes;
+options:
+  - "4"
+  - "8"
+  - "0"
+  - "16"
+correct_index: 1
+explanation: >-
+  DISTINCT élimine les doublons du SELECT, mais ne voit pas les lignes déjà présentes dans entrepot : 4 + 4 = 8.
+  Le chargement n'est pas idempotent. Pour qu'il le soit, on supprime d'abord les lignes à recharger, dans la même transaction.
+  4 serait le résultat d'un chargement idempotent, que l'on peut relancer sans risque.
+  0 supposerait que la table est vidée sans être rechargée.
+  16 serait le résultat d'un produit cartésien (4 × 4), absent ici.
+key_takeaway: "Un chargement relançable remplace sa tranche de données au lieu d'en ajouter une copie."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl
+    quote: "Design transformations to be idempotent to handle potential duplicate processing."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+check:
+  dataset: datasets/commandes.csv
+  query: |
+    SELECT COUNT(*) FROM (
+      SELECT * FROM commandes
+      UNION ALL
+      SELECT DISTINCT * FROM commandes
+    ) AS entrepot;
+  expected_result: "8"

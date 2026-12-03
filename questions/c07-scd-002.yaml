@@ -1,0 +1,28 @@
+id: c07-scd-002
+concept: c07-scd
+domain: modelisation-qualite
+kind: durable
+difficulty: intermediaire
+format: conceptuelle
+question: "Pourquoi une dimension de type 2 a-t-elle besoin d'une clé de substitution (surrogate key), en plus de l'identifiant métier du client ?"
+options:
+  - "Parce que le même identifiant métier apparaît sur plusieurs lignes"
+  - "Parce que l'identifiant métier est écrasé à chaque changement"
+  - "Parce que les dates de validité ne peuvent pas être stockées sans elle"
+  - "Parce que l'identifiant métier est une donnée personnelle à masquer"
+correct_index: 0
+explanation: >-
+  En type 2, chaque changement ajoute une ligne : un client a plusieurs versions, donc son identifiant métier n'est plus unique.
+  La clé de substitution désigne une version précise, et c'est elle que portent les faits.
+  « Identifiant écrasé » est faux : il reste identique d'une version à l'autre, ce qui permet de les relier.
+  « Dates de validité » est faux : ce sont de simples colonnes, indépendantes de la clé.
+  « Donnée personnelle » est un autre sujet : la clé sert à l'unicité, pas à la confidentialité.
+key_takeaway: "Type 2 : un client, plusieurs lignes, donc une clé propre à chaque version."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+    quote: "The table must also have a surrogate key because the business key (in this instance, employee ID) won't be unique."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

@@ -1,0 +1,26 @@
+id: c09-qualite-donnees-003
+concept: c09-qualite-donnees
+domain: modelisation-qualite
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Une table reçoit environ 10 000 commandes par jour. Hier, seules 120 sont arrivées, toutes correctes. Quel contrôle aurait donné l'alerte ?"
+options:
+  - "Vérifier que l'identifiant de commande est unique"
+  - "Comparer le nombre de lignes du jour à celui des jours précédents"
+  - "Vérifier qu'aucune colonne obligatoire n'est vide"
+  - "Vérifier que chaque commande désigne un client existant"
+correct_index: 1
+explanation: >-
+  Le problème vient des lignes absentes : seul un contrôle de volume le voit.
+  « Unicité », « colonnes obligatoires » et « client existant » examinent les lignes présentes. Les 120 commandes étant correctes,
+  ces trois contrôles réussissent.
+key_takeaway: "Les contrôles ligne par ligne ne voient pas les lignes manquantes : surveiller aussi le volume."
+sources:
+  - url: https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework
+    quote: "This means that the data set contains all the records that it should and all essential values in a record are populated."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

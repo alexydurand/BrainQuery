@@ -1,0 +1,38 @@
+id: c07-scd-004
+concept: c07-scd
+domain: modelisation-qualite
+kind: durable
+difficulty: avance
+format: debug
+question: "Dimension de type 2 : Ana (client_id 1) a deux versions, Lyon puis Paris ; Ben (client_id 2) en a une. Achats : Ana 100 €, 50 € et 200 €, Ben 30 €. Le total réel est 380 €. Que renvoie cette requête ?"
+code:
+  language: sql
+  text: |
+    SELECT SUM(a.montant)
+    FROM achats a
+    JOIN dim_clients d ON d.client_id = a.client_id;
+options:
+  - "380"
+  - "230"
+  - "730"
+  - "760"
+correct_index: 2
+explanation: >-
+  La jointure utilise l'identifiant métier : chaque achat d'Ana correspond à ses deux versions et compte deux fois.
+  2 × 350 + 30 = 730. Il faut joindre sur client_key, ou ajouter la condition de dates.
+  380 est le vrai total, obtenu avec la bonne clé.
+  230 ne compterait que les achats rattachés aux versions actuelles (200 + 30).
+  760 doublerait aussi l'achat de Ben, qui n'a qu'une version.
+key_takeaway: "Ne jamais joindre une dimension de type 2 sur le seul identifiant métier : les faits se dupliquent."
+sources:
+  - url: https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-2/
+    quote: "there will potentially be multiple rows describing each member."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+check:
+  dataset: datasets/achats.csv
+  query: |
+    SELECT SUM(a.montant)
+    FROM achats a
+    JOIN dim_clients d ON d.client_id = a.client_id;
+  expected_result: "730"

@@ -1,0 +1,32 @@
+id: c06-schema-etoile-003
+concept: c06-schema-etoile
+domain: modelisation-qualite
+kind: durable
+difficulty: intermediaire
+format: debug
+question: "La table faits_ventes contient 4 lignes : trois ventes de mars (100, 200 et 50) et une ligne « total_mois » de 350. Que renvoie cette requête ?"
+code:
+  language: sql
+  text: |
+    SELECT SUM(montant) FROM faits_ventes;
+options:
+  - "350"
+  - "700"
+  - "1050"
+  - "175"
+correct_index: 1
+explanation: >-
+  La table mélange deux granularités, la vente et le mois : SUM additionne les ventes (350) et leur total (350), soit 700.
+  350 est le vrai chiffre d'affaires, obtenu seulement si la ligne de total n'est pas dans la table.
+  1050 compterait le total une fois par vente, ce que la requête ne fait pas.
+  175 est la moyenne des 4 lignes (AVG), pas leur somme.
+key_takeaway: "Une table de faits, une seule granularité : sinon les totaux sont comptés deux fois."
+sources:
+  - url: https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/
+    quote: "different grains must not be mixed in the same fact table."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+check:
+  dataset: datasets/faits_ventes.csv
+  query: "SELECT SUM(montant) FROM faits_ventes;"
+  expected_result: "700"

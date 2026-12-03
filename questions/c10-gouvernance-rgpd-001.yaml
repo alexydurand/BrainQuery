@@ -1,0 +1,30 @@
+id: c10-gouvernance-rgpd-001
+concept: c10-gouvernance-rgpd
+domain: modelisation-qualite
+kind: durable
+difficulty: intermediaire
+format: conceptuelle
+question: "Une analyste arrive dans l'entreprise et cherche quelles tables existent sur les clients, ce qu'elles contiennent et qui en est responsable. Quel outil répond directement à ce besoin ?"
+options:
+  - "Un orchestrateur"
+  - "Un catalogue de données"
+  - "Un contrôle de qualité automatique"
+  - "Un registre des violations de données"
+correct_index: 1
+explanation: >-
+  Le catalogue est l'inventaire des données de l'organisation, avec leurs métadonnées : description, propriétaire, format.
+  « Un orchestrateur » planifie et enchaîne les traitements.
+  « Un contrôle de qualité » vérifie le contenu d'une table déjà connue.
+  « Un registre des violations » documente les incidents de sécurité sur les données personnelles.
+key_takeaway: "Le catalogue dit quelles données existent, ce qu'elles signifient et à qui s'adresser."
+sources:
+  - url: https://www.ibm.com/think/topics/data-catalog
+    quote: "A data catalog is a detailed inventory of data assets within an organization."
+    retrieved_on: 2026-12-03
+  - url: https://www.ibm.com/think/topics/data-catalog
+    quote: "It helps users easily discover, understand, manage, curate and access data."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

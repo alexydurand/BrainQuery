@@ -1,0 +1,39 @@
+id: c07-scd-003
+concept: c07-scd
+domain: modelisation-qualite
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Dimension de type 2 : Ana à Lyon (client_key 1), puis à Paris depuis juillet 2025 (client_key 2) ; Ben à Lille (client_key 3). Achats : 100 € et 50 € avec la clé 1, 200 € avec la clé 2, 30 € avec la clé 3. Que renvoie cette requête ?"
+code:
+  language: sql
+  text: |
+    SELECT SUM(a.montant)
+    FROM achats a
+    JOIN dim_clients d ON d.client_key = a.client_key
+    WHERE d.ville = 'Lyon';
+options:
+  - "NULL"
+  - "350"
+  - "200"
+  - "150"
+correct_index: 3
+explanation: >-
+  Les achats faits avant le déménagement portent la clé 1, celle de la version « Lyon » : 100 + 50 = 150.
+  NULL serait le résultat en type 1 : Lyon aurait été remplacé par Paris et aucune ligne ne correspondrait.
+  350 est le total d'Ana, toutes villes confondues.
+  200 est l'achat fait après le déménagement, rattaché à Paris.
+key_takeaway: "Type 2 : chaque fait reste rattaché à la version valable au moment où il a eu lieu."
+sources:
+  - url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+    quote: "a new version of the salesperson must be created to ensure that historical facts remain associated with the former region."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+check:
+  dataset: datasets/achats.csv
+  query: |
+    SELECT SUM(a.montant)
+    FROM achats a
+    JOIN dim_clients d ON d.client_key = a.client_key
+    WHERE d.ville = 'Lyon';
+  expected_result: "150"
