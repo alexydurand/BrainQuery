@@ -7,7 +7,7 @@ QCM Data & BI **sourcés, datés et contrôlés** : chaque question cite une pag
 
 Application en ligne (usage personnel, compte unique) : https://brainquery.pages.dev — PWA installable, utilisable hors connexion, répétition espacée (SM-2), synchronisation entre appareils.
 
-Version 1.0 : application et concepts 1 à 10 (50 questions). Suite : `docs/avancement.md`.
+Version 1.0 : application et concepts 1 à 18 (90 questions). Suite : `docs/avancement.md`.
 
 ## Architecture
 
@@ -69,7 +69,7 @@ Tout tient dans les offres gratuites, sans carte bancaire.
 - **Le contrôle indépendant n'est pas une garantie** : un sous-agent qui ne voit pas la réponse doit la retrouver depuis la citation, mais deux modèles peuvent se tromper de la même façon. Les questions avec bloc `check` (exécutées par DuckDB) sont plus sûres que celles qui reposent sur une citation.
 - **Pas encore de veille** (version 1.1) : rien ne détecte aujourd'hui qu'une page citée a changé ; seule la date `review_after` signale une question périssable à revoir.
 - **Un seul utilisateur** : inscriptions fermées, pas de gestion de comptes.
-- Les concepts 6 à 22 du programme n'ont pas encore de questions.
+- Les concepts 19 à 22 du programme n'ont pas encore de questions.
 
 ## Contenu du dépôt
 

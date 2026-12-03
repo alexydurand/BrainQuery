@@ -1,0 +1,30 @@
+id: c12-fichiers-duckdb-001
+concept: c12-fichiers-duckdb
+domain: python-fichiers
+kind: durable
+difficulty: intermediaire
+format: conceptuelle
+question: "Un fichier de 80 colonnes existe en CSV et en Parquet. Pourquoi DuckDB calcule-t-il la somme d'une seule colonne plus vite sur le Parquet ?"
+options:
+  - "Le Parquet garde en mémoire le résultat des sommes déjà demandées"
+  - "Le Parquet est rangé par colonnes : seule la colonne utile est lue"
+  - "Le Parquet est rangé par lignes : chaque ligne se lit d'un seul coup"
+  - "Le Parquet est un fichier texte, plus simple à découper que le CSV"
+correct_index: 1
+explanation: >-
+  Dans un format en colonnes, DuckDB lit seulement les colonnes demandées et saute les 79 autres.
+  « Garde en mémoire » : le fichier contient des données et quelques statistiques, pas un cache de requêtes.
+  « Rangé par lignes » décrit le CSV, qu'il faut parcourir en entier.
+  « Fichier texte » décrit aussi le CSV : le Parquet est binaire et compressé.
+key_takeaway: "Format en colonnes : on ne lit que les colonnes dont on a besoin."
+sources:
+  - url: https://duckdb.org/docs/2.0/data/parquet/overview.html
+    quote: "when querying a Parquet file, only the columns required for the query are read."
+    retrieved_on: 2026-12-03
+  - url: https://parquet.apache.org/docs/overview/
+    quote: "Apache Parquet is an open source, column-oriented data file format designed for efficient data storage and retrieval."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

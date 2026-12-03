@@ -1,0 +1,30 @@
+id: c16-dbt-tests-002
+concept: c16-dbt-tests
+domain: cloud-ingenierie
+kind: perissable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Des commandes portent un client_id bien renseigné, mais absent du modèle clients. Quel test générique de dbt le détecte ?"
+options:
+  - "relationships"
+  - "not_null"
+  - "unique"
+  - "accepted_values"
+correct_index: 0
+explanation: >-
+  relationships vérifie que chaque client_id existe dans l'autre modèle : c'est l'intégrité référentielle.
+  not_null réussit, puisque la valeur est renseignée.
+  unique échouerait pour une autre raison : un client peut avoir plusieurs commandes.
+  accepted_values compare à une liste écrite à la main, adaptée à un statut mais pas à des clients.
+key_takeaway: "Clé étrangère : un test relationships vers le modèle parent."
+sources:
+  - url: https://docs.getdbt.com/docs/build/data-tests
+    quote: "relationships: each customer_id in the orders model exists as an id in the customers table (also known as referential integrity)"
+    retrieved_on: 2026-12-03
+tool: dbt
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

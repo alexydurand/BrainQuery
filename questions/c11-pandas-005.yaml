@@ -1,0 +1,30 @@
+id: c11-pandas-005
+concept: c11-pandas
+domain: python-fichiers
+kind: durable
+difficulty: avance
+format: mise-en-situation
+question: "df contient plusieurs versions de chaque client, avec une date de mise à jour maj. Quelle ligne de code garde la version la plus récente de chacun ?"
+options:
+  - "df.sort_values(\"maj\").drop_duplicates(\"client_id\", keep=\"last\")"
+  - "df.sort_values(\"maj\").drop_duplicates(\"client_id\")"
+  - "df.sort_values(\"maj\").drop_duplicates(keep=\"last\")"
+  - "df.sort_values(\"maj\").drop_duplicates(\"client_id\", keep=False)"
+correct_index: 0
+explanation: >-
+  Après un tri croissant, la dernière ligne de chaque client est la plus récente, et keep="last" la garde.
+  Sans keep, c'est la première ligne qui reste, donc la plus ancienne.
+  Sans client_id, seules les lignes entièrement identiques sont retirées : toutes les versions restent.
+  keep=False supprime tous les clients qui ont plusieurs versions.
+key_takeaway: "Dédoublonner, c'est choisir : préciser la clé, l'ordre de tri et la ligne à garder."
+sources:
+  - url: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html
+    quote: "‘last’ : Drop duplicates except for the last occurrence."
+    retrieved_on: 2026-12-03
+  - url: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html
+    quote: "Only consider certain columns for identifying duplicates, by default use all of the columns."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

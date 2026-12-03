@@ -52,3 +52,6 @@
 | 2026-12-02 | `theme-color` mis à jour à chaque changement de thème | La barre d'état et le navigateur suivent le fond de l'app |
 | 2026-12-03 | Sources des concepts 8 à 10 (« À retrouver » au programme) : Microsoft Learn et AWS (ETL/ELT, streaming), cadre qualité du gouvernement britannique (dimensions DAMA UK), IBM (catalogue, lignage), CNIL (RGPD) | Pages publiques, stables et lisibles sans compte. Page Microsoft Purview écartée : produit en cours de retrait |
 | 2026-12-03 | Pas de question sur le délai de notification ni sur le registre du RGPD | Seuils susceptibles de changer ; les principes de l'article 5 sont durables |
+| 2026-12-03 | Sources des concepts 11 à 18 (« À retrouver » au programme) : documentations officielles de pandas, Apache Parquet, DuckDB, BigQuery, dbt, Airflow, Docker, Git et pip | Pages publiques, lisibles sans compte |
+| 2026-12-03 | DuckDB : citer l'adresse versionnée (`/docs/2.0/`) | L'adresse `stable` redirige en JavaScript : un script n'y trouverait pas la citation. À mettre à jour à la prochaine version majeure |
+| 2026-12-03 | `tool` vaut `bigquery`, `dbt`, `airflow`, `docker` ou `git` | Le Veilleur (1.1) rattachera les nouveautés aux questions avec cette valeur |

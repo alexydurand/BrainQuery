@@ -1,0 +1,30 @@
+id: c14-bigquery-partitionnement-003
+concept: c14-bigquery-partitionnement
+domain: cloud-ingenierie
+kind: perissable
+difficulty: intermediaire
+format: conceptuelle
+question: "Sur une table clusterisée, non partitionnée, l'estimation annonce 500 Go. Après exécution, la requête n'en facture que 40. Pourquoi cet écart ?"
+options:
+  - "BigQuery compresse les données juste avant de les facturer"
+  - "L'estimation compte aussi le stockage du mois en cours"
+  - "Les blocs à lire ne sont connus qu'au moment de l'exécution"
+  - "Une requête sur une table clusterisée a un tarif réduit"
+correct_index: 2
+explanation: >-
+  BigQuery écarte les blocs inutiles pendant l'exécution. L'estimation est donc un maximum.
+  « Compresse » : la facturation se fait sur la taille non compressée.
+  « Stockage » : il est facturé à part des requêtes.
+  « Tarif réduit » : le prix par octet est le même, c'est le nombre d'octets lus qui baisse.
+key_takeaway: "Besoin d'un coût connu avant de lancer : partitionner. Le clustering seul ne donne qu'un maximum."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/clustered-tables
+    quote: "Because the number of blocks to scan isn't known until a query runs, you don't receive an accurate cost estimate before execution."
+    retrieved_on: 2026-12-03
+tool: bigquery
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

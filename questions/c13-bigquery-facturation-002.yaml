@@ -1,0 +1,33 @@
+id: c13-bigquery-facturation-002
+concept: c13-bigquery-facturation
+domain: cloud-ingenierie
+kind: perissable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Avant de lancer une grosse requête facturée à la demande, comment estimer le volume qu'elle va lire, sans l'exécuter ?"
+options:
+  - "Faire un dry run de la requête"
+  - "Lancer la requête avec LIMIT 1"
+  - "Ouvrir l'onglet Preview de la table"
+  - "Lancer la requête, puis l'annuler aussitôt"
+correct_index: 0
+explanation: >-
+  Le dry run vérifie la requête et estime les octets lus sans l'exécuter.
+  « LIMIT 1 » exécute vraiment la requête et peut facturer toute la table.
+  « Preview » est gratuit, mais montre des lignes de la table, pas le volume lu par la requête.
+  « Annuler » peut quand même être facturé, jusqu'au coût complet.
+key_takeaway: "Réflexe avant une grosse requête : dry run, ou l'estimation affichée par l'éditeur."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/best-practices-costs
+    quote: "To estimate costs before running a query: Use the query validator in the Google Cloud console. Perform a dry run for queries"
+    retrieved_on: 2026-12-03
+  - url: https://cloud.google.com/bigquery/pricing
+    quote: "Canceling a running query job might incur charges up to the full cost for the query if you let the query run to completion."
+    retrieved_on: 2026-12-03
+tool: bigquery
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

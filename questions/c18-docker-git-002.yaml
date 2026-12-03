@@ -1,0 +1,33 @@
+id: c18-docker-git-002
+concept: c18-docker-git
+domain: cloud-ingenierie
+kind: perissable
+difficulty: intermediaire
+format: debug
+question: "Un conteneur, lancé sans volume ni bind mount, écrit resultat.csv puis est supprimé. On en lance un nouveau à partir de la même image. Où est resultat.csv ?"
+options:
+  - "Dans l'image, qui a enregistré le fichier"
+  - "Nulle part : il a été supprimé avec le conteneur"
+  - "Dans le nouveau conteneur, au même chemin"
+  - "Dans le dossier courant de l'ordinateur"
+correct_index: 1
+explanation: >-
+  Le fichier était dans la couche d'écriture du premier conteneur, effacée avec lui. Pour le garder, il faut un volume ou un bind mount.
+  « Dans l'image » : une image ne change pas après sa construction.
+  « Dans le nouveau conteneur » : il repart de l'image, avec sa propre couche vide.
+  « Dossier courant » : il faudrait l'avoir relié au conteneur avec un bind mount.
+key_takeaway: "Tout résultat à garder sort du conteneur : volume ou bind mount."
+sources:
+  - url: https://docs.docker.com/engine/storage/
+    quote: "Data written to the container layer doesn't persist when the container is destroyed."
+    retrieved_on: 2026-12-03
+  - url: https://docs.docker.com/engine/storage/
+    quote: "The writable layer is unique per container."
+    retrieved_on: 2026-12-03
+tool: docker
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

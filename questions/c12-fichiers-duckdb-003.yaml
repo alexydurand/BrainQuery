@@ -1,0 +1,30 @@
+id: c12-fichiers-duckdb-003
+concept: c12-fichiers-duckdb
+domain: python-fichiers
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Un dossier ventes contient les 12 fichiers Parquet de 2026, un par mois. Quelle requête DuckDB calcule le total de l'année sans rien importer ?"
+options:
+  - "SELECT SUM(montant) FROM read_csv('ventes/*.parquet');"
+  - "SELECT SUM(montant) FROM parquet_metadata('ventes/*.parquet');"
+  - "SELECT SUM(montant) FROM 'ventes/*.parquet';"
+  - "SELECT SUM(montant) FROM parquet_schema('ventes/*.parquet');"
+correct_index: 2
+explanation: >-
+  DuckDB lit directement les fichiers désignés par le motif et les traite comme une seule table.
+  read_csv attend du texte : il échoue sur un fichier Parquet, qui est binaire.
+  parquet_metadata renvoie la description des blocs du fichier, pas les ventes.
+  parquet_schema renvoie la liste des colonnes, pas leurs valeurs.
+key_takeaway: "Dans DuckDB, un chemin de fichier entre apostrophes s'utilise comme une table."
+sources:
+  - url: https://duckdb.org/docs/2.0/data/parquet/overview.html
+    quote: "Read all files that match the glob pattern: SELECT * FROM 'test/*.parquet';"
+    retrieved_on: 2026-12-03
+  - url: https://duckdb.org/docs/2.0/data/parquet/overview.html
+    quote: "Query the metadata of a Parquet file:"
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

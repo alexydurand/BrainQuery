@@ -1,0 +1,35 @@
+id: c15-dbt-modeles-002
+concept: c15-dbt-modeles
+domain: cloud-ingenierie
+kind: perissable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Un modèle dbt renomme trois colonnes d'une table source. Il est interrogé directement et doit toujours refléter les dernières lignes de la source. Quelle matérialisation choisir ?"
+options:
+  - "table"
+  - "incremental"
+  - "view"
+  - "ephemeral"
+correct_index: 2
+explanation: >-
+  Une vue ne stocke rien et relit la source à chaque requête. La transformation est légère, donc la lecture reste rapide.
+  « table » et « incremental » gardent une copie, en retard jusqu'au prochain dbt run.
+  « ephemeral » n'est pas créé dans la base : on ne peut pas l'interroger directement.
+key_takeaway: "Commencer par une vue, et changer seulement si elle devient lente."
+sources:
+  - url: https://docs.getdbt.com/docs/build/materializations
+    quote: "No additional data is stored, views on top of source data will always have the latest records in them."
+    retrieved_on: 2026-12-03
+  - url: https://docs.getdbt.com/docs/build/materializations
+    quote: "Views are best suited for models that do not do significant transformation, for example, renaming, or recasting columns."
+    retrieved_on: 2026-12-03
+  - url: https://docs.getdbt.com/docs/build/materializations
+    quote: "You cannot select directly from this model."
+    retrieved_on: 2026-12-03
+tool: dbt
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

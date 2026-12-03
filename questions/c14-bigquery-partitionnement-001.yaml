@@ -1,0 +1,36 @@
+id: c14-bigquery-partitionnement-001
+concept: c14-bigquery-partitionnement
+domain: cloud-ingenierie
+kind: perissable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Une table de ventes de 20 To couvre deux ans. Toutes les requêtes filtrent sur une période, puis souvent sur client_id (des millions de valeurs). Quelle organisation choisir ?"
+options:
+  - "Une partition par client_id, sans clustering"
+  - "Une partition par jour, puis un clustering sur client_id"
+  - "Une double partition, par jour et par client_id"
+  - "Une table séparée par jour, au nom suffixé par la date"
+correct_index: 1
+explanation: >-
+  La partition par jour écarte les dates inutiles, puis le clustering range chaque jour par client.
+  « Partition par client_id » n'aide pas le filtre sur la période, présent partout.
+  « Double partition » est impossible : une seule colonne peut partitionner une table.
+  « Une table par jour » (sharding) est déconseillé : plus de métadonnées et des requêtes plus lentes.
+key_takeaway: "Partition sur la date filtrée partout, clustering sur la colonne à nombreuses valeurs."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/partitioned-tables
+    quote: "Only one column can be used to partition a table."
+    retrieved_on: 2026-12-03
+  - url: https://docs.cloud.google.com/bigquery/docs/partitioned-tables
+    quote: "you first segment table data into partitions, then you cluster the data within each partition by the clustering columns."
+    retrieved_on: 2026-12-03
+  - url: https://docs.cloud.google.com/bigquery/docs/partitioned-tables
+    quote: "Partitioning is recommended over table sharding, because partitioned tables perform better."
+    retrieved_on: 2026-12-03
+tool: bigquery
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

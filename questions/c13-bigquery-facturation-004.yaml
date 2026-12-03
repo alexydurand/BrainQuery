@@ -1,0 +1,45 @@
+id: c13-bigquery-facturation-004
+concept: c13-bigquery-facturation
+domain: cloud-ingenierie
+kind: perissable
+difficulty: avance
+format: debug
+question: "Cette requête est lancée deux fois en dix minutes, par la même personne. La table n'a pas changé. Pourquoi la seconde exécution est-elle facturée elle aussi ?"
+code:
+  language: sql
+  text: |
+    SELECT SUM(montant)
+    FROM ventes
+    WHERE date_vente = CURRENT_DATE();
+options:
+  - "Le cache ne garde pas les résultats des agrégats comme SUM"
+  - "La fonction CURRENT_DATE empêche la mise en cache du résultat"
+  - "Le résultat mis en cache n'est conservé que cinq minutes"
+  - "La lecture d'un résultat en cache est facturée au même prix"
+correct_index: 1
+explanation: >-
+  Une fonction non déterministe, dont la valeur dépend du moment d'exécution, empêche la mise en cache. Écrire la date en dur la rend possible.
+  « Agrégats » : SUM peut très bien être mis en cache.
+  « Cinq minutes » : un résultat est gardé environ 24 heures.
+  « Même prix » : un résultat lu dans le cache n'est pas facturé.
+key_takeaway: "Une requête avec CURRENT_DATE() ou CURRENT_TIMESTAMP() est recalculée, et refacturée, à chaque fois."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/cached-results
+    quote: "Query results are not cached:"
+    retrieved_on: 2026-12-03
+  - url: https://docs.cloud.google.com/bigquery/docs/cached-results
+    quote: "If the query uses non-deterministic functions; for example, date and time functions such as CURRENT_TIMESTAMP() and CURRENT_DATE"
+    retrieved_on: 2026-12-03
+  - url: https://docs.cloud.google.com/bigquery/docs/cached-results
+    quote: "you are not charged for queries that use cached results"
+    retrieved_on: 2026-12-03
+  - url: https://docs.cloud.google.com/bigquery/docs/cached-results
+    quote: "By default, BigQuery caches query results for 24 hours"
+    retrieved_on: 2026-12-03
+tool: bigquery
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

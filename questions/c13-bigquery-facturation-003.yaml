@@ -1,0 +1,33 @@
+id: c13-bigquery-facturation-003
+concept: c13-bigquery-facturation
+domain: cloud-ingenierie
+kind: perissable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Des stagiaires écrivent leurs requêtes à la main, en facturation à la demande. Quel réglage fait échouer, sans frais, une requête dont l'estimation dépasse 50 Go ?"
+options:
+  - "Une clause LIMIT obligatoire dans chaque requête"
+  - "L'expiration automatique des tables au bout de 50 jours"
+  - "Le maximum d'octets facturés (maximum bytes billed)"
+  - "Le cache des résultats, activé pour tout le projet"
+correct_index: 2
+explanation: >-
+  BigQuery estime les octets avant l'exécution. Au-delà du maximum fixé, la requête échoue et rien n'est facturé.
+  « LIMIT » ne réduit pas les données lues dans une table non clusterisée.
+  « Expiration des tables » agit sur le stockage, pas sur les requêtes.
+  « Cache » évite de repayer une requête identique, sans bloquer la première.
+key_takeaway: "maximum bytes billed : une ceinture de sécurité contre la requête trop chère."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/best-practices-costs
+    quote: "When you set maximum bytes billed, the number of bytes that the query reads is estimated before the query execution."
+    retrieved_on: 2026-12-03
+  - url: https://docs.cloud.google.com/bigquery/docs/best-practices-costs
+    quote: "If the number of estimated bytes is beyond the limit, then the query fails without incurring a charge."
+    retrieved_on: 2026-12-03
+tool: bigquery
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

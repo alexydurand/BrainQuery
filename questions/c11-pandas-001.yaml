@@ -1,0 +1,35 @@
+id: c11-pandas-001
+concept: c11-pandas
+domain: python-fichiers
+kind: durable
+difficulty: intermediaire
+format: debug
+question: "Trois ventes valent 100, 50 et 30. La deuxième n'a pas de région. Quel total renvoie ce code ?"
+code:
+  language: python
+  text: |
+    df = pd.DataFrame({
+        "region": ["Nord", None, "Sud"],
+        "ca": [100, 50, 30],
+    })
+    df.groupby("region")["ca"].sum().sum()
+options:
+  - "180"
+  - "130"
+  - "50"
+  - "NaN"
+correct_index: 1
+explanation: >-
+  Par défaut, groupby écarte les lignes dont la clé est manquante : 100 + 30 = 130, sans aucun message.
+  180 est le vrai total, obtenu avec groupby("region", dropna=False).
+  50 est la vente perdue, pas le total.
+  NaN est faux : la valeur manquante est dans la clé, pas dans les montants.
+key_takeaway: "groupby perd les clés manquantes en silence : comparer le total avant et après, ou mettre dropna=False."
+sources:
+  - url: https://pandas.pydata.org/docs/user_guide/groupby.html
+    quote: "By default NA values are excluded from group keys during the groupby operation."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

@@ -1,0 +1,36 @@
+id: c18-docker-git-001
+concept: c18-docker-git
+domain: cloud-ingenierie
+kind: perissable
+difficulty: intermediaire
+format: conceptuelle
+question: "Quelle phrase décrit correctement une image et un conteneur Docker ?"
+options:
+  - "Un conteneur est un modèle figé, une image est ce modèle en cours d'exécution"
+  - "Une image est une machine virtuelle, un conteneur est son disque dur"
+  - "Une image est un paquet figé, un conteneur est un processus lancé à partir d'elle"
+  - "Une image contient les données produites, un conteneur contient le code source"
+correct_index: 2
+explanation: >-
+  L'image contient tout ce qu'il faut pour démarrer et ne change plus. Le conteneur est un processus isolé, lancé à partir de cette image.
+  « Un conteneur est un modèle figé » inverse les deux rôles.
+  « Machine virtuelle » : un conteneur partage le noyau de la machine, aucun système complet n'est démarré.
+  « Données produites » : l'image contient le code et ses dépendances, pas les résultats.
+key_takeaway: "Une image, plusieurs conteneurs identiques : c'est la base d'un traitement reproductible."
+sources:
+  - url: https://docs.docker.com/learn/content/what-is-a-container/
+    quote: "An image is a package of everything a container needs to start"
+    retrieved_on: 2026-12-03
+  - url: https://docs.docker.com/learn/content/what-is-a-container/
+    quote: "Images are immutable. Once built, an image never changes."
+    retrieved_on: 2026-12-03
+  - url: https://docs.docker.com/learn/content/what-is-a-container/
+    quote: "A container is an ordinary process on your computer, such as a Node.js server, that runs in isolation."
+    retrieved_on: 2026-12-03
+tool: docker
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

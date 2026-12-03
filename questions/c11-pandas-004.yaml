@@ -1,0 +1,39 @@
+id: c11-pandas-004
+concept: c11-pandas
+domain: python-fichiers
+kind: durable
+difficulty: avance
+format: debug
+question: "Combien de lignes contient le résultat de cette jointure interne ?"
+code:
+  language: python
+  text: |
+    achats = pd.DataFrame({"client_id": [1, None, None]})
+    clients = pd.DataFrame({
+        "client_id": [1, None],
+        "nom": ["Ana", "Inconnu"],
+    })
+    len(achats.merge(clients, on="client_id"))
+options:
+  - "1"
+  - "2"
+  - "3"
+  - "6"
+correct_index: 2
+explanation: >-
+  pandas associe les clés manquantes entre elles : 1 ligne pour le client 1, plus 2 × 1 lignes pour les clés nulles, soit 3.
+  1 est la réponse du SQL, où NULL n'est égal à rien.
+  2 suppose que chaque client n'apparaît qu'une fois, alors que les deux achats sans client sont associés.
+  6 serait un produit cartésien (3 × 2).
+key_takeaway: "En pandas, deux clés nulles se joignent : retirer les clés manquantes avant un merge."
+sources:
+  - url: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html
+    quote: "If both key columns contain rows where the key is a null value, those rows will be matched against each other."
+    retrieved_on: 2026-12-03
+  - url: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html
+    quote: "This is different from usual SQL join behaviour and can lead to unexpected results."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

@@ -1,0 +1,30 @@
+id: c12-fichiers-duckdb-002
+concept: c12-fichiers-duckdb
+domain: python-fichiers
+kind: durable
+difficulty: intermediaire
+format: conceptuelle
+question: "À l'ouverture d'un CSV, DuckDB analyse un échantillon de lignes avant de lire les données. Pourquoi ?"
+options:
+  - "Pour vérifier que le fichier ne contient aucun doublon"
+  - "Pour retrouver les types enregistrés dans l'en-tête du CSV"
+  - "Pour choisir les colonnes à compresser pendant la lecture"
+  - "Pour deviner le séparateur et les types, que le CSV ne décrit pas"
+correct_index: 3
+explanation: >-
+  Un CSV est du texte sans description : séparateur, guillemets et types doivent être devinés, donc peuvent être mal devinés.
+  « Aucun doublon » : la détection ne contrôle pas la qualité des données.
+  « Types enregistrés dans l'en-tête » : l'en-tête d'un CSV ne donne que des noms de colonnes.
+  « Colonnes à compresser » : lire un CSV ne demande pas ce choix.
+key_takeaway: "Un CSV ne dit pas ses types : vérifier ceux qui ont été devinés avec DESCRIBE."
+sources:
+  - url: https://duckdb.org/docs/2.0/data/csv/auto_detection.html
+    quote: "This step is necessary because CSV files are not self-describing and come in many different dialects."
+    retrieved_on: 2026-12-03
+  - url: https://duckdb.org/docs/2.0/data/csv/auto_detection.html
+    quote: "Detect the types of each of the columns."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

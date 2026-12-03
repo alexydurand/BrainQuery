@@ -1,0 +1,31 @@
+id: c18-docker-git-004
+concept: c18-docker-git
+domain: cloud-ingenierie
+kind: perissable
+difficulty: avance
+format: debug
+question: "Un Dockerfile exécute COPY . . puis RUN pip install -r requirements.txt. Chaque modification du code réinstalle toutes les bibliothèques. Quel ordre évite cela ?"
+options:
+  - "COPY requirements.txt, puis RUN pip install, puis COPY . ."
+  - "COPY . ., puis COPY requirements.txt, puis RUN pip install"
+  - "COPY . ., puis deux fois RUN pip install, pour remplir le cache"
+  - "COPY requirements.txt, puis COPY . ., puis RUN pip install"
+correct_index: 0
+explanation: >-
+  Quand une couche change, toutes les suivantes sont refaites. Le code doit donc être copié après l'installation, qui ne dépend que de requirements.txt.
+  Dans les trois autres ordres, COPY . . reste avant l'installation : modifier le code invalide aussi pip install.
+key_takeaway: "Dockerfile : d'abord ce qui change rarement, en dernier le code."
+sources:
+  - url: https://docs.docker.com/build/cache/
+    quote: "If a layer changes, all other layers that come after it are also affected."
+    retrieved_on: 2026-12-03
+  - url: https://docs.docker.com/build/cache/
+    quote: "Once a layer changes, then all downstream layers need to be rebuilt as well."
+    retrieved_on: 2026-12-03
+tool: docker
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

@@ -1,0 +1,35 @@
+id: c11-pandas-003
+concept: c11-pandas
+domain: python-fichiers
+kind: durable
+difficulty: intermediaire
+format: debug
+question: "Une colonne de montants, lue comme du texte, contient une valeur « n.c. » (non communiqué). Que renvoie ce code ?"
+code:
+  language: python
+  text: |
+    s = pd.Series(["10", "20", "n.c."])
+    pd.to_numeric(s, errors="coerce").sum()
+options:
+  - "30.0"
+  - "NaN"
+  - "Une erreur ValueError"
+  - "La chaîne 1020n.c."
+correct_index: 0
+explanation: >-
+  errors="coerce" transforme « n.c. » en NaN, puis sum ignore les valeurs manquantes : 10 + 20 = 30.
+  NaN serait le résultat avec sum(skipna=False).
+  ValueError est le comportement par défaut, errors="raise".
+  La chaîne collée est ce que donnerait sum sur le texte, sans conversion.
+key_takeaway: "Après errors=\"coerce\", compter les nouveaux NaN : chaque valeur illisible a disparu du total."
+sources:
+  - url: https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html
+    quote: "If ‘coerce’, then invalid parsing will be set as NaN."
+    retrieved_on: 2026-12-03
+  - url: https://pandas.pydata.org/docs/user_guide/missing_data.html
+    quote: "When summing data, NA values or empty data will be treated as zero."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

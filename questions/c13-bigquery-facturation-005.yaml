@@ -1,0 +1,30 @@
+id: c13-bigquery-facturation-005
+concept: c13-bigquery-facturation
+domain: cloud-ingenierie
+kind: perissable
+difficulty: avance
+format: mise-en-situation
+question: "Une requête à la demande joint trois petites tables de 1 Mo chacune et les lit en entier. Combien de données sont facturées ?"
+options:
+  - "1 Mo"
+  - "3 Mo"
+  - "10 Mo"
+  - "30 Mo"
+correct_index: 3
+explanation: >-
+  Chaque table citée compte pour 10 Mo au minimum : 3 × 10 = 30 Mo.
+  1 Mo est la taille d'une seule table.
+  3 Mo est le volume réellement lu, avant application du minimum.
+  10 Mo est le minimum par requête, mais le minimum par table s'applique aussi.
+key_takeaway: "Beaucoup de minuscules requêtes coûtent plus que leur taille : minimum 10 Mo par table citée."
+sources:
+  - url: https://cloud.google.com/bigquery/pricing
+    quote: "with a minimum 10 MB data processed per table referenced by the query, and with a minimum 10 MB data processed per query."
+    retrieved_on: 2026-12-03
+tool: bigquery
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

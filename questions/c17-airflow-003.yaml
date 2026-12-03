@@ -1,0 +1,33 @@
+id: c17-airflow-003
+concept: c17-airflow
+domain: cloud-ingenierie
+kind: perissable
+difficulty: intermediaire
+format: debug
+question: "Dans extraire >> charger, la tâche extraire échoue et n'a plus de reprise disponible. Avec les règles par défaut, que devient charger ?"
+options:
+  - "Elle s'exécute avec les données de la veille"
+  - "Elle passe à l'état upstream_failed sans s'exécuter"
+  - "Elle passe à l'état up_for_retry et relance extraire"
+  - "Elle s'exécute, puis passe à l'état failed"
+correct_index: 1
+explanation: >-
+  charger exige le succès de son parent. Comme il a échoué, elle est marquée upstream_failed et ne tourne pas.
+  « Données de la veille » : Airflow ne choisit jamais d'autres données à la place de la tâche.
+  « up_for_retry » concerne une tâche qui a elle-même échoué et qui a encore des essais.
+  « failed » suppose que la tâche a été exécutée.
+key_takeaway: "upstream_failed : la cause est plus haut dans le graphe, pas dans cette tâche."
+sources:
+  - url: https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/tasks.html
+    quote: "upstream_failed: An upstream task failed and the Trigger Rule says we needed it"
+    retrieved_on: 2026-12-03
+  - url: https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html
+    quote: "all_success (default): All upstream tasks have succeeded"
+    retrieved_on: 2026-12-03
+tool: airflow
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

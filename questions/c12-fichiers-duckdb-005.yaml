@@ -1,0 +1,30 @@
+id: c12-fichiers-duckdb-005
+concept: c12-fichiers-duckdb
+domain: python-fichiers
+kind: durable
+difficulty: avance
+format: mise-en-situation
+question: "Une analyse enchaîne des dizaines de requêtes, avec beaucoup de jointures, sur les mêmes fichiers Parquet. L'espace disque ne manque pas. Que faire pour accélérer l'ensemble ?"
+options:
+  - "Convertir les fichiers en CSV, plus simples à lire"
+  - "Charger les fichiers dans des tables DuckDB"
+  - "Recompresser les fichiers Parquet avec gzip"
+  - "Regrouper les lignes dans un seul row group géant"
+correct_index: 1
+explanation: >-
+  Le chargement se fait une fois, puis chaque requête est plus rapide. Les tables DuckDB ont aussi de meilleures statistiques pour ordonner les jointures.
+  « CSV » perd le stockage en colonnes et les types.
+  « gzip » est lourd à décompresser, et ce coût revient à chaque lecture.
+  « Un seul row group » empêche de répartir le travail entre plusieurs threads.
+key_takeaway: "Lecture ponctuelle : interroger le Parquet directement. Requêtes répétées : charger en table."
+sources:
+  - url: https://duckdb.org/docs/2.0/guides/performance/file_formats.html
+    quote: "If you plan to run multiple queries on the same dataset, it is worth loading the data into DuckDB."
+    retrieved_on: 2026-12-03
+  - url: https://duckdb.org/docs/2.0/guides/performance/file_formats.html
+    quote: "if a Parquet file has a single giant row group it can only be processed by a single thread."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

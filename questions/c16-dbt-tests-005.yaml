@@ -1,0 +1,33 @@
+id: c16-dbt-tests-005
+concept: c16-dbt-tests
+domain: cloud-ingenierie
+kind: perissable
+difficulty: avance
+format: mise-en-situation
+question: "La règle « valeur positive ou nulle » doit être contrôlée sur 25 colonnes, dans 12 modèles. Comment l'écrire une seule fois dans dbt ?"
+options:
+  - "Avec un test singulier, cité dans le YAML de chaque modèle"
+  - "Avec une description identique ajoutée sur les 25 colonnes"
+  - "Avec un test générique sur mesure, qui reçoit modèle et colonne"
+  - "Avec le test accepted_values et la liste des valeurs positives"
+correct_index: 2
+explanation: >-
+  Un test générique est une requête paramétrée : on l'écrit une fois, puis on le déclare par son nom sur chaque colonne.
+  « Test singulier » sert à un seul cas, et le citer dans le YAML provoque une erreur.
+  « Description » documente sans rien contrôler.
+  « accepted_values » exige d'énumérer toutes les valeurs permises, impossible pour des montants.
+key_takeaway: "Règle propre à un modèle : test singulier. Règle réutilisée : test générique."
+sources:
+  - url: https://docs.getdbt.com/docs/build/data-tests
+    quote: "Once defined, you can reference the generic test by name throughout your .yml files"
+    retrieved_on: 2026-12-03
+  - url: https://docs.getdbt.com/docs/build/data-tests
+    quote: "Don't reference singular tests in model_name.yml, as they are not treated as generic tests or macros, and doing so will result in an error."
+    retrieved_on: 2026-12-03
+tool: dbt
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

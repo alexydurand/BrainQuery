@@ -1,0 +1,40 @@
+id: c14-bigquery-partitionnement-005
+concept: c14-bigquery-partitionnement
+domain: cloud-ingenierie
+kind: perissable
+difficulty: avance
+format: debug
+question: "La table mesures est partitionnée sur la colonne jour : 365 partitions, sans clustering. Combien de partitions cette requête lit-elle ?"
+code:
+  language: sql
+  text: |
+    SELECT valeur
+    FROM mesures
+    WHERE jour = '2026-03-28'
+       OR capteur_id = 1234;
+options:
+  - "365"
+  - "1"
+  - "2"
+  - "364"
+correct_index: 0
+explanation: >-
+  Avec OR, une ligne du capteur 1234 peut se trouver n'importe quel jour : aucune partition ne peut être écartée.
+  1 serait le résultat avec AND à la place de OR.
+  2 suppose une partition par condition, alors que le capteur n'a pas sa propre partition.
+  364 oublie la partition du 28 mars, qui est lue elle aussi.
+key_takeaway: "Un OR avec une autre colonne annule l'élagage des partitions."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables
+    quote: "If AND is changed to OR, partition pruning won't work"
+    retrieved_on: 2026-12-03
+  - url: https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables
+    quote: "even if a partition doesn't match the predicate on the partitioning column, it still cannot be pruned."
+    retrieved_on: 2026-12-03
+tool: bigquery
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

@@ -1,0 +1,33 @@
+id: c17-airflow-005
+concept: c17-airflow
+domain: cloud-ingenierie
+kind: perissable
+difficulty: avance
+format: mise-en-situation
+question: "Un DAG planifié chaque jour à minuit a pour start_date le 1er janvier. On l'active pour la première fois le 10 janvier à 6 h, avec la configuration par défaut d'Airflow 3. Combien d'exécutions sont créées aussitôt ?"
+options:
+  - "1"
+  - "10"
+  - "0"
+  - "9"
+correct_index: 0
+explanation: >-
+  Par défaut, catchup vaut False : Airflow crée seulement l'exécution la plus récente, celle du 10 janvier à minuit.
+  10 serait le résultat avec catchup=True, une exécution par minuit du 1er au 10.
+  0 oublie l'exécution de minuit, déjà due à 6 h.
+  9 serait le nombre d'exécutions manquées qui ne sont pas rattrapées.
+key_takeaway: "Airflow 3 ne rattrape pas le passé par défaut : catchup=True ou un backfill pour le faire."
+sources:
+  - url: https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html
+    quote: "By default, missed scheduled run times between start_date and “now” are not backfilled when a Dag is activated"
+    retrieved_on: 2026-12-03
+  - url: https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html
+    quote: "Instead it creates a single Dag run for the most recent applicable tick"
+    retrieved_on: 2026-12-03
+tool: airflow
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

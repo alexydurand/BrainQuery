@@ -1,0 +1,33 @@
+id: c15-dbt-modeles-001
+concept: c15-dbt-modeles
+domain: cloud-ingenierie
+kind: perissable
+difficulty: intermediaire
+format: conceptuelle
+question: "Dans un modèle dbt, pourquoi écrire {{ ref('stg_ventes') }} plutôt que le nom complet de la table ?"
+options:
+  - "dbt copie alors stg_ventes dans le modèle, ce qui accélère la lecture"
+  - "dbt déduit l'ordre de construction et adapte le schéma à l'environnement"
+  - "dbt vérifie alors que stg_ventes ne contient ni doublon ni valeur nulle"
+  - "dbt rend alors stg_ventes incrémental, sans autre configuration à écrire"
+correct_index: 1
+explanation: >-
+  ref() crée la dépendance entre les deux modèles, donc l'ordre d'exécution, et insère le bon schéma (développement ou production).
+  « Copie » : ref() est remplacé par le nom de l'objet, aucune donnée n'est dupliquée.
+  « Vérifie » : c'est le rôle des tests de données.
+  « Incrémental » : cela se règle avec la matérialisation du modèle.
+key_takeaway: "ref() construit le graphe des modèles : jamais de nom de table en dur."
+sources:
+  - url: https://docs.getdbt.com/reference/dbt-jinja-functions/ref
+    quote: "it is interpolating the schema into your model file to allow you to change your deployment schema via configuration."
+    retrieved_on: 2026-12-03
+  - url: https://docs.getdbt.com/reference/dbt-jinja-functions/ref
+    quote: "This will enable dbt to deploy models in the correct order when using dbt run."
+    retrieved_on: 2026-12-03
+tool: dbt
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

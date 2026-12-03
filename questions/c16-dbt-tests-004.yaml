@@ -1,0 +1,46 @@
+id: c16-dbt-tests-004
+concept: c16-dbt-tests
+domain: cloud-ingenierie
+kind: perissable
+difficulty: avance
+format: debug
+question: "La colonne livraison_id contient 1, 2, 2, NULL et NULL. dbt exécute cette requête pour le test unique. Combien de lignes en erreur renvoie-t-elle ?"
+code:
+  language: sql
+  text: |
+    SELECT livraison_id
+    FROM livraisons
+    WHERE livraison_id IS NOT NULL
+    GROUP BY livraison_id
+    HAVING COUNT(*) > 1
+options:
+  - "2"
+  - "1"
+  - "4"
+  - "0"
+correct_index: 1
+explanation: >-
+  Seule la valeur 2 est signalée, en une ligne. Les NULL sont écartés avant le regroupement.
+  2 supposerait que les deux NULL forment aussi un groupe en double.
+  4 compte toutes les lignes concernées par une répétition, NULL compris.
+  0 oublie que la valeur 2 apparaît deux fois.
+key_takeaway: "Clé primaire : toujours unique ET not_null, car unique ne voit pas les NULL."
+sources:
+  - url: https://docs.getdbt.com/docs/build/data-tests
+    quote: "We recommend that every model has a data test on a primary key, that is, a column that is unique and not_null."
+    retrieved_on: 2026-12-03
+tool: dbt
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+check:
+  dataset: datasets/livraisons.csv
+  query: |
+    SELECT COUNT(*) FROM (
+      SELECT livraison_id
+      FROM livraisons
+      WHERE livraison_id IS NOT NULL
+      GROUP BY livraison_id
+      HAVING COUNT(*) > 1
+    ) AS erreurs;
+  expected_result: "1"

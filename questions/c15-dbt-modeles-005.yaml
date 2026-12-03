@@ -1,0 +1,33 @@
+id: c15-dbt-modeles-005
+concept: c15-dbt-modeles
+domain: cloud-ingenierie
+kind: perissable
+difficulty: avance
+format: mise-en-situation
+question: "On corrige la formule de marge d'un modèle incrémental nommé marges. Les anciennes lignes doivent aussi être recalculées. Quelle commande lancer ?"
+options:
+  - "dbt run --select marges"
+  - "dbt run --full-refresh --select marges"
+  - "dbt test --select marges"
+  - "dbt docs generate --select marges"
+correct_index: 1
+explanation: >-
+  --full-refresh supprime la table et la reconstruit avec tout l'historique, donc avec la nouvelle formule.
+  Sans cette option, seules les lignes retenues par le filtre incrémental sont recalculées : l'ancien calcul reste dans l'historique.
+  dbt test contrôle les données sans les modifier.
+  dbt docs generate produit la documentation.
+key_takeaway: "Logique modifiée dans un modèle incrémental : relancer avec --full-refresh."
+sources:
+  - url: https://docs.getdbt.com/docs/build/incremental-models
+    quote: "To force dbt to rebuild the entire incremental model from scratch, use the --full-refresh flag on the command line."
+    retrieved_on: 2026-12-03
+  - url: https://docs.getdbt.com/docs/build/incremental-models
+    quote: "On subsequent runs, dbt transforms only the rows in your source data that you tell dbt to filter for"
+    retrieved_on: 2026-12-03
+tool: dbt
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

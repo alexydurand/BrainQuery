@@ -1,0 +1,31 @@
+id: c14-bigquery-partitionnement-004
+concept: c14-bigquery-partitionnement
+domain: cloud-ingenierie
+kind: perissable
+difficulty: avance
+format: debug
+question: "Une grande table est créée avec CLUSTER BY date_commande, pays, statut. Quel filtre profite du clustering ?"
+options:
+  - "WHERE pays = 'FR' AND statut = 'payee'"
+  - "WHERE statut = 'payee'"
+  - "WHERE pays = 'FR'"
+  - "WHERE date_commande = '2026-03-28' AND pays = 'FR'"
+correct_index: 3
+explanation: >-
+  Les données sont triées d'abord par date_commande : le filtre doit commencer par cette colonne.
+  « pays et statut », « statut » et « pays » sautent la première colonne : les valeurs cherchées sont dispersées dans toute la table.
+key_takeaway: "Clustering : mettre en premier la colonne la plus souvent filtrée."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/clustered-tables
+    quote: "The first clustered column in this example is Order_Date, so a query that filters on Order_Date and Country is optimized for clustering"
+    retrieved_on: 2026-12-03
+  - url: https://docs.cloud.google.com/bigquery/docs/clustered-tables
+    quote: "whereas a query that filters on only Country and Status is not optimized."
+    retrieved_on: 2026-12-03
+tool: bigquery
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

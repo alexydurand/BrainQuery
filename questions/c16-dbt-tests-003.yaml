@@ -1,0 +1,36 @@
+id: c16-dbt-tests-003
+concept: c16-dbt-tests
+domain: cloud-ingenierie
+kind: perissable
+difficulty: intermediaire
+format: debug
+question: "Aucun montant ne doit être négatif. Ce test dbt échoue alors que toutes les données sont correctes. Par quoi remplacer sa dernière ligne ?"
+code:
+  language: sql
+  text: |
+    SELECT paiement_id, montant
+    FROM {{ ref('paiements') }}
+    WHERE montant >= 0
+options:
+  - "WHERE montant IS NOT NULL"
+  - "WHERE montant >= 0 LIMIT 1"
+  - "WHERE montant < 0"
+  - "WHERE montant > 0"
+correct_index: 2
+explanation: >-
+  Un test doit renvoyer les lignes en erreur. Ici, ce sont les montants négatifs : aucune ligne renvoyée, donc test réussi.
+  « IS NOT NULL » renvoie presque toutes les lignes, donc échoue.
+  « LIMIT 1 » renvoie encore une ligne correcte, ce qui suffit à échouer.
+  « > 0 » renvoie les montants positifs, qui sont justes.
+key_takeaway: "Un test dbt cherche les erreurs : zéro ligne renvoyée, test réussi."
+sources:
+  - url: https://docs.getdbt.com/docs/build/data-tests
+    quote: "These queries return the rows where your assertion is not true; if the test returns zero rows, your assertion passes."
+    retrieved_on: 2026-12-03
+tool: dbt
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

@@ -1,0 +1,36 @@
+id: c14-bigquery-partitionnement-002
+concept: c14-bigquery-partitionnement
+domain: cloud-ingenierie
+kind: perissable
+difficulty: intermediaire
+format: debug
+question: "La table est partitionnée par jour sur la colonne ts. Quel filtre permet à BigQuery d'ignorer les partitions inutiles ?"
+options:
+  - "WHERE ts > CURRENT_TIMESTAMP() - INTERVAL 1 DAY"
+  - "WHERE ts + INTERVAL 1 DAY > CURRENT_TIMESTAMP()"
+  - "WHERE EXTRACT(HOUR FROM ts) = 20"
+  - "WHERE ts = (SELECT MAX(date_maj) FROM suivi)"
+correct_index: 0
+explanation: >-
+  La colonne de partition est seule d'un côté, face à une valeur connue avant la lecture : les partitions sont écartées.
+  « ts + INTERVAL » fait un calcul sur la colonne, ce qui empêche l'élagage alors que le filtre est équivalent.
+  « EXTRACT(HOUR …) » ne permet pas d'élaguer : toutes les partitions contiennent une tranche de 20 h.
+  « SELECT MAX » est une valeur dynamique, connue seulement à l'exécution.
+key_takeaway: "Laisser la colonne de partition seule, et mettre les calculs de l'autre côté."
+sources:
+  - url: https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables
+    quote: "For arithmetic, move the operation to the other side of the comparison."
+    retrieved_on: 2026-12-03
+  - url: https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables
+    quote: "filter the partitioning column using a constant expression, rather than a dynamic expression."
+    retrieved_on: 2026-12-03
+  - url: https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables
+    quote: "Other functions and complex mathematical operations will require a full table scan."
+    retrieved_on: 2026-12-03
+tool: bigquery
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

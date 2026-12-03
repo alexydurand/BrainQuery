@@ -1,0 +1,35 @@
+id: c12-fichiers-duckdb-004
+concept: c12-fichiers-duckdb
+domain: python-fichiers
+kind: durable
+difficulty: avance
+format: debug
+question: "Dans stocks.csv, la colonne quantite contient 9, 100, 10 et un tiret « - » pour une valeur inconnue. Que renvoie cette requête DuckDB ?"
+code:
+  language: sql
+  text: |
+    SELECT MAX(quantite)
+    FROM 'stocks.csv';
+options:
+  - "100"
+  - "10"
+  - "9"
+  - "-"
+correct_index: 2
+explanation: >-
+  Le tiret n'est pas un nombre : toute la colonne est lue comme du texte. Le maximum suit alors l'ordre des caractères, où 9 vient après 1.
+  100 serait le maximum d'une colonne numérique.
+  10 n'est le maximum ni en nombre ni en texte.
+  Le tiret est classé avant les chiffres : c'est le minimum.
+key_takeaway: "Une seule valeur non numérique transforme une colonne CSV en texte, et fausse MAX et les tris."
+sources:
+  - url: https://duckdb.org/docs/2.0/data/csv/auto_detection.html
+    quote: "all columns are converted to VARCHAR as a fallback if they cannot be cast to anything else."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+check:
+  dataset: datasets/stocks.csv
+  query: |
+    SELECT MAX(quantite)
+    FROM stocks;
+  expected_result: "9"

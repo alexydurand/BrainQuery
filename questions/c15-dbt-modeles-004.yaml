@@ -1,0 +1,45 @@
+id: c15-dbt-modeles-004
+concept: c15-dbt-modeles
+domain: cloud-ingenierie
+kind: perissable
+difficulty: avance
+format: debug
+question: "La source evenements contient 3 lignes, à 10 h, 11 h et 12 h. Ce modèle est exécuté une première fois, puis une seconde sans nouvelle donnée. Sans unique_key, les lignes sont simplement ajoutées. Combien de lignes contient la table ?"
+code:
+  language: sql
+  text: |
+    {{ config(materialized='incremental') }}
+    SELECT * FROM {{ ref('evenements') }}
+    {% if is_incremental() %}
+    WHERE horodatage >= (SELECT MAX(horodatage) FROM {{ this }})
+    {% endif %}
+options:
+  - "3"
+  - "6"
+  - "1"
+  - "4"
+correct_index: 3
+explanation: >-
+  La première exécution charge les 3 lignes. La seconde reprend celle de 12 h, à cause du >=, et l'ajoute en double : 4 lignes.
+  3 serait le résultat avec une unique_key, qui remplace la ligne au lieu de l'ajouter.
+  6 supposerait que le filtre est ignoré à la seconde exécution.
+  1 est le nombre de lignes ajoutées par la seconde exécution.
+key_takeaway: "Modèle incrémental : définir une unique_key, sinon les lignes relues deviennent des doublons."
+sources:
+  - url: https://docs.getdbt.com/docs/build/incremental-models
+    quote: "If you don't specify a unique_key, most adapters will result in append-only behavior"
+    retrieved_on: 2026-12-03
+tool: dbt
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+check:
+  dataset: datasets/evenements.csv
+  query: |
+    SELECT COUNT(*) FROM (
+      SELECT * FROM evenements
+      UNION ALL
+      SELECT * FROM evenements
+      WHERE horodatage >= (SELECT MAX(horodatage) FROM evenements)
+    ) AS modele;
+  expected_result: "4"

@@ -1,0 +1,30 @@
+id: c11-pandas-002
+concept: c11-pandas
+domain: python-fichiers
+kind: durable
+difficulty: intermediaire
+format: mise-en-situation
+question: "On joint les ventes (plusieurs par client) à la table clients, qui doit avoir une seule ligne par client. Quel argument de ventes.merge(clients, on=\"client_id\") provoque une erreur si un client est en double dans clients, et seulement dans ce cas ?"
+options:
+  - "indicator=True"
+  - "validate=\"one_to_many\""
+  - "validate=\"many_to_many\""
+  - "validate=\"many_to_one\""
+correct_index: 3
+explanation: >-
+  many_to_one vérifie que la clé est unique dans la table de droite, ici clients. Sans ce contrôle, un client en double multiplie ses ventes.
+  indicator=True ajoute une colonne sur l'origine des lignes, sans contrôler les doublons.
+  one_to_many vérifie l'unicité à gauche : il refuserait des ventes pourtant normales.
+  many_to_many est accepté mais ne vérifie rien.
+key_takeaway: "Toujours déclarer la relation attendue d'un merge avec validate."
+sources:
+  - url: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html
+    quote: "“many_to_one” or “m:1”: check if merge keys are unique in right dataset."
+    retrieved_on: 2026-12-03
+  - url: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html
+    quote: "“many_to_many” or “m:m”: allowed, but does not result in checks."
+    retrieved_on: 2026-12-03
+verified_on: 2026-12-03
+independent_check:
+  result: pass
+  on: 2026-12-03

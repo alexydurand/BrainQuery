@@ -1,0 +1,33 @@
+id: c15-dbt-modeles-003
+concept: c15-dbt-modeles
+domain: cloud-ingenierie
+kind: perissable
+difficulty: intermediaire
+format: debug
+question: "Un modèle matérialisé en table a été construit à 6 h. À 9 h, de nouvelles ventes arrivent dans la source. À 10 h, le modèle ne les montre pas. Que faire ?"
+options:
+  - "Relancer dbt run : la table ne change qu'à sa reconstruction"
+  - "Attendre : la table se met à jour seule dans la journée"
+  - "Lancer dbt test : il recharge les lignes manquantes"
+  - "Ajouter une description au modèle pour forcer sa mise à jour"
+correct_index: 0
+explanation: >-
+  Une table est une copie figée : les nouvelles lignes n'y entrent qu'à la prochaine exécution de dbt run.
+  « Se met à jour seule » est faux : c'est dbt, ou un planificateur, qui déclenche la reconstruction.
+  « dbt test » contrôle les données sans les charger.
+  « Description » ne sert qu'à la documentation.
+key_takeaway: "Une table dbt est aussi fraîche que le dernier dbt run."
+sources:
+  - url: https://docs.getdbt.com/docs/build/materializations
+    quote: "When using the table materialization, your model is rebuilt as a table on each run"
+    retrieved_on: 2026-12-03
+  - url: https://docs.getdbt.com/docs/build/materializations
+    quote: "New records in underlying source data are not automatically added to the table"
+    retrieved_on: 2026-12-03
+tool: dbt
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

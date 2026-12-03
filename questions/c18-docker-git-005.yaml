@@ -1,0 +1,36 @@
+id: c18-docker-git-005
+concept: c18-docker-git
+domain: cloud-ingenierie
+kind: perissable
+difficulty: avance
+format: mise-en-situation
+question: "Dans six mois, on devra reconstruire une image avec exactement la même image de base et les mêmes versions des bibliothèques Python. Quel choix le garantit le mieux ?"
+options:
+  - "Le tag latest de l'image de base, et pip install --upgrade"
+  - "Le tag 3.14 de l'image de base, et des bibliothèques sans version"
+  - "Le digest sha256 de l'image de base, et des versions fixées avec =="
+  - "Le tag 3.14 de l'image de base, et des versions fixées avec >="
+correct_index: 2
+explanation: >-
+  Le digest désigne une image précise, qui ne peut pas être remplacée, et == impose une version exacte de chaque bibliothèque.
+  « latest et --upgrade » prend les versions les plus récentes du jour.
+  « 3.14 sans version » : un tag peut désigner une autre image plus tard, et pip installera les versions du moment.
+  « >= » accepte toute version plus récente.
+key_takeaway: "Reproductible : image de base par digest, dépendances en ==, et le tout suivi dans Git."
+sources:
+  - url: https://docs.docker.com/build/building/best-practices/
+    quote: "By pinning your images to a digest, you're guaranteed to always use the same image version, even if a publisher replaces the tag"
+    retrieved_on: 2026-12-03
+  - url: https://docs.docker.com/build/building/best-practices/
+    quote: "Image tags are mutable, meaning a publisher can update a tag to point to a new image."
+    retrieved_on: 2026-12-03
+  - url: https://pip.pypa.io/en/stable/topics/repeatable-installs/
+    quote: "Pinning refers to using the == operator to require the package to be a specific version."
+    retrieved_on: 2026-12-03
+tool: docker
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

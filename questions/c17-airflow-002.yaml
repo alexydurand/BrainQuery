@@ -1,0 +1,33 @@
+id: c17-airflow-002
+concept: c17-airflow
+domain: cloud-ingenierie
+kind: perissable
+difficulty: intermediaire
+format: mise-en-situation
+question: "Une tâche charge les ventes du jour. Elle peut être relancée automatiquement après une panne survenue en plein chargement. Quelle écriture évite les doublons sans perdre de ventes ?"
+options:
+  - "Un UPSERT sur l'identifiant de vente"
+  - "Un INSERT de toutes les ventes du jour"
+  - "Un INSERT limité à la première moitié des ventes"
+  - "Un INSERT qui ajoute l'heure de chargement"
+correct_index: 0
+explanation: >-
+  L'UPSERT met à jour la vente si elle existe, l'ajoute sinon : relancer la tâche donne le même résultat. Elle est idempotente.
+  « INSERT de toutes les ventes » ajoute une seconde fois celles déjà chargées.
+  « Première moitié » perd des ventes, et peut quand même créer des doublons.
+  « Heure de chargement » rend les doublons différents sans les empêcher.
+key_takeaway: "Une tâche peut être rejouée : elle doit donner le même résultat à chaque fois."
+sources:
+  - url: https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html
+    quote: "Do not use INSERT during a task re-run, an INSERT statement might lead to duplicate rows in your database. Replace it with UPSERT."
+    retrieved_on: 2026-12-03
+  - url: https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html
+    quote: "Airflow can retry a task if it fails. Thus, the tasks should produce the same outcome on every re-run."
+    retrieved_on: 2026-12-03
+tool: airflow
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03

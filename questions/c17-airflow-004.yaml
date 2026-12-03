@@ -1,0 +1,41 @@
+id: c17-airflow-004
+concept: c17-airflow
+domain: cloud-ingenierie
+kind: perissable
+difficulty: avance
+format: debug
+question: "Un DAG Airflow 3 (configuration par défaut) charge chaque soir à 23 h les ventes du jour. La tâche du 3 mars échoue. Relancée le 6, elle charge les ventes du 6. Par quoi remplacer datetime.now() ?"
+code:
+  language: python
+  text: |
+    jour = datetime.now().date()
+    charger_ventes(jour)
+options:
+  - "La date la plus récente trouvée dans la table source"
+  - "La date d'hier, calculée avec datetime.now() moins un jour"
+  - "La date data_interval_start, fournie par Airflow pour cette exécution"
+  - "La date start_date, fixée une fois pour toutes dans le DAG"
+correct_index: 2
+explanation: >-
+  data_interval_start est attachée à l'exécution prévue, ici le 3 mars à 23 h : elle reste la même quand on relance la tâche trois jours plus tard.
+  « La plus récente » change dès que de nouvelles ventes arrivent.
+  « Hier » dépend encore du moment où la tâche tourne : elle chargerait le 5 mars.
+  « start_date » est la même pour toutes les exécutions : chaque jour chargerait la même date.
+key_takeaway: "Jamais de now() dans une tâche : utiliser la date de l'exécution, fournie par Airflow."
+sources:
+  - url: https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html
+    quote: "A better way is to read the input data from a specific partition. You can use data_interval_start as a partition."
+    retrieved_on: 2026-12-03
+  - url: https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html
+    quote: "Never read the latest available data in a task."
+    retrieved_on: 2026-12-03
+  - url: https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html
+    quote: "For that timetable, data_interval_start and data_interval_end are the same — the trigger time"
+    retrieved_on: 2026-12-03
+tool: airflow
+tech_status: ga
+verified_on: 2026-12-03
+review_after: 2027-03-03
+independent_check:
+  result: pass
+  on: 2026-12-03
