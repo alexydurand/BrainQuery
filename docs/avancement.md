@@ -38,10 +38,10 @@ Reste à faire pour la 1.0 :
 
 - [ ] 1.1 Veilleur (code fait le 2026-12-03) : `watch_feeds`, `check_quotes`, `watch.yml`, `stale.json`, bouton « Signaler », appel quotidien à Supabase. Preuve : l'entrée Airflow 3.0.0 du vrai flux, rejouée comme nouvelle, a ouvert 4 demandes, dont `c17-airflow-005` (valeur par défaut de `catchup`) ; aucun doublon au second passage.
   - En ligne depuis le 2026-12-03 (commit `d3d7554`, CI verte). Premier passage de `watch.yml` sur GitHub, lancé à la main : 54 pages contrôlées, 0 problème. Seule l'étape Supabase échoue, faute de variables.
-  - [ ] Auteur : créer `SUPABASE_URL` et `SUPABASE_KEY` dans GitHub (Settings → Secrets and variables → Actions → onglet Variables), avec les valeurs de `VITE_SUPABASE_URL` et `VITE_SUPABASE_KEY` de Cloudflare. Puis relancer : `gh workflow run watch.yml`. Sans elles, chaque passage est marqué en échec et rien n'empêche la pause de Supabase.
-  - [ ] Décider du sort des demandes #2 à #5, ouvertes par la démonstration : elles retirent `c17-airflow-001`, `003`, `004` et `005` des séances. Les sources de ces questions ont été lues le 2026-12-03, après la sortie d'Airflow 3.0.0. Une fois fermées, les questions reviennent au passage suivant.
-  - [ ] **Le passage planifié du 2026-12-04 (4 h 17 UTC) n'avait pas eu lieu à 12 h 56 UTC**, cause inconnue : workflow actif, `cron` présent sur `main`. À revérifier avec `gh run list --workflow watch.yml` ; s'il manque encore le lendemain, chercher la cause (GitHub peut retarder ou sauter une tâche planifiée).
-  - [ ] Vérifier le redéploiement du site après un commit du robot (il n'a encore rien eu à committer) et un clic réel sur « Signaler cette question ».
+  - [x] Variables `SUPABASE_URL` et `SUPABASE_KEY` créées par l'auteur (2026-12-04) ; l'appel quotidien à Supabase réussit.
+  - [x] Demandes #2 à #5 fermées (2026-12-04) : sources relues sur la documentation d'Airflow 3.4.0, citations présentes, réponses justes. (En local, `check_quotes` demande `SSL_CERT_FILE=/etc/ssl/cert.pem`.)
+  - [ ] **Le passage planifié du 2026-12-04 (4 h 17 UTC) n'avait pas eu lieu à 13 h 18 UTC**, cause inconnue : workflow actif, `cron` présent sur `main`, lancement à la main réussi. À revérifier le 2026-12-05 avec `gh run list --workflow watch.yml --event schedule` ; s'il manque encore, chercher la cause.
+  - [x] Le commit du robot (`70c856d`) a redéployé le site : `stale.json` en ligne est vide. « Signaler cette question » ouvre bien GitHub (testé par l'auteur, 2026-12-04).
 - [ ] 1.2 Traitement des demandes : procédure dans `CLAUDE.md`.
 - [ ] 1.3 Séance hebdomadaire « Ce qui a changé ».
 - [ ] 2.0 (option) : analyse du journal avec DuckDB et dbt, tableau de bord de progression.
